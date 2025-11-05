@@ -1,0 +1,34 @@
+The activation script must be sourced, otherwise the virtual environment will not work.
+Setting vars
+Nodes=jwb[0026,0408,0426,0705]
+MASTER_ADDR=10.11.241.28 MASTER_PORT=30138 WORLD_SIZE=16
+ 2: rank=2 local=2 node=jwb0026.juwels CUDA_VISIBLE_DEVICES=2
+ 3: rank=3 local=3 node=jwb0026.juwels CUDA_VISIBLE_DEVICES=3
+ 0: rank=0 local=0 node=jwb0026.juwels CUDA_VISIBLE_DEVICES=0
+ 1: rank=1 local=1 node=jwb0026.juwels CUDA_VISIBLE_DEVICES=1
+15: rank=15 local=3 node=jwb0705.juwels CUDA_VISIBLE_DEVICES=3
+14: rank=14 local=2 node=jwb0705.juwels CUDA_VISIBLE_DEVICES=2
+13: rank=13 local=1 node=jwb0705.juwels CUDA_VISIBLE_DEVICES=1
+12: rank=12 local=0 node=jwb0705.juwels CUDA_VISIBLE_DEVICES=0
+ 8: rank=8 local=0 node=jwb0426.juwels CUDA_VISIBLE_DEVICES=0
+11: rank=11 local=3 node=jwb0426.juwels CUDA_VISIBLE_DEVICES=3
+ 9: rank=9 local=1 node=jwb0426.juwels CUDA_VISIBLE_DEVICES=1
+10: rank=10 local=2 node=jwb0426.juwels CUDA_VISIBLE_DEVICES=2
+ 5: rank=5 local=1 node=jwb0408.juwels CUDA_VISIBLE_DEVICES=1
+ 6: rank=6 local=2 node=jwb0408.juwels CUDA_VISIBLE_DEVICES=2
+ 7: rank=7 local=3 node=jwb0408.juwels CUDA_VISIBLE_DEVICES=3
+ 4: rank=4 local=0 node=jwb0408.juwels CUDA_VISIBLE_DEVICES=0
+[rank 1] Only one visible GPU; forcing args.gpu=0 (was 1)
+[rank 10] Only one visible GPU; forcing args.gpu=0 (was 2)
+[rank 13] Only one visible GPU; forcing args.gpu=0 (was 1)
+[rank 7] Only one visible GPU; forcing args.gpu=0 (was 3)
+[rank 11] Only one visible GPU; forcing args.gpu=0 (was 3)
+[rank 9] Only one visible GPU; forcing args.gpu=0 (was 1)
+[rank 6] Only one visible GPU; forcing args.gpu=0 (was 2)
+[rank 14] Only one visible GPU; forcing args.gpu=0 (was 2)
+[rank 5] Only one visible GPU; forcing args.gpu=0 (was 1)
+[rank 15] Only one visible GPU; forcing args.gpu=0 (was 3)
+[rank 3] Only one visible GPU; forcing args.gpu=0 (was 3)
+[rank 2] Only one visible GPU; forcing args.gpu=0 (was 2)
+| distributed init (rank 1): tcp://10.11.241.28:30138 [world_size=16, local_gpu=0, visible_gpus=1]
+| distributed init (rank 2): tcp://10.11.241.28:30138 [world_size=16, local_gpu=0, visible_gpus=1]

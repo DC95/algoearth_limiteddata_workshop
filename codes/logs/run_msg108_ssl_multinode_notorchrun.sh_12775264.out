@@ -1,0 +1,1562 @@
+The activation script must be sourced, otherwise the virtual environment will not work.
+Setting vars
+Nodes=jwb[0279,0285-0286,0288]
+MASTER_ADDR=10.11.241.217 MASTER_PORT=29764 WORLD_SIZE=16
+ 2: rank=2 local=2 node=jwb0279.juwels CUDA_VISIBLE_DEVICES=2
+ 1: rank=1 local=1 node=jwb0279.juwels CUDA_VISIBLE_DEVICES=1
+ 0: rank=0 local=0 node=jwb0279.juwels CUDA_VISIBLE_DEVICES=0
+ 3: rank=3 local=3 node=jwb0279.juwels CUDA_VISIBLE_DEVICES=3
+14: rank=14 local=2 node=jwb0288.juwels CUDA_VISIBLE_DEVICES=2
+12: rank=12 local=0 node=jwb0288.juwels CUDA_VISIBLE_DEVICES=0
+15: rank=15 local=3 node=jwb0288.juwels CUDA_VISIBLE_DEVICES=3
+13: rank=13 local=1 node=jwb0288.juwels CUDA_VISIBLE_DEVICES=1
+ 9: rank=9 local=1 node=jwb0286.juwels CUDA_VISIBLE_DEVICES=1
+10: rank=10 local=2 node=jwb0286.juwels CUDA_VISIBLE_DEVICES=2
+ 8: rank=8 local=0 node=jwb0286.juwels CUDA_VISIBLE_DEVICES=0
+11: rank=11 local=3 node=jwb0286.juwels CUDA_VISIBLE_DEVICES=3
+ 5: rank=5 local=1 node=jwb0285.juwels CUDA_VISIBLE_DEVICES=1
+ 7: rank=7 local=3 node=jwb0285.juwels CUDA_VISIBLE_DEVICES=3
+ 4: rank=4 local=0 node=jwb0285.juwels CUDA_VISIBLE_DEVICES=0
+ 6: rank=6 local=2 node=jwb0285.juwels CUDA_VISIBLE_DEVICES=2
+[rank 14] Only one visible GPU; forcing args.gpu=0 (was 2)
+[rank 11] Only one visible GPU; forcing args.gpu=0 (was 3)
+[rank 1] Only one visible GPU; forcing args.gpu=0 (was 1)
+[rank 7] Only one visible GPU; forcing args.gpu=0 (was 3)
+[rank 13] Only one visible GPU; forcing args.gpu=0 (was 1)
+[rank 15] Only one visible GPU; forcing args.gpu=0 (was 3)
+[rank 10] Only one visible GPU; forcing args.gpu=0 (was 2)
+[rank 9] Only one visible GPU; forcing args.gpu=0 (was 1)
+[rank 2] Only one visible GPU; forcing args.gpu=0 (was 2)
+[rank 3] Only one visible GPU; forcing args.gpu=0 (was 3)
+[rank 6] Only one visible GPU; forcing args.gpu=0 (was 2)
+[rank 5] Only one visible GPU; forcing args.gpu=0 (was 1)
+| distributed init (rank 15): tcp://10.11.241.217:29764 [world_size=16, local_gpu=0, visible_gpus=1]
+| distributed init (rank 2): tcp://10.11.241.217:29764 [world_size=16, local_gpu=0, visible_gpus=1]
+| distributed init (rank 9): tcp://10.11.241.217:29764 [world_size=16, local_gpu=0, visible_gpus=1]
+| distributed init (rank 6): tcp://10.11.241.217:29764 [world_size=16, local_gpu=0, visible_gpus=1]
+| distributed init (rank 8): tcp://10.11.241.217:29764 [world_size=16, local_gpu=0, visible_gpus=1]
+| distributed init (rank 0): tcp://10.11.241.217:29764 [world_size=16, local_gpu=0, visible_gpus=1]
+| distributed init (rank 5): tcp://10.11.241.217:29764 [world_size=16, local_gpu=0, visible_gpus=1]
+| distributed init (rank 14): tcp://10.11.241.217:29764 [world_size=16, local_gpu=0, visible_gpus=1]
+| distributed init (rank 10): tcp://10.11.241.217:29764 [world_size=16, local_gpu=0, visible_gpus=1]
+| distributed init (rank 3): tcp://10.11.241.217:29764 [world_size=16, local_gpu=0, visible_gpus=1]
+| distributed init (rank 7): tcp://10.11.241.217:29764 [world_size=16, local_gpu=0, visible_gpus=1]
+| distributed init (rank 12): tcp://10.11.241.217:29764 [world_size=16, local_gpu=0, visible_gpus=1]
+| distributed init (rank 1): tcp://10.11.241.217:29764 [world_size=16, local_gpu=0, visible_gpus=1]
+| distributed init (rank 11): tcp://10.11.241.217:29764 [world_size=16, local_gpu=0, visible_gpus=1]
+| distributed init (rank 4): tcp://10.11.241.217:29764 [world_size=16, local_gpu=0, visible_gpus=1]
+| distributed init (rank 13): tcp://10.11.241.217:29764 [world_size=16, local_gpu=0, visible_gpus=1]
+jwb0279:2131327:2131327 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0279:2131327:2131327 [0] NCCL INFO Bootstrap : Using ib0:10.13.23.217<0>
+jwb0279:2131327:2131327 [0] NCCL INFO NET/Plugin : Plugin load (libnccl-net.so) returned 2 : libnccl-net.so: cannot open shared object file: No such file or directory
+jwb0279:2131327:2131327 [0] NCCL INFO NET/Plugin : No plugin found, using internal implementation
+jwb0279:2131327:2131327 [0] NCCL INFO cudaDriverVersion 13000
+NCCL version 2.18.3+cuda12.2
+jwb0279:2131324:2131324 [0] NCCL INFO cudaDriverVersion 13000
+jwb0279:2131325:2131325 [0] NCCL INFO cudaDriverVersion 13000
+jwb0279:2131324:2131324 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0279:2131325:2131325 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0285:3929214:3929214 [0] NCCL INFO cudaDriverVersion 13000
+jwb0286:1942308:1942308 [0] NCCL INFO cudaDriverVersion 13000
+jwb0279:2131324:2131324 [0] NCCL INFO Bootstrap : Using ib0:10.13.23.217<0>
+jwb0285:3929212:3929212 [0] NCCL INFO cudaDriverVersion 13000
+jwb0286:1942307:1942307 [0] NCCL INFO cudaDriverVersion 13000
+jwb0279:2131325:2131325 [0] NCCL INFO Bootstrap : Using ib0:10.13.23.217<0>
+jwb0285:3929211:3929211 [0] NCCL INFO cudaDriverVersion 13000
+jwb0286:1942305:1942305 [0] NCCL INFO cudaDriverVersion 13000
+jwb0286:1942306:1942306 [0] NCCL INFO cudaDriverVersion 13000
+jwb0279:2131326:2131326 [0] NCCL INFO cudaDriverVersion 13000
+jwb0279:2131324:2131324 [0] NCCL INFO NET/Plugin : Plugin load (libnccl-net.so) returned 2 : libnccl-net.so: cannot open shared object file: No such file or directory
+jwb0279:2131324:2131324 [0] NCCL INFO NET/Plugin : No plugin found, using internal implementation
+jwb0279:2131325:2131325 [0] NCCL INFO NET/Plugin : Plugin load (libnccl-net.so) returned 2 : libnccl-net.so: cannot open shared object file: No such file or directory
+jwb0279:2131325:2131325 [0] NCCL INFO NET/Plugin : No plugin found, using internal implementation
+jwb0285:3929214:3929214 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0285:3929212:3929212 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0285:3929211:3929211 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0279:2131326:2131326 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0279:2131326:2131326 [0] NCCL INFO Bootstrap : Using ib0:10.13.23.217<0>
+jwb0286:1942308:1942308 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0286:1942308:1942308 [0] NCCL INFO Bootstrap : Using ib0:10.13.23.224<0>
+jwb0285:3929211:3929211 [0] NCCL INFO Bootstrap : Using ib0:10.13.23.223<0>
+jwb0285:3929212:3929212 [0] NCCL INFO Bootstrap : Using ib0:10.13.23.223<0>
+jwb0285:3929214:3929214 [0] NCCL INFO Bootstrap : Using ib0:10.13.23.223<0>
+jwb0286:1942307:1942307 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0286:1942305:1942305 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0286:1942307:1942307 [0] NCCL INFO Bootstrap : Using ib0:10.13.23.224<0>
+jwb0286:1942305:1942305 [0] NCCL INFO Bootstrap : Using ib0:10.13.23.224<0>
+jwb0279:2131326:2131326 [0] NCCL INFO NET/Plugin : Plugin load (libnccl-net.so) returned 2 : libnccl-net.so: cannot open shared object file: No such file or directory
+jwb0279:2131326:2131326 [0] NCCL INFO NET/Plugin : No plugin found, using internal implementation
+jwb0286:1942308:1942308 [0] NCCL INFO NET/Plugin : Plugin load (libnccl-net.so) returned 2 : libnccl-net.so: cannot open shared object file: No such file or directory
+jwb0286:1942308:1942308 [0] NCCL INFO NET/Plugin : No plugin found, using internal implementation
+jwb0286:1942307:1942307 [0] NCCL INFO NET/Plugin : Plugin load (libnccl-net.so) returned 2 : libnccl-net.so: cannot open shared object file: No such file or directory
+jwb0286:1942307:1942307 [0] NCCL INFO NET/Plugin : No plugin found, using internal implementation
+jwb0286:1942305:1942305 [0] NCCL INFO NET/Plugin : Plugin load (libnccl-net.so) returned 2 : libnccl-net.so: cannot open shared object file: No such file or directory
+jwb0286:1942305:1942305 [0] NCCL INFO NET/Plugin : No plugin found, using internal implementation
+jwb0285:3929213:3929213 [0] NCCL INFO cudaDriverVersion 13000
+jwb0285:3929211:3929211 [0] NCCL INFO NET/Plugin : Plugin load (libnccl-net.so) returned 2 : libnccl-net.so: cannot open shared object file: No such file or directory
+jwb0285:3929211:3929211 [0] NCCL INFO NET/Plugin : No plugin found, using internal implementation
+jwb0285:3929212:3929212 [0] NCCL INFO NET/Plugin : Plugin load (libnccl-net.so) returned 2 : libnccl-net.so: cannot open shared object file: No such file or directory
+jwb0285:3929212:3929212 [0] NCCL INFO NET/Plugin : No plugin found, using internal implementation
+jwb0285:3929214:3929214 [0] NCCL INFO NET/Plugin : Plugin load (libnccl-net.so) returned 2 : libnccl-net.so: cannot open shared object file: No such file or directory
+jwb0285:3929214:3929214 [0] NCCL INFO NET/Plugin : No plugin found, using internal implementation
+jwb0285:3929213:3929213 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0285:3929213:3929213 [0] NCCL INFO Bootstrap : Using ib0:10.13.23.223<0>
+jwb0285:3929213:3929213 [0] NCCL INFO NET/Plugin : Plugin load (libnccl-net.so) returned 2 : libnccl-net.so: cannot open shared object file: No such file or directory
+jwb0285:3929213:3929213 [0] NCCL INFO NET/Plugin : No plugin found, using internal implementation
+jwb0286:1942306:1942306 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0286:1942306:1942306 [0] NCCL INFO Bootstrap : Using ib0:10.13.23.224<0>
+jwb0286:1942306:1942306 [0] NCCL INFO NET/Plugin : Plugin load (libnccl-net.so) returned 2 : libnccl-net.so: cannot open shared object file: No such file or directory
+jwb0286:1942306:1942306 [0] NCCL INFO NET/Plugin : No plugin found, using internal implementation
+jwb0288:2530299:2530299 [0] NCCL INFO cudaDriverVersion 13000
+jwb0288:2530297:2530297 [0] NCCL INFO cudaDriverVersion 13000
+jwb0288:2530300:2530300 [0] NCCL INFO cudaDriverVersion 13000
+jwb0288:2530298:2530298 [0] NCCL INFO cudaDriverVersion 13000
+jwb0288:2530299:2530299 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0288:2530297:2530297 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0288:2530300:2530300 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0288:2530297:2530297 [0] NCCL INFO Bootstrap : Using ib0:10.13.23.226<0>
+jwb0288:2530299:2530299 [0] NCCL INFO Bootstrap : Using ib0:10.13.23.226<0>
+jwb0288:2530300:2530300 [0] NCCL INFO Bootstrap : Using ib0:10.13.23.226<0>
+jwb0288:2530297:2530297 [0] NCCL INFO NET/Plugin : Plugin load (libnccl-net.so) returned 2 : libnccl-net.so: cannot open shared object file: No such file or directory
+jwb0288:2530297:2530297 [0] NCCL INFO NET/Plugin : No plugin found, using internal implementation
+jwb0288:2530300:2530300 [0] NCCL INFO NET/Plugin : Plugin load (libnccl-net.so) returned 2 : libnccl-net.so: cannot open shared object file: No such file or directory
+jwb0288:2530300:2530300 [0] NCCL INFO NET/Plugin : No plugin found, using internal implementation
+jwb0288:2530299:2530299 [0] NCCL INFO NET/Plugin : Plugin load (libnccl-net.so) returned 2 : libnccl-net.so: cannot open shared object file: No such file or directory
+jwb0288:2530299:2530299 [0] NCCL INFO NET/Plugin : No plugin found, using internal implementation
+jwb0288:2530298:2530298 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0288:2530298:2530298 [0] NCCL INFO Bootstrap : Using ib0:10.13.23.226<0>
+jwb0288:2530298:2530298 [0] NCCL INFO NET/Plugin : Plugin load (libnccl-net.so) returned 2 : libnccl-net.so: cannot open shared object file: No such file or directory
+jwb0288:2530298:2530298 [0] NCCL INFO NET/Plugin : No plugin found, using internal implementation
+jwb0279:2131325:2131520 [0] NCCL INFO NCCL_IB_DISABLE set by environment to 0.
+jwb0279:2131327:2131519 [0] NCCL INFO NCCL_IB_DISABLE set by environment to 0.
+jwb0279:2131326:2131522 [0] NCCL INFO NCCL_IB_DISABLE set by environment to 0.
+jwb0279:2131325:2131520 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0279:2131327:2131519 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0279:2131326:2131522 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0286:1942308:1942488 [0] NCCL INFO NCCL_IB_DISABLE set by environment to 0.
+jwb0279:2131324:2131521 [0] NCCL INFO NCCL_IB_DISABLE set by environment to 0.
+jwb0279:2131324:2131521 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0286:1942308:1942488 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0286:1942306:1942493 [0] NCCL INFO NCCL_IB_DISABLE set by environment to 0.
+jwb0286:1942306:1942493 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0286:1942305:1942489 [0] NCCL INFO NCCL_IB_DISABLE set by environment to 0.
+jwb0286:1942305:1942489 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0285:3929212:3929397 [0] NCCL INFO NCCL_IB_DISABLE set by environment to 0.
+jwb0285:3929211:3929399 [0] NCCL INFO NCCL_IB_DISABLE set by environment to 0.
+jwb0286:1942307:1942490 [0] NCCL INFO NCCL_IB_DISABLE set by environment to 0.
+jwb0286:1942307:1942490 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0285:3929211:3929399 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0285:3929212:3929397 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0279:2131327:2131519 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB [1]mlx5_1:1/IB [2]mlx5_2:1/IB [3]mlx5_3:1/IB [RO]; OOB ib0:10.13.23.217<0>
+jwb0279:2131327:2131519 [0] NCCL INFO Using network IB
+jwb0288:2530299:2530491 [0] NCCL INFO NCCL_IB_DISABLE set by environment to 0.
+jwb0288:2530300:2530492 [0] NCCL INFO NCCL_IB_DISABLE set by environment to 0.
+jwb0279:2131327:2131519 [0] NCCL INFO DMA-BUF is available on GPU device 0
+jwb0288:2530300:2530492 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0288:2530299:2530491 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0288:2530297:2530493 [0] NCCL INFO NCCL_IB_DISABLE set by environment to 0.
+jwb0288:2530297:2530493 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0288:2530298:2530494 [0] NCCL INFO NCCL_IB_DISABLE set by environment to 0.
+jwb0288:2530298:2530494 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0279:2131325:2131520 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB [1]mlx5_1:1/IB [2]mlx5_2:1/IB [3]mlx5_3:1/IB [RO]; OOB ib0:10.13.23.217<0>
+jwb0279:2131325:2131520 [0] NCCL INFO Using network IB
+jwb0279:2131326:2131522 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB [1]mlx5_1:1/IB [2]mlx5_2:1/IB [3]mlx5_3:1/IB [RO]; OOB ib0:10.13.23.217<0>
+jwb0279:2131326:2131522 [0] NCCL INFO Using network IB
+jwb0279:2131324:2131521 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB [1]mlx5_1:1/IB [2]mlx5_2:1/IB [3]mlx5_3:1/IB [RO]; OOB ib0:10.13.23.217<0>
+jwb0279:2131324:2131521 [0] NCCL INFO Using network IB
+jwb0286:1942306:1942493 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB [1]mlx5_1:1/IB [2]mlx5_2:1/IB [3]mlx5_3:1/IB [RO]; OOB ib0:10.13.23.224<0>
+jwb0286:1942306:1942493 [0] NCCL INFO Using network IB
+jwb0286:1942305:1942489 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB [1]mlx5_1:1/IB [2]mlx5_2:1/IB [3]mlx5_3:1/IB [RO]; OOB ib0:10.13.23.224<0>
+jwb0286:1942305:1942489 [0] NCCL INFO Using network IB
+jwb0286:1942308:1942488 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB [1]mlx5_1:1/IB [2]mlx5_2:1/IB [3]mlx5_3:1/IB [RO]; OOB ib0:10.13.23.224<0>
+jwb0286:1942308:1942488 [0] NCCL INFO Using network IB
+jwb0286:1942307:1942490 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB [1]mlx5_1:1/IB [2]mlx5_2:1/IB [3]mlx5_3:1/IB [RO]; OOB ib0:10.13.23.224<0>
+jwb0286:1942307:1942490 [0] NCCL INFO Using network IB
+jwb0279:2131325:2131520 [0] NCCL INFO DMA-BUF is available on GPU device 0
+jwb0279:2131326:2131522 [0] NCCL INFO DMA-BUF is available on GPU device 0
+jwb0285:3929212:3929397 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB [1]mlx5_1:1/IB [2]mlx5_2:1/IB [3]mlx5_3:1/IB [RO]; OOB ib0:10.13.23.223<0>
+jwb0285:3929212:3929397 [0] NCCL INFO Using network IB
+jwb0285:3929211:3929399 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB [1]mlx5_1:1/IB [2]mlx5_2:1/IB [3]mlx5_3:1/IB [RO]; OOB ib0:10.13.23.223<0>
+jwb0285:3929211:3929399 [0] NCCL INFO Using network IB
+jwb0279:2131324:2131521 [0] NCCL INFO DMA-BUF is available on GPU device 0
+jwb0285:3929213:3929400 [0] NCCL INFO NCCL_IB_DISABLE set by environment to 0.
+jwb0286:1942305:1942489 [0] NCCL INFO DMA-BUF is available on GPU device 0
+jwb0286:1942308:1942488 [0] NCCL INFO DMA-BUF is available on GPU device 0
+jwb0285:3929214:3929398 [0] NCCL INFO NCCL_IB_DISABLE set by environment to 0.
+jwb0286:1942306:1942493 [0] NCCL INFO DMA-BUF is available on GPU device 0
+jwb0285:3929213:3929400 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0285:3929214:3929398 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to ib0
+jwb0286:1942307:1942490 [0] NCCL INFO DMA-BUF is available on GPU device 0
+jwb0288:2530299:2530491 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB [1]mlx5_1:1/IB [2]mlx5_2:1/IB [3]mlx5_3:1/IB [RO]; OOB ib0:10.13.23.226<0>
+jwb0288:2530299:2530491 [0] NCCL INFO Using network IB
+jwb0288:2530300:2530492 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB [1]mlx5_1:1/IB [2]mlx5_2:1/IB [3]mlx5_3:1/IB [RO]; OOB ib0:10.13.23.226<0>
+jwb0288:2530300:2530492 [0] NCCL INFO Using network IB
+jwb0288:2530297:2530493 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB [1]mlx5_1:1/IB [2]mlx5_2:1/IB [3]mlx5_3:1/IB [RO]; OOB ib0:10.13.23.226<0>
+jwb0288:2530297:2530493 [0] NCCL INFO Using network IB
+jwb0285:3929212:3929397 [0] NCCL INFO DMA-BUF is available on GPU device 0
+jwb0285:3929211:3929399 [0] NCCL INFO DMA-BUF is available on GPU device 0
+jwb0288:2530298:2530494 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB [1]mlx5_1:1/IB [2]mlx5_2:1/IB [3]mlx5_3:1/IB [RO]; OOB ib0:10.13.23.226<0>
+jwb0288:2530298:2530494 [0] NCCL INFO Using network IB
+jwb0288:2530299:2530491 [0] NCCL INFO DMA-BUF is available on GPU device 0
+jwb0288:2530300:2530492 [0] NCCL INFO DMA-BUF is available on GPU device 0
+jwb0288:2530297:2530493 [0] NCCL INFO DMA-BUF is available on GPU device 0
+jwb0288:2530298:2530494 [0] NCCL INFO DMA-BUF is available on GPU device 0
+jwb0285:3929214:3929398 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB [1]mlx5_1:1/IB [2]mlx5_2:1/IB [3]mlx5_3:1/IB [RO]; OOB ib0:10.13.23.223<0>
+jwb0285:3929214:3929398 [0] NCCL INFO Using network IB
+jwb0285:3929214:3929398 [0] NCCL INFO DMA-BUF is available on GPU device 0
+jwb0285:3929213:3929400 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/IB [1]mlx5_1:1/IB [2]mlx5_2:1/IB [3]mlx5_3:1/IB [RO]; OOB ib0:10.13.23.223<0>
+jwb0285:3929213:3929400 [0] NCCL INFO Using network IB
+jwb0285:3929213:3929400 [0] NCCL INFO DMA-BUF is available on GPU device 0
+jwb0288:2530297:2530493 [0] NCCL INFO comm 0xab9baa0 rank 15 nranks 16 cudaDev 0 nvmlDev 3 busId c4000 commId 0xde84662fa619b53a - Init START
+jwb0288:2530300:2530492 [0] NCCL INFO comm 0xac5a1f0 rank 13 nranks 16 cudaDev 0 nvmlDev 1 busId 44000 commId 0xde84662fa619b53a - Init START
+jwb0288:2530299:2530491 [0] NCCL INFO comm 0xaaf3ef0 rank 14 nranks 16 cudaDev 0 nvmlDev 2 busId 84000 commId 0xde84662fa619b53a - Init START
+jwb0288:2530298:2530494 [0] NCCL INFO comm 0x9a0ddd0 rank 12 nranks 16 cudaDev 0 nvmlDev 0 busId 3000 commId 0xde84662fa619b53a - Init START
+jwb0279:2131327:2131519 [0] NCCL INFO comm 0xa170910 rank 0 nranks 16 cudaDev 0 nvmlDev 0 busId 3000 commId 0xde84662fa619b53a - Init START
+jwb0279:2131326:2131522 [0] NCCL INFO comm 0xa8c2b30 rank 1 nranks 16 cudaDev 0 nvmlDev 1 busId 44000 commId 0xde84662fa619b53a - Init START
+jwb0279:2131325:2131520 [0] NCCL INFO comm 0xb0bf2a0 rank 3 nranks 16 cudaDev 0 nvmlDev 3 busId c4000 commId 0xde84662fa619b53a - Init START
+jwb0285:3929214:3929398 [0] NCCL INFO comm 0x9f3dab0 rank 5 nranks 16 cudaDev 0 nvmlDev 1 busId 44000 commId 0xde84662fa619b53a - Init START
+jwb0279:2131324:2131521 [0] NCCL INFO comm 0x948ffd0 rank 2 nranks 16 cudaDev 0 nvmlDev 2 busId 84000 commId 0xde84662fa619b53a - Init START
+jwb0285:3929211:3929399 [0] NCCL INFO comm 0x953c690 rank 7 nranks 16 cudaDev 0 nvmlDev 3 busId c4000 commId 0xde84662fa619b53a - Init START
+jwb0285:3929212:3929397 [0] NCCL INFO comm 0xae08b40 rank 4 nranks 16 cudaDev 0 nvmlDev 0 busId 3000 commId 0xde84662fa619b53a - Init START
+jwb0285:3929213:3929400 [0] NCCL INFO comm 0x9f71a50 rank 6 nranks 16 cudaDev 0 nvmlDev 2 busId 84000 commId 0xde84662fa619b53a - Init START
+jwb0286:1942307:1942490 [0] NCCL INFO comm 0xac672d0 rank 11 nranks 16 cudaDev 0 nvmlDev 3 busId c4000 commId 0xde84662fa619b53a - Init START
+jwb0286:1942305:1942489 [0] NCCL INFO comm 0x961cb00 rank 9 nranks 16 cudaDev 0 nvmlDev 1 busId 44000 commId 0xde84662fa619b53a - Init START
+jwb0286:1942308:1942488 [0] NCCL INFO comm 0xa6f0b00 rank 10 nranks 16 cudaDev 0 nvmlDev 2 busId 84000 commId 0xde84662fa619b53a - Init START
+jwb0286:1942306:1942493 [0] NCCL INFO comm 0x9c7cc10 rank 8 nranks 16 cudaDev 0 nvmlDev 0 busId 3000 commId 0xde84662fa619b53a - Init START
+jwb0288:2530297:2530493 [0] NCCL INFO Setting affinity for GPU 3 to 0fc000,0000000f,c0000000
+jwb0288:2530297:2530493 [0] NCCL INFO NVLS multicast support is not available on dev 0
+jwb0279:2131326:2131522 [0] NCCL INFO Setting affinity for GPU 1 to 0fc00000,00000fc0
+jwb0279:2131326:2131522 [0] NCCL INFO NVLS multicast support is not available on dev 0
+jwb0288:2530298:2530494 [0] NCCL INFO Setting affinity for GPU 0 to fc,00000000,00fc0000
+jwb0288:2530298:2530494 [0] NCCL INFO NVLS multicast support is not available on dev 0
+jwb0288:2530299:2530491 [0] NCCL INFO Setting affinity for GPU 2 to fc000000,0000fc00,00000000
+jwb0288:2530299:2530491 [0] NCCL INFO NVLS multicast support is not available on dev 0
+jwb0288:2530300:2530492 [0] NCCL INFO Setting affinity for GPU 1 to 0fc00000,00000fc0
+jwb0288:2530300:2530492 [0] NCCL INFO NVLS multicast support is not available on dev 0
+jwb0279:2131325:2131520 [0] NCCL INFO Setting affinity for GPU 3 to 0fc000,0000000f,c0000000
+jwb0279:2131325:2131520 [0] NCCL INFO NVLS multicast support is not available on dev 0
+jwb0285:3929211:3929399 [0] NCCL INFO Setting affinity for GPU 3 to 0fc000,0000000f,c0000000
+jwb0285:3929211:3929399 [0] NCCL INFO NVLS multicast support is not available on dev 0
+jwb0286:1942307:1942490 [0] NCCL INFO Setting affinity for GPU 3 to 0fc000,0000000f,c0000000
+jwb0285:3929213:3929400 [0] NCCL INFO Setting affinity for GPU 2 to fc000000,0000fc00,00000000
+jwb0285:3929213:3929400 [0] NCCL INFO NVLS multicast support is not available on dev 0
+jwb0286:1942307:1942490 [0] NCCL INFO NVLS multicast support is not available on dev 0
+jwb0286:1942305:1942489 [0] NCCL INFO Setting affinity for GPU 1 to 0fc00000,00000fc0
+jwb0286:1942305:1942489 [0] NCCL INFO NVLS multicast support is not available on dev 0
+jwb0286:1942308:1942488 [0] NCCL INFO Setting affinity for GPU 2 to fc000000,0000fc00,00000000
+jwb0286:1942308:1942488 [0] NCCL INFO NVLS multicast support is not available on dev 0
+jwb0286:1942306:1942493 [0] NCCL INFO Setting affinity for GPU 0 to fc,00000000,00fc0000
+jwb0286:1942306:1942493 [0] NCCL INFO NVLS multicast support is not available on dev 0
+jwb0279:2131324:2131521 [0] NCCL INFO Setting affinity for GPU 2 to fc000000,0000fc00,00000000
+jwb0285:3929214:3929398 [0] NCCL INFO Setting affinity for GPU 1 to 0fc00000,00000fc0
+jwb0285:3929214:3929398 [0] NCCL INFO NVLS multicast support is not available on dev 0
+jwb0285:3929212:3929397 [0] NCCL INFO Setting affinity for GPU 0 to fc,00000000,00fc0000
+jwb0285:3929212:3929397 [0] NCCL INFO NVLS multicast support is not available on dev 0
+jwb0279:2131324:2131521 [0] NCCL INFO NVLS multicast support is not available on dev 0
+jwb0279:2131327:2131519 [0] NCCL INFO Setting affinity for GPU 0 to fc,00000000,00fc0000
+jwb0279:2131327:2131519 [0] NCCL INFO NVLS multicast support is not available on dev 0
+jwb0286:1942308:1942488 [0] NCCL INFO Trees [0] 11/-1/-1->10->9 [1] -1/-1/-1->10->8 [2] 8/14/-1->10->2 [3] 9/7/-1->10->11 [4] 11/-1/-1->10->9 [5] -1/-1/-1->10->8 [6] 8/-1/-1->10->4 [7] 9/-1/-1->10->11
+jwb0286:1942308:1942488 [0] NCCL INFO P2P Chunksize set to 131072
+jwb0286:1942307:1942490 [0] NCCL INFO Trees [0] -1/-1/-1->11->10 [1] 8/5/-1->11->9 [2] 9/-1/-1->11->8 [3] 10/15/-1->11->3 [4] -1/-1/-1->11->10 [5] 8/-1/-1->11->9 [6] 9/-1/-1->11->8 [7] 10/-1/-1->11->6
+jwb0286:1942307:1942490 [0] NCCL INFO P2P Chunksize set to 131072
+jwb0286:1942305:1942489 [0] NCCL INFO Trees [0] 10/4/-1->9->8 [1] 11/13/-1->9->1 [2] -1/-1/-1->9->11 [3] 8/-1/-1->9->10 [4] 10/-1/-1->9->8 [5] 11/-1/-1->9->7 [6] -1/-1/-1->9->11 [7] 8/-1/-1->9->10
+jwb0286:1942305:1942489 [0] NCCL INFO P2P Chunksize set to 131072
+jwb0286:1942306:1942493 [0] NCCL INFO Trees [0] 9/12/-1->8->0 [1] 10/-1/-1->8->11 [2] 11/6/-1->8->10 [3] -1/-1/-1->8->9 [4] 9/-1/-1->8->5 [5] 10/-1/-1->8->11 [6] 11/-1/-1->8->10 [7] -1/-1/-1->8->9
+jwb0286:1942306:1942493 [0] NCCL INFO P2P Chunksize set to 131072
+jwb0288:2530297:2530493 [0] NCCL INFO Trees [0] -1/-1/-1->15->14 [1] 12/-1/-1->15->13 [2] 13/-1/-1->15->12 [3] 14/-1/-1->15->11 [4] -1/-1/-1->15->14 [5] 12/-1/-1->15->13 [6] 13/-1/-1->15->12 [7] 14/7/-1->15->-1
+jwb0288:2530297:2530493 [0] NCCL INFO P2P Chunksize set to 131072
+jwb0288:2530299:2530491 [0] NCCL INFO Trees [0] 15/-1/-1->14->13 [1] -1/-1/-1->14->12 [2] 12/-1/-1->14->10 [3] 13/-1/-1->14->15 [4] 15/-1/-1->14->13 [5] -1/-1/-1->14->12 [6] 12/6/-1->14->-1 [7] 13/-1/-1->14->15
+jwb0288:2530299:2530491 [0] NCCL INFO P2P Chunksize set to 131072
+jwb0288:2530298:2530494 [0] NCCL INFO Trees [0] 13/-1/-1->12->8 [1] 14/-1/-1->12->15 [2] 15/-1/-1->12->14 [3] -1/-1/-1->12->13 [4] 13/4/-1->12->-1 [5] 14/-1/-1->12->15 [6] 15/-1/-1->12->14 [7] -1/-1/-1->12->13
+jwb0288:2530298:2530494 [0] NCCL INFO P2P Chunksize set to 131072
+jwb0288:2530300:2530492 [0] NCCL INFO Trees [0] 14/-1/-1->13->12 [1] 15/-1/-1->13->9 [2] -1/-1/-1->13->15 [3] 12/-1/-1->13->14 [4] 14/-1/-1->13->12 [5] 15/5/-1->13->-1 [6] -1/-1/-1->13->15 [7] 12/-1/-1->13->14
+jwb0288:2530300:2530492 [0] NCCL INFO P2P Chunksize set to 131072
+jwb0279:2131327:2131519 [0] NCCL INFO Channel 00/08 :    0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15
+jwb0279:2131327:2131519 [0] NCCL INFO Channel 01/08 :    0   3   2   5   4   7   6   9   8  11  10  13  12  15  14   1
+jwb0279:2131327:2131519 [0] NCCL INFO Channel 02/08 :    0   3   6   5   4   7  10   9   8  11  14  13  12  15   2   1
+jwb0279:2131327:2131519 [0] NCCL INFO Channel 03/08 :    0   7   6   5   4  11  10   9   8  15  14  13  12   3   2   1
+jwb0279:2131327:2131519 [0] NCCL INFO Channel 04/08 :    0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15
+jwb0279:2131327:2131519 [0] NCCL INFO Channel 05/08 :    0   3   2   5   4   7   6   9   8  11  10  13  12  15  14   1
+jwb0279:2131327:2131519 [0] NCCL INFO Channel 06/08 :    0   3   6   5   4   7  10   9   8  11  14  13  12  15   2   1
+jwb0279:2131327:2131519 [0] NCCL INFO Channel 07/08 :    0   7   6   5   4  11  10   9   8  15  14  13  12   3   2   1
+jwb0279:2131325:2131520 [0] NCCL INFO Trees [0] -1/-1/-1->3->2 [1] 0/-1/-1->3->1 [2] 1/-1/-1->3->0 [3] 2/11/-1->3->-1 [4] -1/-1/-1->3->2 [5] 0/-1/-1->3->1 [6] 1/-1/-1->3->0 [7] 2/-1/-1->3->7
+jwb0279:2131325:2131520 [0] NCCL INFO P2P Chunksize set to 131072
+jwb0285:3929211:3929399 [0] NCCL INFO Trees [0] -1/-1/-1->7->6 [1] 4/-1/-1->7->5 [2] 5/-1/-1->7->4 [3] 6/-1/-1->7->10 [4] -1/-1/-1->7->6 [5] 4/9/-1->7->5 [6] 5/-1/-1->7->4 [7] 6/3/-1->7->15
+jwb0285:3929211:3929399 [0] NCCL INFO P2P Chunksize set to 131072
+jwb0279:2131326:2131522 [0] NCCL INFO Trees [0] 2/-1/-1->1->0 [1] 3/9/-1->1->-1 [2] -1/-1/-1->1->3 [3] 0/-1/-1->1->2 [4] 2/-1/-1->1->0 [5] 3/-1/-1->1->5 [6] -1/-1/-1->1->3 [7] 0/-1/-1->1->2
+jwb0279:2131326:2131522 [0] NCCL INFO P2P Chunksize set to 131072
+jwb0279:2131327:2131519 [0] NCCL INFO Trees [0] 1/8/-1->0->-1 [1] 2/-1/-1->0->3 [2] 3/-1/-1->0->2 [3] -1/-1/-1->0->1 [4] 1/-1/-1->0->4 [5] 2/-1/-1->0->3 [6] 3/-1/-1->0->2 [7] -1/-1/-1->0->1
+jwb0279:2131327:2131519 [0] NCCL INFO P2P Chunksize set to 131072
+jwb0279:2131324:2131521 [0] NCCL INFO Trees [0] 3/-1/-1->2->1 [1] -1/-1/-1->2->0 [2] 0/10/-1->2->-1 [3] 1/-1/-1->2->3 [4] 3/-1/-1->2->1 [5] -1/-1/-1->2->0 [6] 0/-1/-1->2->6 [7] 1/-1/-1->2->3
+jwb0279:2131324:2131521 [0] NCCL INFO P2P Chunksize set to 131072
+jwb0285:3929212:3929397 [0] NCCL INFO Trees [0] 5/-1/-1->4->9 [1] 6/-1/-1->4->7 [2] 7/-1/-1->4->6 [3] -1/-1/-1->4->5 [4] 5/0/-1->4->12 [5] 6/-1/-1->4->7 [6] 7/10/-1->4->6 [7] -1/-1/-1->4->5
+jwb0285:3929212:3929397 [0] NCCL INFO P2P Chunksize set to 131072
+jwb0285:3929213:3929400 [0] NCCL INFO Trees [0] 7/-1/-1->6->5 [1] -1/-1/-1->6->4 [2] 4/-1/-1->6->8 [3] 5/-1/-1->6->7 [4] 7/-1/-1->6->5 [5] -1/-1/-1->6->4 [6] 4/2/-1->6->14 [7] 5/11/-1->6->7
+jwb0285:3929213:3929400 [0] NCCL INFO P2P Chunksize set to 131072
+jwb0285:3929214:3929398 [0] NCCL INFO Trees [0] 6/-1/-1->5->4 [1] 7/-1/-1->5->11 [2] -1/-1/-1->5->7 [3] 4/-1/-1->5->6 [4] 6/8/-1->5->4 [5] 7/1/-1->5->13 [6] -1/-1/-1->5->7 [7] 4/-1/-1->5->6
+jwb0285:3929214:3929398 [0] NCCL INFO P2P Chunksize set to 131072
+jwb0285:3929213:3929400 [0] NCCL INFO Channel 00/0 : 6[2] -> 7[3] via P2P/IPC/read
+jwb0285:3929214:3929398 [0] NCCL INFO Channel 00/0 : 5[1] -> 6[2] via P2P/IPC/read
+jwb0288:2530299:2530491 [0] NCCL INFO Channel 00/0 : 14[2] -> 15[3] via P2P/IPC/read
+jwb0288:2530300:2530492 [0] NCCL INFO Channel 00/0 : 13[1] -> 14[2] via P2P/IPC/read
+jwb0286:1942305:1942489 [0] NCCL INFO Channel 00/0 : 9[1] -> 10[2] via P2P/IPC/read
+jwb0285:3929213:3929400 [0] NCCL INFO Channel 04/0 : 6[2] -> 7[3] via P2P/IPC/read
+jwb0288:2530299:2530491 [0] NCCL INFO Channel 04/0 : 14[2] -> 15[3] via P2P/IPC/read
+jwb0285:3929214:3929398 [0] NCCL INFO Channel 04/0 : 5[1] -> 6[2] via P2P/IPC/read
+jwb0288:2530300:2530492 [0] NCCL INFO Channel 04/0 : 13[1] -> 14[2] via P2P/IPC/read
+jwb0286:1942308:1942488 [0] NCCL INFO Channel 00/0 : 10[2] -> 11[3] via P2P/IPC/read
+jwb0279:2131324:2131521 [0] NCCL INFO Channel 00/0 : 2[2] -> 3[3] via P2P/IPC/read
+jwb0279:2131326:2131522 [0] NCCL INFO Channel 00/0 : 1[1] -> 2[2] via P2P/IPC/read
+jwb0286:1942305:1942489 [0] NCCL INFO Channel 04/0 : 9[1] -> 10[2] via P2P/IPC/read
+jwb0279:2131324:2131521 [0] NCCL INFO Channel 04/0 : 2[2] -> 3[3] via P2P/IPC/read
+jwb0286:1942308:1942488 [0] NCCL INFO Channel 04/0 : 10[2] -> 11[3] via P2P/IPC/read
+jwb0279:2131326:2131522 [0] NCCL INFO Channel 04/0 : 1[1] -> 2[2] via P2P/IPC/read
+jwb0286:1942306:1942493 [0] NCCL INFO Channel 00/0 : 7[3] -> 8[0] [receive] via NET/IB/0/GDRDMA
+jwb0286:1942307:1942490 [0] NCCL INFO Channel 00/0 : 11[3] -> 12[0] [send] via NET/IB/0(8)/GDRDMA
+jwb0279:2131327:2131519 [0] NCCL INFO Channel 00/0 : 15[3] -> 0[0] [receive] via NET/IB/0/GDRDMA
+jwb0279:2131325:2131520 [0] NCCL INFO Channel 00/0 : 3[3] -> 4[0] [send] via NET/IB/0(0)/GDRDMA
+jwb0279:2131327:2131519 [0] NCCL INFO Channel 04/0 : 15[3] -> 0[0] [receive] via NET/IB/0/GDRDMA
+jwb0279:2131327:2131519 [0] NCCL INFO Channel 00/0 : 0[0] -> 1[1] via P2P/IPC/read
+jwb0286:1942306:1942493 [0] NCCL INFO Channel 04/0 : 7[3] -> 8[0] [receive] via NET/IB/0/GDRDMA
+jwb0286:1942306:1942493 [0] NCCL INFO Channel 00/0 : 8[0] -> 9[1] via P2P/IPC/read
+jwb0285:3929212:3929397 [0] NCCL INFO Channel 00/0 : 3[3] -> 4[0] [receive] via NET/IB/0/GDRDMA
+jwb0285:3929211:3929399 [0] NCCL INFO Channel 00/0 : 7[3] -> 8[0] [send] via NET/IB/0(4)/GDRDMA
+jwb0286:1942307:1942490 [0] NCCL INFO Channel 04/0 : 11[3] -> 12[0] [send] via NET/IB/0(8)/GDRDMA
+jwb0288:2530298:2530494 [0] NCCL INFO Channel 00/0 : 11[3] -> 12[0] [receive] via NET/IB/0/GDRDMA
+jwb0279:2131325:2131520 [0] NCCL INFO Channel 04/0 : 3[3] -> 4[0] [send] via NET/IB/0(0)/GDRDMA
+jwb0288:2530297:2530493 [0] NCCL INFO Channel 00/0 : 15[3] -> 0[0] [send] via NET/IB/0(12)/GDRDMA
+jwb0285:3929212:3929397 [0] NCCL INFO Channel 04/0 : 3[3] -> 4[0] [receive] via NET/IB/0/GDRDMA
+jwb0285:3929212:3929397 [0] NCCL INFO Channel 00/0 : 4[0] -> 5[1] via P2P/IPC/read
+jwb0285:3929211:3929399 [0] NCCL INFO Channel 04/0 : 7[3] -> 8[0] [send] via NET/IB/0(4)/GDRDMA
+jwb0288:2530298:2530494 [0] NCCL INFO Channel 04/0 : 11[3] -> 12[0] [receive] via NET/IB/0/GDRDMA
+jwb0288:2530298:2530494 [0] NCCL INFO Channel 00/0 : 12[0] -> 13[1] via P2P/IPC/read
+jwb0288:2530297:2530493 [0] NCCL INFO Channel 04/0 : 15[3] -> 0[0] [send] via NET/IB/0(12)/GDRDMA
+jwb0279:2131327:2131519 [0] NCCL INFO Channel 04/0 : 0[0] -> 1[1] via P2P/IPC/read
+jwb0286:1942306:1942493 [0] NCCL INFO Channel 04/0 : 8[0] -> 9[1] via P2P/IPC/read
+jwb0285:3929212:3929397 [0] NCCL INFO Channel 04/0 : 4[0] -> 5[1] via P2P/IPC/read
+jwb0288:2530298:2530494 [0] NCCL INFO Channel 04/0 : 12[0] -> 13[1] via P2P/IPC/read
+jwb0286:1942306:1942493 [0] NCCL INFO Channel 01/0 : 8[0] -> 11[3] via P2P/IPC/read
+jwb0279:2131327:2131519 [0] NCCL INFO Channel 01/0 : 0[0] -> 3[3] via P2P/IPC/read
+jwb0279:2131327:2131519 [0] NCCL INFO Channel 02/0 : 0[0] -> 3[3] via P2P/IPC/read
+jwb0285:3929212:3929397 [0] NCCL INFO Channel 01/0 : 4[0] -> 7[3] via P2P/IPC/read
+jwb0286:1942306:1942493 [0] NCCL INFO Channel 02/0 : 8[0] -> 11[3] via P2P/IPC/read
+jwb0288:2530298:2530494 [0] NCCL INFO Channel 01/0 : 12[0] -> 15[3] via P2P/IPC/read
+jwb0286:1942306:1942493 [0] NCCL INFO Channel 05/0 : 8[0] -> 11[3] via P2P/IPC/read
+jwb0285:3929212:3929397 [0] NCCL INFO Channel 02/0 : 4[0] -> 7[3] via P2P/IPC/read
+jwb0279:2131327:2131519 [0] NCCL INFO Channel 05/0 : 0[0] -> 3[3] via P2P/IPC/read
+jwb0288:2530298:2530494 [0] NCCL INFO Channel 02/0 : 12[0] -> 15[3] via P2P/IPC/read
+jwb0286:1942306:1942493 [0] NCCL INFO Channel 06/0 : 8[0] -> 11[3] via P2P/IPC/read
+jwb0285:3929212:3929397 [0] NCCL INFO Channel 05/0 : 4[0] -> 7[3] via P2P/IPC/read
+jwb0288:2530298:2530494 [0] NCCL INFO Channel 05/0 : 12[0] -> 15[3] via P2P/IPC/read
+jwb0279:2131327:2131519 [0] NCCL INFO Channel 06/0 : 0[0] -> 3[3] via P2P/IPC/read
+jwb0285:3929212:3929397 [0] NCCL INFO Channel 06/0 : 4[0] -> 7[3] via P2P/IPC/read
+jwb0288:2530298:2530494 [0] NCCL INFO Channel 06/0 : 12[0] -> 15[3] via P2P/IPC/read
+jwb0286:1942308:1942488 [0] NCCL INFO Channel 02/0 : 7[3] -> 10[2] [receive] via NET/IB/2/GDRDMA
+jwb0286:1942307:1942490 [0] NCCL INFO Channel 02/0 : 11[3] -> 14[2] [send] via NET/IB/2(10)/GDRDMA
+jwb0286:1942308:1942488 [0] NCCL INFO Channel 06/0 : 7[3] -> 10[2] [receive] via NET/IB/2/GDRDMA
+jwb0288:2530299:2530491 [0] NCCL INFO Channel 02/0 : 11[3] -> 14[2] [receive] via NET/IB/2/GDRDMA
+jwb0286:1942307:1942490 [0] NCCL INFO Channel 06/0 : 11[3] -> 14[2] [send] via NET/IB/2(10)/GDRDMA
+jwb0288:2530297:2530493 [0] NCCL INFO Channel 02/0 : 15[3] -> 2[2] [send] via NET/IB/2(14)/GDRDMA
+jwb0279:2131324:2131521 [0] NCCL INFO Channel 02/0 : 15[3] -> 2[2] [receive] via NET/IB/2/GDRDMA
+jwb0285:3929213:3929400 [0] NCCL INFO Channel 02/0 : 3[3] -> 6[2] [receive] via NET/IB/2/GDRDMA
+jwb0279:2131325:2131520 [0] NCCL INFO Channel 02/0 : 3[3] -> 6[2] [send] via NET/IB/2(2)/GDRDMA
+jwb0288:2530299:2530491 [0] NCCL INFO Channel 06/0 : 11[3] -> 14[2] [receive] via NET/IB/2/GDRDMA
+jwb0285:3929211:3929399 [0] NCCL INFO Channel 02/0 : 7[3] -> 10[2] [send] via NET/IB/2(6)/GDRDMA
+jwb0285:3929213:3929400 [0] NCCL INFO Channel 06/0 : 3[3] -> 6[2] [receive] via NET/IB/2/GDRDMA
+jwb0288:2530297:2530493 [0] NCCL INFO Channel 06/0 : 15[3] -> 2[2] [send] via NET/IB/2(14)/GDRDMA
+jwb0285:3929211:3929399 [0] NCCL INFO Channel 06/0 : 7[3] -> 10[2] [send] via NET/IB/2(6)/GDRDMA
+jwb0279:2131324:2131521 [0] NCCL INFO Channel 06/0 : 15[3] -> 2[2] [receive] via NET/IB/2/GDRDMA
+jwb0279:2131325:2131520 [0] NCCL INFO Channel 06/0 : 3[3] -> 6[2] [send] via NET/IB/2(2)/GDRDMA
+jwb0286:1942305:1942489 [0] NCCL INFO Channel 01/0 : 6[2] -> 9[1] [receive] via NET/IB/1/GDRDMA
+jwb0279:2131326:2131522 [0] NCCL INFO Channel 01/0 : 14[2] -> 1[1] [receive] via NET/IB/1/GDRDMA
+jwb0279:2131324:2131521 [0] NCCL INFO Channel 01/0 : 2[2] -> 5[1] [send] via NET/IB/1(1)/GDRDMA
+jwb0286:1942308:1942488 [0] NCCL INFO Channel 01/0 : 10[2] -> 13[1] [send] via NET/IB/1(9)/GDRDMA
+jwb0279:2131326:2131522 [0] NCCL INFO Channel 05/0 : 14[2] -> 1[1] [receive] via NET/IB/1/GDRDMA
+jwb0286:1942305:1942489 [0] NCCL INFO Channel 05/0 : 6[2] -> 9[1] [receive] via NET/IB/1/GDRDMA
+jwb0286:1942308:1942488 [0] NCCL INFO Channel 05/0 : 10[2] -> 13[1] [send] via NET/IB/1(9)/GDRDMA
+jwb0279:2131324:2131521 [0] NCCL INFO Channel 05/0 : 2[2] -> 5[1] [send] via NET/IB/1(1)/GDRDMA
+jwb0288:2530300:2530492 [0] NCCL INFO Channel 01/0 : 10[2] -> 13[1] [receive] via NET/IB/1/GDRDMA
+jwb0288:2530299:2530491 [0] NCCL INFO Channel 01/0 : 14[2] -> 1[1] [send] via NET/IB/1(13)/GDRDMA
+jwb0285:3929214:3929398 [0] NCCL INFO Channel 01/0 : 2[2] -> 5[1] [receive] via NET/IB/1/GDRDMA
+jwb0288:2530300:2530492 [0] NCCL INFO Channel 05/0 : 10[2] -> 13[1] [receive] via NET/IB/1/GDRDMA
+jwb0285:3929213:3929400 [0] NCCL INFO Channel 01/0 : 6[2] -> 9[1] [send] via NET/IB/1(5)/GDRDMA
+jwb0288:2530299:2530491 [0] NCCL INFO Channel 05/0 : 14[2] -> 1[1] [send] via NET/IB/1(13)/GDRDMA
+jwb0285:3929214:3929398 [0] NCCL INFO Channel 05/0 : 2[2] -> 5[1] [receive] via NET/IB/1/GDRDMA
+jwb0285:3929213:3929400 [0] NCCL INFO Channel 05/0 : 6[2] -> 9[1] [send] via NET/IB/1(5)/GDRDMA
+jwb0288:2530300:2530492 [0] NCCL INFO Channel 01/0 : 13[1] -> 12[0] via P2P/IPC/read
+jwb0286:1942308:1942488 [0] NCCL INFO Channel 02/0 : 10[2] -> 9[1] via P2P/IPC/read
+jwb0279:2131324:2131521 [0] NCCL INFO Channel 02/0 : 2[2] -> 1[1] via P2P/IPC/read
+jwb0285:3929214:3929398 [0] NCCL INFO Channel 01/0 : 5[1] -> 4[0] via P2P/IPC/read
+jwb0288:2530299:2530491 [0] NCCL INFO Channel 02/0 : 14[2] -> 13[1] via P2P/IPC/read
+jwb0279:2131326:2131522 [0] NCCL INFO Channel 01/0 : 1[1] -> 0[0] via P2P/IPC/read
+jwb0288:2530300:2530492 [0] NCCL INFO Channel 02/0 : 13[1] -> 12[0] via P2P/IPC/read
+jwb0286:1942308:1942488 [0] NCCL INFO Channel 03/0 : 10[2] -> 9[1] via P2P/IPC/read
+jwb0285:3929213:3929400 [0] NCCL INFO Channel 02/0 : 6[2] -> 5[1] via P2P/IPC/read
+jwb0286:1942305:1942489 [0] NCCL INFO Channel 01/0 : 9[1] -> 8[0] via P2P/IPC/read
+jwb0285:3929214:3929398 [0] NCCL INFO Channel 02/0 : 5[1] -> 4[0] via P2P/IPC/read
+jwb0288:2530299:2530491 [0] NCCL INFO Channel 03/0 : 14[2] -> 13[1] via P2P/IPC/read
+jwb0288:2530300:2530492 [0] NCCL INFO Channel 03/0 : 13[1] -> 12[0] via P2P/IPC/read
+jwb0279:2131324:2131521 [0] NCCL INFO Channel 03/0 : 2[2] -> 1[1] via P2P/IPC/read
+jwb0279:2131326:2131522 [0] NCCL INFO Channel 02/0 : 1[1] -> 0[0] via P2P/IPC/read
+jwb0286:1942308:1942488 [0] NCCL INFO Channel 06/0 : 10[2] -> 9[1] via P2P/IPC/read
+jwb0286:1942305:1942489 [0] NCCL INFO Channel 02/0 : 9[1] -> 8[0] via P2P/IPC/read
+jwb0285:3929213:3929400 [0] NCCL INFO Channel 03/0 : 6[2] -> 5[1] via P2P/IPC/read
+jwb0288:2530299:2530491 [0] NCCL INFO Channel 06/0 : 14[2] -> 13[1] via P2P/IPC/read
+jwb0285:3929214:3929398 [0] NCCL INFO Channel 03/0 : 5[1] -> 4[0] via P2P/IPC/read
+jwb0288:2530300:2530492 [0] NCCL INFO Channel 05/0 : 13[1] -> 12[0] via P2P/IPC/read
+jwb0279:2131324:2131521 [0] NCCL INFO Channel 06/0 : 2[2] -> 1[1] via P2P/IPC/read
+jwb0279:2131326:2131522 [0] NCCL INFO Channel 03/0 : 1[1] -> 0[0] via P2P/IPC/read
+jwb0286:1942308:1942488 [0] NCCL INFO Channel 07/0 : 10[2] -> 9[1] via P2P/IPC/read
+jwb0285:3929213:3929400 [0] NCCL INFO Channel 06/0 : 6[2] -> 5[1] via P2P/IPC/read
+jwb0286:1942305:1942489 [0] NCCL INFO Channel 03/0 : 9[1] -> 8[0] via P2P/IPC/read
+jwb0288:2530299:2530491 [0] NCCL INFO Channel 07/0 : 14[2] -> 13[1] via P2P/IPC/read
+jwb0285:3929214:3929398 [0] NCCL INFO Channel 05/0 : 5[1] -> 4[0] via P2P/IPC/read
+jwb0288:2530300:2530492 [0] NCCL INFO Channel 06/0 : 13[1] -> 12[0] via P2P/IPC/read
+jwb0288:2530298:2530494 [0] NCCL INFO Channel 03/0 : 12[0] -> 3[3] [send] via NET/IB/3(15)/GDRDMA
+jwb0279:2131324:2131521 [0] NCCL INFO Channel 07/0 : 2[2] -> 1[1] via P2P/IPC/read
+jwb0286:1942306:1942493 [0] NCCL INFO Channel 03/0 : 8[0] -> 15[3] [send] via NET/IB/3(11)/GDRDMA
+jwb0288:2530297:2530493 [0] NCCL INFO Channel 03/0 : 8[0] -> 15[3] [receive] via NET/IB/3/GDRDMA
+jwb0279:2131326:2131522 [0] NCCL INFO Channel 05/0 : 1[1] -> 0[0] via P2P/IPC/read
+jwb0288:2530298:2530494 [0] NCCL INFO Channel 07/0 : 12[0] -> 3[3] [send] via NET/IB/3(15)/GDRDMA
+jwb0286:1942307:1942490 [0] NCCL INFO Channel 03/0 : 4[0] -> 11[3] [receive] via NET/IB/3/GDRDMA
+jwb0286:1942306:1942493 [0] NCCL INFO Channel 07/0 : 8[0] -> 15[3] [send] via NET/IB/3(11)/GDRDMA
+jwb0288:2530297:2530493 [0] NCCL INFO Channel 07/0 : 8[0] -> 15[3] [receive] via NET/IB/3/GDRDMA
+jwb0279:2131325:2131520 [0] NCCL INFO Channel 03/0 : 12[0] -> 3[3] [receive] via NET/IB/3/GDRDMA
+jwb0285:3929213:3929400 [0] NCCL INFO Channel 07/0 : 6[2] -> 5[1] via P2P/IPC/read
+jwb0286:1942305:1942489 [0] NCCL INFO Channel 05/0 : 9[1] -> 8[0] via P2P/IPC/read
+jwb0288:2530300:2530492 [0] NCCL INFO Channel 07/0 : 13[1] -> 12[0] via P2P/IPC/read
+jwb0279:2131327:2131519 [0] NCCL INFO Channel 03/0 : 0[0] -> 7[3] [send] via NET/IB/3(3)/GDRDMA
+jwb0286:1942307:1942490 [0] NCCL INFO Channel 07/0 : 4[0] -> 11[3] [receive] via NET/IB/3/GDRDMA
+jwb0279:2131326:2131522 [0] NCCL INFO Channel 06/0 : 1[1] -> 0[0] via P2P/IPC/read
+jwb0285:3929214:3929398 [0] NCCL INFO Channel 06/0 : 5[1] -> 4[0] via P2P/IPC/read
+jwb0288:2530297:2530493 [0] NCCL INFO Channel 01/0 : 15[3] -> 14[2] via P2P/IPC/read
+jwb0279:2131325:2131520 [0] NCCL INFO Channel 07/0 : 12[0] -> 3[3] [receive] via NET/IB/3/GDRDMA
+jwb0279:2131327:2131519 [0] NCCL INFO Channel 07/0 : 0[0] -> 7[3] [send] via NET/IB/3(3)/GDRDMA
+jwb0286:1942305:1942489 [0] NCCL INFO Channel 06/0 : 9[1] -> 8[0] via P2P/IPC/read
+jwb0285:3929212:3929397 [0] NCCL INFO Channel 03/0 : 4[0] -> 11[3] [send] via NET/IB/3(7)/GDRDMA
+jwb0285:3929211:3929399 [0] NCCL INFO Channel 03/0 : 0[0] -> 7[3] [receive] via NET/IB/3/GDRDMA
+jwb0279:2131325:2131520 [0] NCCL INFO Channel 01/0 : 3[3] -> 2[2] via P2P/IPC/read
+jwb0279:2131326:2131522 [0] NCCL INFO Channel 07/0 : 1[1] -> 0[0] via P2P/IPC/read
+jwb0285:3929211:3929399 [0] NCCL INFO Channel 07/0 : 0[0] -> 7[3] [receive] via NET/IB/3/GDRDMA
+jwb0288:2530297:2530493 [0] NCCL INFO Channel 03/0 : 15[3] -> 14[2] via P2P/IPC/read
+jwb0285:3929212:3929397 [0] NCCL INFO Channel 07/0 : 4[0] -> 11[3] [send] via NET/IB/3(7)/GDRDMA
+jwb0285:3929214:3929398 [0] NCCL INFO Channel 07/0 : 5[1] -> 4[0] via P2P/IPC/read
+jwb0286:1942305:1942489 [0] NCCL INFO Channel 07/0 : 9[1] -> 8[0] via P2P/IPC/read
+jwb0285:3929211:3929399 [0] NCCL INFO Channel 01/0 : 7[3] -> 6[2] via P2P/IPC/read
+jwb0286:1942307:1942490 [0] NCCL INFO Channel 01/0 : 11[3] -> 10[2] via P2P/IPC/read
+jwb0279:2131325:2131520 [0] NCCL INFO Channel 03/0 : 3[3] -> 2[2] via P2P/IPC/read
+jwb0288:2530297:2530493 [0] NCCL INFO Channel 05/0 : 15[3] -> 14[2] via P2P/IPC/read
+jwb0285:3929211:3929399 [0] NCCL INFO Channel 03/0 : 7[3] -> 6[2] via P2P/IPC/read
+jwb0279:2131325:2131520 [0] NCCL INFO Channel 05/0 : 3[3] -> 2[2] via P2P/IPC/read
+jwb0288:2530297:2530493 [0] NCCL INFO Channel 07/0 : 15[3] -> 14[2] via P2P/IPC/read
+jwb0286:1942307:1942490 [0] NCCL INFO Channel 03/0 : 11[3] -> 10[2] via P2P/IPC/read
+jwb0285:3929211:3929399 [0] NCCL INFO Channel 05/0 : 7[3] -> 6[2] via P2P/IPC/read
+jwb0279:2131325:2131520 [0] NCCL INFO Channel 07/0 : 3[3] -> 2[2] via P2P/IPC/read
+jwb0286:1942307:1942490 [0] NCCL INFO Channel 05/0 : 11[3] -> 10[2] via P2P/IPC/read
+jwb0285:3929211:3929399 [0] NCCL INFO Channel 07/0 : 7[3] -> 6[2] via P2P/IPC/read
+jwb0286:1942307:1942490 [0] NCCL INFO Channel 07/0 : 11[3] -> 10[2] via P2P/IPC/read
+jwb0279:2131326:2131522 [0] NCCL INFO Connected all rings
+jwb0286:1942306:1942493 [0] NCCL INFO Connected all rings
+jwb0286:1942306:1942493 [0] NCCL INFO Channel 03/0 : 8[0] -> 9[1] via P2P/IPC/read
+jwb0286:1942306:1942493 [0] NCCL INFO Channel 07/0 : 8[0] -> 9[1] via P2P/IPC/read
+jwb0288:2530297:2530493 [0] NCCL INFO Connected all rings
+jwb0286:1942305:1942489 [0] NCCL INFO Connected all rings
+jwb0285:3929213:3929400 [0] NCCL INFO Connected all rings
+jwb0285:3929213:3929400 [0] NCCL INFO Channel 03/0 : 6[2] -> 7[3] via P2P/IPC/read
+jwb0279:2131326:2131522 [0] NCCL INFO Channel 03/0 : 1[1] -> 2[2] via P2P/IPC/read
+jwb0285:3929213:3929400 [0] NCCL INFO Channel 07/0 : 6[2] -> 7[3] via P2P/IPC/read
+jwb0288:2530299:2530491 [0] NCCL INFO Connected all rings
+jwb0279:2131326:2131522 [0] NCCL INFO Channel 07/0 : 1[1] -> 2[2] via P2P/IPC/read
+jwb0279:2131324:2131521 [0] NCCL INFO Connected all rings
+jwb0279:2131324:2131521 [0] NCCL INFO Channel 03/0 : 2[2] -> 3[3] via P2P/IPC/read
+jwb0288:2530299:2530491 [0] NCCL INFO Channel 03/0 : 14[2] -> 15[3] via P2P/IPC/read
+jwb0288:2530299:2530491 [0] NCCL INFO Channel 07/0 : 14[2] -> 15[3] via P2P/IPC/read
+jwb0279:2131324:2131521 [0] NCCL INFO Channel 07/0 : 2[2] -> 3[3] via P2P/IPC/read
+jwb0285:3929214:3929398 [0] NCCL INFO Connected all rings
+jwb0285:3929214:3929398 [0] NCCL INFO Channel 03/0 : 5[1] -> 6[2] via P2P/IPC/read
+jwb0288:2530300:2530492 [0] NCCL INFO Connected all rings
+jwb0285:3929214:3929398 [0] NCCL INFO Channel 07/0 : 5[1] -> 6[2] via P2P/IPC/read
+jwb0288:2530300:2530492 [0] NCCL INFO Channel 03/0 : 13[1] -> 14[2] via P2P/IPC/read
+jwb0288:2530300:2530492 [0] NCCL INFO Channel 07/0 : 13[1] -> 14[2] via P2P/IPC/read
+jwb0286:1942308:1942488 [0] NCCL INFO Connected all rings
+jwb0286:1942305:1942489 [0] NCCL INFO Channel 03/0 : 9[1] -> 10[2] via P2P/IPC/read
+jwb0286:1942305:1942489 [0] NCCL INFO Channel 07/0 : 9[1] -> 10[2] via P2P/IPC/read
+jwb0286:1942308:1942488 [0] NCCL INFO Channel 03/0 : 10[2] -> 11[3] via P2P/IPC/read
+jwb0279:2131327:2131519 [0] NCCL INFO Connected all rings
+jwb0279:2131327:2131519 [0] NCCL INFO Channel 03/0 : 0[0] -> 1[1] via P2P/IPC/read
+jwb0286:1942306:1942493 [0] NCCL INFO Channel 02/0 : 6[2] -> 8[0] [receive] via NET/IB/2/GDRDMA
+jwb0286:1942306:1942493 [0] NCCL INFO Channel 01/0 : 8[0] -> 10[2] via P2P/IPC/read
+jwb0286:1942308:1942488 [0] NCCL INFO Channel 07/0 : 10[2] -> 11[3] via P2P/IPC/read
+jwb0279:2131327:2131519 [0] NCCL INFO Channel 07/0 : 0[0] -> 1[1] via P2P/IPC/read
+jwb0286:1942306:1942493 [0] NCCL INFO Channel 02/0 : 8[0] -> 10[2] via P2P/IPC/read
+jwb0286:1942307:1942490 [0] NCCL INFO Connected all rings
+jwb0279:2131326:2131522 [0] NCCL INFO Channel 01/0 : 1[1] -> 3[3] via P2P/IPC/read
+jwb0279:2131327:2131519 [0] NCCL INFO Channel 01/0 : 0[0] -> 2[2] via P2P/IPC/read
+jwb0286:1942305:1942489 [0] NCCL INFO Channel 05/0 : 7[3] -> 9[1] [receive] via NET/IB/1/GDRDMA
+jwb0286:1942305:1942489 [0] NCCL INFO Channel 01/0 : 9[1] -> 11[3] via P2P/IPC/read
+jwb0286:1942306:1942493 [0] NCCL INFO Channel 05/0 : 8[0] -> 10[2] via P2P/IPC/read
+jwb0279:2131327:2131519 [0] NCCL INFO Channel 02/0 : 0[0] -> 2[2] via P2P/IPC/read
+jwb0279:2131326:2131522 [0] NCCL INFO Channel 02/0 : 1[1] -> 3[3] via P2P/IPC/read
+jwb0286:1942305:1942489 [0] NCCL INFO Channel 02/0 : 9[1] -> 11[3] via P2P/IPC/read
+jwb0286:1942306:1942493 [0] NCCL INFO Channel 06/0 : 8[0] -> 10[2] via P2P/IPC/read
+jwb0279:2131327:2131519 [0] NCCL INFO Channel 05/0 : 0[0] -> 2[2] via P2P/IPC/read
+jwb0279:2131326:2131522 [0] NCCL INFO Channel 05/0 : 1[1] -> 3[3] via P2P/IPC/read
+jwb0286:1942305:1942489 [0] NCCL INFO Channel 05/0 : 9[1] -> 11[3] via P2P/IPC/read
+jwb0279:2131327:2131519 [0] NCCL INFO Channel 06/0 : 0[0] -> 2[2] via P2P/IPC/read
+jwb0285:3929212:3929397 [0] NCCL INFO Connected all rings
+jwb0285:3929212:3929397 [0] NCCL INFO Channel 03/0 : 4[0] -> 5[1] via P2P/IPC/read
+jwb0279:2131326:2131522 [0] NCCL INFO Channel 06/0 : 1[1] -> 3[3] via P2P/IPC/read
+jwb0286:1942305:1942489 [0] NCCL INFO Channel 06/0 : 9[1] -> 11[3] via P2P/IPC/read
+jwb0285:3929212:3929397 [0] NCCL INFO Channel 07/0 : 4[0] -> 5[1] via P2P/IPC/read
+jwb0285:3929214:3929398 [0] NCCL INFO Channel 01/0 : 5[1] -> 7[3] via P2P/IPC/read
+jwb0285:3929212:3929397 [0] NCCL INFO Channel 01/0 : 4[0] -> 6[2] via P2P/IPC/read
+jwb0285:3929214:3929398 [0] NCCL INFO Channel 02/0 : 5[1] -> 7[3] via P2P/IPC/read
+jwb0285:3929212:3929397 [0] NCCL INFO Channel 02/0 : 4[0] -> 6[2] via P2P/IPC/read
+jwb0285:3929214:3929398 [0] NCCL INFO Channel 05/0 : 5[1] -> 7[3] via P2P/IPC/read
+jwb0285:3929212:3929397 [0] NCCL INFO Channel 05/0 : 4[0] -> 6[2] via P2P/IPC/read
+jwb0286:1942308:1942488 [0] NCCL INFO Channel 03/0 : 7[3] -> 10[2] [receive] via NET/IB/3/GDRDMA
+jwb0286:1942307:1942490 [0] NCCL INFO Channel 03/0 : 11[3] -> 15[3] [send] via NET/IB/3/GDRDMA
+jwb0285:3929214:3929398 [0] NCCL INFO Channel 06/0 : 5[1] -> 7[3] via P2P/IPC/read
+jwb0285:3929212:3929397 [0] NCCL INFO Channel 06/0 : 4[0] -> 6[2] via P2P/IPC/read
+jwb0285:3929211:3929399 [0] NCCL INFO Connected all rings
+jwb0279:2131325:2131520 [0] NCCL INFO Connected all rings
+jwb0288:2530298:2530494 [0] NCCL INFO Connected all rings
+jwb0288:2530298:2530494 [0] NCCL INFO Channel 03/0 : 12[0] -> 13[1] via P2P/IPC/read
+jwb0288:2530298:2530494 [0] NCCL INFO Channel 07/0 : 12[0] -> 13[1] via P2P/IPC/read
+jwb0288:2530300:2530492 [0] NCCL INFO Channel 01/0 : 13[1] -> 15[3] via P2P/IPC/read
+jwb0288:2530298:2530494 [0] NCCL INFO Channel 01/0 : 12[0] -> 14[2] via P2P/IPC/read
+jwb0285:3929213:3929400 [0] NCCL INFO Channel 02/0 : 6[2] -> 8[0] [send] via NET/IB/2/GDRDMA
+jwb0288:2530300:2530492 [0] NCCL INFO Channel 02/0 : 13[1] -> 15[3] via P2P/IPC/read
+jwb0288:2530298:2530494 [0] NCCL INFO Channel 02/0 : 12[0] -> 14[2] via P2P/IPC/read
+jwb0285:3929211:3929399 [0] NCCL INFO Channel 05/0 : 7[3] -> 9[1] [send] via NET/IB/1(5)/GDRDMA
+jwb0285:3929212:3929397 [0] NCCL INFO Channel 04/0 : 0[0] -> 4[0] [receive] via NET/IB/0/GDRDMA
+jwb0279:2131325:2131520 [0] NCCL INFO Channel 07/0 : 3[3] -> 7[3] [send] via NET/IB/3/GDRDMA
+jwb0279:2131326:2131522 [0] NCCL INFO Channel 05/0 : 1[1] -> 5[1] [send] via NET/IB/1/GDRDMA
+jwb0285:3929213:3929400 [0] NCCL INFO Channel 06/0 : 2[2] -> 6[2] [receive] via NET/IB/2/GDRDMA
+jwb0288:2530300:2530492 [0] NCCL INFO Channel 05/0 : 13[1] -> 15[3] via P2P/IPC/read
+jwb0288:2530298:2530494 [0] NCCL INFO Channel 05/0 : 12[0] -> 14[2] via P2P/IPC/read
+jwb0285:3929214:3929398 [0] NCCL INFO Channel 04/0 : 5[1] -> 8[0] [send] via NET/IB/0(4)/GDRDMA
+jwb0285:3929211:3929399 [0] NCCL INFO Channel 03/0 : 7[3] -> 10[2] [send] via NET/IB/3/GDRDMA
+jwb0279:2131324:2131521 [0] NCCL INFO Channel 06/0 : 2[2] -> 6[2] [send] via NET/IB/2/GDRDMA
+jwb0279:2131327:2131519 [0] NCCL INFO Channel 04/0 : 0[0] -> 4[0] [send] via NET/IB/0/GDRDMA
+jwb0288:2530300:2530492 [0] NCCL INFO Channel 06/0 : 13[1] -> 15[3] via P2P/IPC/read
+jwb0285:3929214:3929398 [0] NCCL INFO Channel 05/0 : 1[1] -> 5[1] [receive] via NET/IB/1/GDRDMA
+jwb0286:1942306:1942493 [0] NCCL INFO Channel 04/0 : 5[1] -> 8[0] [receive] via NET/IB/0/GDRDMA
+jwb0286:1942306:1942493 [0] NCCL INFO Channel 00/0 : 8[0] -> 12[0] [send] via NET/IB/0/GDRDMA
+jwb0285:3929212:3929397 [0] NCCL INFO Channel 00/0 : 4[0] -> 9[1] [send] via NET/IB/0/GDRDMA
+jwb0286:1942305:1942489 [0] NCCL INFO Channel 01/0 : 9[1] -> 13[1] [send] via NET/IB/1/GDRDMA
+jwb0286:1942308:1942488 [0] NCCL INFO Channel 02/0 : 10[2] -> 14[2] [send] via NET/IB/2/GDRDMA
+jwb0285:3929211:3929399 [0] NCCL INFO Channel 07/0 : 3[3] -> 7[3] [receive] via NET/IB/3/GDRDMA
+jwb0279:2131327:2131519 [0] NCCL INFO Channel 00/0 : 8[0] -> 0[0] [receive] via NET/IB/0/GDRDMA
+jwb0288:2530298:2530494 [0] NCCL INFO Channel 06/0 : 12[0] -> 14[2] via P2P/IPC/read
+jwb0279:2131324:2131521 [0] NCCL INFO Channel 02/0 : 10[2] -> 2[2] [receive] via NET/IB/2/GDRDMA
+jwb0279:2131324:2131521 [0] NCCL INFO Channel 02/0 : 2[2] -> 10[2] [send] via NET/IB/2/GDRDMA
+jwb0285:3929214:3929398 [0] NCCL INFO Channel 01/0 : 5[1] -> 11[3] [send] via NET/IB/1/GDRDMA
+jwb0279:2131327:2131519 [0] NCCL INFO Channel 00/0 : 0[0] -> 8[0] [send] via NET/IB/0/GDRDMA
+jwb0279:2131326:2131522 [0] NCCL INFO Channel 01/0 : 9[1] -> 1[1] [receive] via NET/IB/1/GDRDMA
+jwb0285:3929213:3929400 [0] NCCL INFO Channel 07/0 : 6[2] -> 11[3] [send] via NET/IB/3(7)/GDRDMA
+jwb0279:2131326:2131522 [0] NCCL INFO Channel 01/0 : 1[1] -> 9[1] [send] via NET/IB/1/GDRDMA
+jwb0279:2131325:2131520 [0] NCCL INFO Channel 03/0 : 11[3] -> 3[3] [receive] via NET/IB/3/GDRDMA
+jwb0285:3929211:3929399 [0] NCCL INFO Channel 07/0 : 15[3] -> 7[3] [receive] via NET/IB/3/GDRDMA
+jwb0285:3929211:3929399 [0] NCCL INFO Channel 07/0 : 7[3] -> 15[3] [send] via NET/IB/3/GDRDMA
+jwb0279:2131325:2131520 [0] NCCL INFO Channel 03/0 : 3[3] -> 11[3] [send] via NET/IB/3/GDRDMA
+jwb0288:2530300:2530492 [0] NCCL INFO Channel 01/0 : 9[1] -> 13[1] [receive] via NET/IB/1/GDRDMA
+jwb0288:2530297:2530493 [0] NCCL INFO Channel 03/0 : 11[3] -> 15[3] [receive] via NET/IB/3/GDRDMA
+jwb0288:2530299:2530491 [0] NCCL INFO Channel 02/0 : 10[2] -> 14[2] [receive] via NET/IB/2/GDRDMA
+jwb0286:1942307:1942490 [0] NCCL INFO Channel 07/0 : 6[2] -> 11[3] [receive] via NET/IB/3/GDRDMA
+jwb0288:2530297:2530493 [0] NCCL INFO Channel 07/0 : 7[3] -> 15[3] [receive] via NET/IB/3/GDRDMA
+jwb0288:2530300:2530492 [0] NCCL INFO Channel 05/0 : 5[1] -> 13[1] [receive] via NET/IB/1/GDRDMA
+jwb0286:1942305:1942489 [0] NCCL INFO Channel 00/0 : 4[0] -> 9[1] [receive] via NET/IB/0/GDRDMA
+jwb0288:2530298:2530494 [0] NCCL INFO Channel 00/0 : 8[0] -> 12[0] [receive] via NET/IB/0/GDRDMA
+jwb0288:2530297:2530493 [0] NCCL INFO Channel 07/0 : 15[3] -> 7[3] [send] via NET/IB/3/GDRDMA
+jwb0288:2530300:2530492 [0] NCCL INFO Channel 05/0 : 13[1] -> 5[1] [send] via NET/IB/1/GDRDMA
+jwb0286:1942307:1942490 [0] NCCL INFO Channel 01/0 : 5[1] -> 11[3] [receive] via NET/IB/1/GDRDMA
+jwb0288:2530299:2530491 [0] NCCL INFO Channel 06/0 : 6[2] -> 14[2] [receive] via NET/IB/2/GDRDMA
+jwb0286:1942308:1942488 [0] NCCL INFO Channel 06/0 : 4[0] -> 10[2] [receive] via NET/IB/2/GDRDMA
+jwb0288:2530298:2530494 [0] NCCL INFO Channel 04/0 : 4[0] -> 12[0] [receive] via NET/IB/0/GDRDMA
+jwb0286:1942305:1942489 [0] NCCL INFO Channel 01/0 : 1[1] -> 9[1] [receive] via NET/IB/1/GDRDMA
+jwb0286:1942306:1942493 [0] NCCL INFO Channel 00/0 : 0[0] -> 8[0] [receive] via NET/IB/0/GDRDMA
+jwb0285:3929213:3929400 [0] NCCL INFO Channel 06/0 : 14[2] -> 6[2] [receive] via NET/IB/2/GDRDMA
+jwb0288:2530297:2530493 [0] NCCL INFO Channel 03/0 : 15[3] -> 11[3] [send] via NET/IB/3/GDRDMA
+jwb0288:2530299:2530491 [0] NCCL INFO Channel 06/0 : 14[2] -> 6[2] [send] via NET/IB/2/GDRDMA
+jwb0288:2530298:2530494 [0] NCCL INFO Channel 04/0 : 12[0] -> 4[0] [send] via NET/IB/0/GDRDMA
+jwb0285:3929211:3929399 [0] NCCL INFO Channel 07/0 : 7[3] -> 3[3] [send] via NET/IB/3/GDRDMA
+jwb0286:1942305:1942489 [0] NCCL INFO Channel 01/0 : 9[1] -> 1[1] [send] via NET/IB/1/GDRDMA
+jwb0285:3929213:3929400 [0] NCCL INFO Channel 06/0 : 6[2] -> 14[2] [send] via NET/IB/2/GDRDMA
+jwb0286:1942306:1942493 [0] NCCL INFO Channel 00/0 : 8[0] -> 0[0] [send] via NET/IB/0/GDRDMA
+jwb0285:3929214:3929398 [0] NCCL INFO Channel 05/0 : 13[1] -> 5[1] [receive] via NET/IB/1/GDRDMA
+jwb0285:3929212:3929397 [0] NCCL INFO Channel 06/0 : 4[0] -> 10[2] [send] via NET/IB/2(6)/GDRDMA
+jwb0286:1942307:1942490 [0] NCCL INFO Channel 03/0 : 3[3] -> 11[3] [receive] via NET/IB/3/GDRDMA
+jwb0285:3929214:3929398 [0] NCCL INFO Channel 05/0 : 5[1] -> 13[1] [send] via NET/IB/1/GDRDMA
+jwb0279:2131326:2131522 [0] NCCL INFO Channel 05/0 : 5[1] -> 1[1] [receive] via NET/IB/1/GDRDMA
+jwb0285:3929213:3929400 [0] NCCL INFO Channel 07/0 : 11[3] -> 6[2] [receive] via NET/IB/3/GDRDMA
+jwb0286:1942307:1942490 [0] NCCL INFO Channel 03/0 : 11[3] -> 3[3] [send] via NET/IB/3/GDRDMA
+jwb0279:2131327:2131519 [0] NCCL INFO Channel 04/0 : 4[0] -> 0[0] [receive] via NET/IB/0/GDRDMA
+jwb0288:2530299:2530491 [0] NCCL INFO Channel 02/0 : 14[2] -> 10[2] [send] via NET/IB/2/GDRDMA
+jwb0285:3929214:3929398 [0] NCCL INFO Channel 01/0 : 11[3] -> 5[1] [receive] via NET/IB/1/GDRDMA
+jwb0286:1942308:1942488 [0] NCCL INFO Channel 02/0 : 2[2] -> 10[2] [receive] via NET/IB/2/GDRDMA
+jwb0288:2530300:2530492 [0] NCCL INFO Channel 01/0 : 13[1] -> 9[1] [send] via NET/IB/1/GDRDMA
+jwb0285:3929212:3929397 [0] NCCL INFO Channel 04/0 : 12[0] -> 4[0] [receive] via NET/IB/0/GDRDMA
+jwb0286:1942308:1942488 [0] NCCL INFO Channel 02/0 : 10[2] -> 2[2] [send] via NET/IB/2/GDRDMA
+jwb0285:3929212:3929397 [0] NCCL INFO Channel 04/0 : 4[0] -> 12[0] [send] via NET/IB/0/GDRDMA
+jwb0279:2131325:2131520 [0] NCCL INFO Channel 07/0 : 7[3] -> 3[3] [receive] via NET/IB/3/GDRDMA
+jwb0286:1942306:1942493 [0] NCCL INFO Channel 00/0 : 12[0] -> 8[0] [receive] via NET/IB/0/GDRDMA
+jwb0286:1942307:1942490 [0] NCCL INFO Channel 01/0 : 11[3] -> 5[1] [send] via NET/IB/1(9)/GDRDMA
+jwb0286:1942305:1942489 [0] NCCL INFO Channel 00/0 : 9[1] -> 4[0] [send] via NET/IB/0(8)/GDRDMA
+jwb0279:2131325:2131520 [0] NCCL INFO Channel 01/0 : 3[3] -> 0[0] via P2P/IPC/read
+jwb0286:1942308:1942488 [0] NCCL INFO Channel 06/0 : 10[2] -> 4[0] [send] via NET/IB/2/GDRDMA
+jwb0279:2131324:2131521 [0] NCCL INFO Channel 06/0 : 6[2] -> 2[2] [receive] via NET/IB/2/GDRDMA
+jwb0285:3929212:3929397 [0] NCCL INFO Channel 06/0 : 10[2] -> 4[0] [receive] via NET/IB/2/GDRDMA
+jwb0285:3929211:3929399 [0] NCCL INFO Channel 03/0 : 10[2] -> 7[3] [receive] via NET/IB/3/GDRDMA
+jwb0285:3929211:3929399 [0] NCCL INFO Channel 01/0 : 7[3] -> 4[0] via P2P/IPC/read
+jwb0286:1942307:1942490 [0] NCCL INFO Channel 07/0 : 11[3] -> 6[2] [send] via NET/IB/3/GDRDMA
+jwb0285:3929214:3929398 [0] NCCL INFO Channel 05/0 : 5[1] -> 1[1] [send] via NET/IB/1/GDRDMA
+jwb0288:2530298:2530494 [0] NCCL INFO Channel 00/0 : 12[0] -> 8[0] [send] via NET/IB/0/GDRDMA
+jwb0286:1942308:1942488 [0] NCCL INFO Channel 02/0 : 14[2] -> 10[2] [receive] via NET/IB/2/GDRDMA
+jwb0279:2131325:2131520 [0] NCCL INFO Channel 02/0 : 3[3] -> 0[0] via P2P/IPC/read
+jwb0285:3929212:3929397 [0] NCCL INFO Channel 00/0 : 9[1] -> 4[0] [receive] via NET/IB/0/GDRDMA
+jwb0286:1942307:1942490 [0] NCCL INFO Channel 03/0 : 15[3] -> 11[3] [receive] via NET/IB/3/GDRDMA
+jwb0285:3929214:3929398 [0] NCCL INFO Channel 04/0 : 8[0] -> 5[1] [receive] via NET/IB/0/GDRDMA
+jwb0285:3929211:3929399 [0] NCCL INFO Channel 02/0 : 7[3] -> 4[0] via P2P/IPC/read
+jwb0285:3929213:3929400 [0] NCCL INFO Channel 06/0 : 6[2] -> 2[2] [send] via NET/IB/2/GDRDMA
+jwb0288:2530299:2530491 [0] NCCL INFO Channel 01/0 : 14[2] -> 12[0] via P2P/IPC/read
+jwb0286:1942307:1942490 [0] NCCL INFO Channel 01/0 : 11[3] -> 8[0] via P2P/IPC/read
+jwb0285:3929212:3929397 [0] NCCL INFO Channel 04/0 : 4[0] -> 0[0] [send] via NET/IB/0/GDRDMA
+jwb0288:2530297:2530493 [0] NCCL INFO Channel 01/0 : 15[3] -> 12[0] via P2P/IPC/read
+jwb0279:2131324:2131521 [0] NCCL INFO Channel 01/0 : 2[2] -> 0[0] via P2P/IPC/read
+jwb0286:1942305:1942489 [0] NCCL INFO Channel 01/0 : 13[1] -> 9[1] [receive] via NET/IB/1/GDRDMA
+jwb0286:1942308:1942488 [0] NCCL INFO Channel 03/0 : 10[2] -> 7[3] [send] via NET/IB/3(11)/GDRDMA
+jwb0279:2131325:2131520 [0] NCCL INFO Channel 05/0 : 3[3] -> 0[0] via P2P/IPC/read
+jwb0285:3929213:3929400 [0] NCCL INFO Channel 02/0 : 8[0] -> 6[2] [receive] via NET/IB/2/GDRDMA
+jwb0285:3929213:3929400 [0] NCCL INFO Channel 01/0 : 6[2] -> 4[0] via P2P/IPC/read
+jwb0285:3929211:3929399 [0] NCCL INFO Channel 05/0 : 7[3] -> 4[0] via P2P/IPC/read
+jwb0286:1942307:1942490 [0] NCCL INFO Channel 02/0 : 11[3] -> 8[0] via P2P/IPC/read
+jwb0288:2530297:2530493 [0] NCCL INFO Channel 02/0 : 15[3] -> 12[0] via P2P/IPC/read
+jwb0288:2530299:2530491 [0] NCCL INFO Channel 02/0 : 14[2] -> 12[0] via P2P/IPC/read
+jwb0285:3929213:3929400 [0] NCCL INFO Channel 02/0 : 6[2] -> 4[0] via P2P/IPC/read
+jwb0285:3929211:3929399 [0] NCCL INFO Channel 06/0 : 7[3] -> 4[0] via P2P/IPC/read
+jwb0279:2131325:2131520 [0] NCCL INFO Channel 06/0 : 3[3] -> 0[0] via P2P/IPC/read
+jwb0279:2131324:2131521 [0] NCCL INFO Channel 02/0 : 2[2] -> 0[0] via P2P/IPC/read
+jwb0286:1942307:1942490 [0] NCCL INFO Channel 05/0 : 11[3] -> 8[0] via P2P/IPC/read
+jwb0288:2530297:2530493 [0] NCCL INFO Channel 05/0 : 15[3] -> 12[0] via P2P/IPC/read
+jwb0285:3929213:3929400 [0] NCCL INFO Channel 05/0 : 6[2] -> 4[0] via P2P/IPC/read
+jwb0288:2530299:2530491 [0] NCCL INFO Channel 05/0 : 14[2] -> 12[0] via P2P/IPC/read
+jwb0286:1942308:1942488 [0] NCCL INFO Channel 01/0 : 10[2] -> 8[0] via P2P/IPC/read
+jwb0286:1942307:1942490 [0] NCCL INFO Channel 06/0 : 11[3] -> 8[0] via P2P/IPC/read
+jwb0279:2131324:2131521 [0] NCCL INFO Channel 05/0 : 2[2] -> 0[0] via P2P/IPC/read
+jwb0288:2530297:2530493 [0] NCCL INFO Channel 06/0 : 15[3] -> 12[0] via P2P/IPC/read
+jwb0285:3929213:3929400 [0] NCCL INFO Channel 06/0 : 6[2] -> 4[0] via P2P/IPC/read
+jwb0286:1942306:1942493 [0] NCCL INFO Channel 04/0 : 8[0] -> 5[1] [send] via NET/IB/0/GDRDMA
+jwb0288:2530299:2530491 [0] NCCL INFO Channel 06/0 : 14[2] -> 12[0] via P2P/IPC/read
+jwb0286:1942308:1942488 [0] NCCL INFO Channel 02/0 : 10[2] -> 8[0] via P2P/IPC/read
+jwb0279:2131324:2131521 [0] NCCL INFO Channel 06/0 : 2[2] -> 0[0] via P2P/IPC/read
+jwb0286:1942307:1942490 [0] NCCL INFO Channel 01/0 : 11[3] -> 9[1] via P2P/IPC/read
+jwb0286:1942305:1942489 [0] NCCL INFO Channel 05/0 : 9[1] -> 7[3] [send] via NET/IB/1/GDRDMA
+jwb0288:2530297:2530493 [0] NCCL INFO Channel 01/0 : 15[3] -> 13[1] via P2P/IPC/read
+jwb0286:1942308:1942488 [0] NCCL INFO Channel 05/0 : 10[2] -> 8[0] via P2P/IPC/read
+jwb0285:3929211:3929399 [0] NCCL INFO Channel 05/0 : 9[1] -> 7[3] [receive] via NET/IB/1/GDRDMA
+jwb0285:3929211:3929399 [0] NCCL INFO Channel 01/0 : 7[3] -> 5[1] via P2P/IPC/read
+jwb0279:2131325:2131520 [0] NCCL INFO Channel 01/0 : 3[3] -> 1[1] via P2P/IPC/read
+jwb0286:1942307:1942490 [0] NCCL INFO Channel 02/0 : 11[3] -> 9[1] via P2P/IPC/read
+jwb0288:2530297:2530493 [0] NCCL INFO Channel 02/0 : 15[3] -> 13[1] via P2P/IPC/read
+jwb0286:1942308:1942488 [0] NCCL INFO Channel 06/0 : 10[2] -> 8[0] via P2P/IPC/read
+jwb0279:2131325:2131520 [0] NCCL INFO Channel 02/0 : 3[3] -> 1[1] via P2P/IPC/read
+jwb0286:1942307:1942490 [0] NCCL INFO Channel 05/0 : 11[3] -> 9[1] via P2P/IPC/read
+jwb0285:3929211:3929399 [0] NCCL INFO Channel 02/0 : 7[3] -> 5[1] via P2P/IPC/read
+jwb0288:2530297:2530493 [0] NCCL INFO Channel 05/0 : 15[3] -> 13[1] via P2P/IPC/read
+jwb0279:2131325:2131520 [0] NCCL INFO Channel 05/0 : 3[3] -> 1[1] via P2P/IPC/read
+jwb0286:1942307:1942490 [0] NCCL INFO Channel 06/0 : 11[3] -> 9[1] via P2P/IPC/read
+jwb0285:3929211:3929399 [0] NCCL INFO Channel 05/0 : 7[3] -> 5[1] via P2P/IPC/read
+jwb0288:2530297:2530493 [0] NCCL INFO Channel 06/0 : 15[3] -> 13[1] via P2P/IPC/read
+jwb0279:2131325:2131520 [0] NCCL INFO Channel 06/0 : 3[3] -> 1[1] via P2P/IPC/read
+jwb0286:1942307:1942490 [0] NCCL INFO Channel 00/0 : 11[3] -> 10[2] via P2P/IPC/read
+jwb0285:3929211:3929399 [0] NCCL INFO Channel 06/0 : 7[3] -> 5[1] via P2P/IPC/read
+jwb0286:1942306:1942493 [0] NCCL INFO Channel 02/0 : 8[0] -> 6[2] [send] via NET/IB/2(10)/GDRDMA
+jwb0279:2131325:2131520 [0] NCCL INFO Channel 00/0 : 3[3] -> 2[2] via P2P/IPC/read
+jwb0286:1942307:1942490 [0] NCCL INFO Channel 04/0 : 11[3] -> 10[2] via P2P/IPC/read
+jwb0288:2530297:2530493 [0] NCCL INFO Channel 00/0 : 15[3] -> 14[2] via P2P/IPC/read
+jwb0279:2131325:2131520 [0] NCCL INFO Channel 04/0 : 3[3] -> 2[2] via P2P/IPC/read
+jwb0285:3929211:3929399 [0] NCCL INFO Channel 00/0 : 7[3] -> 6[2] via P2P/IPC/read
+jwb0286:1942308:1942488 [0] NCCL INFO Channel 00/0 : 10[2] -> 9[1] via P2P/IPC/read
+jwb0288:2530297:2530493 [0] NCCL INFO Channel 04/0 : 15[3] -> 14[2] via P2P/IPC/read
+jwb0288:2530300:2530492 [0] NCCL INFO Channel 00/0 : 13[1] -> 12[0] via P2P/IPC/read
+jwb0279:2131324:2131521 [0] NCCL INFO Channel 00/0 : 2[2] -> 1[1] via P2P/IPC/read
+jwb0285:3929211:3929399 [0] NCCL INFO Channel 04/0 : 7[3] -> 6[2] via P2P/IPC/read
+jwb0286:1942305:1942489 [0] NCCL INFO Channel 00/0 : 9[1] -> 8[0] via P2P/IPC/read
+jwb0288:2530299:2530491 [0] NCCL INFO Channel 00/0 : 14[2] -> 13[1] via P2P/IPC/read
+jwb0285:3929213:3929400 [0] NCCL INFO Channel 00/0 : 6[2] -> 5[1] via P2P/IPC/read
+jwb0286:1942308:1942488 [0] NCCL INFO Channel 04/0 : 10[2] -> 9[1] via P2P/IPC/read
+jwb0285:3929214:3929398 [0] NCCL INFO Channel 00/0 : 5[1] -> 4[0] via P2P/IPC/read
+jwb0279:2131326:2131522 [0] NCCL INFO Channel 00/0 : 1[1] -> 0[0] via P2P/IPC/read
+jwb0279:2131324:2131521 [0] NCCL INFO Channel 04/0 : 2[2] -> 1[1] via P2P/IPC/read
+jwb0286:1942305:1942489 [0] NCCL INFO Channel 04/0 : 9[1] -> 8[0] via P2P/IPC/read
+jwb0288:2530300:2530492 [0] NCCL INFO Channel 04/0 : 13[1] -> 12[0] via P2P/IPC/read
+jwb0288:2530299:2530491 [0] NCCL INFO Channel 04/0 : 14[2] -> 13[1] via P2P/IPC/read
+jwb0285:3929213:3929400 [0] NCCL INFO Channel 04/0 : 6[2] -> 5[1] via P2P/IPC/read
+jwb0285:3929214:3929398 [0] NCCL INFO Channel 04/0 : 5[1] -> 4[0] via P2P/IPC/read
+jwb0279:2131326:2131522 [0] NCCL INFO Channel 04/0 : 1[1] -> 0[0] via P2P/IPC/read
+jwb0288:2530297:2530493 [0] NCCL INFO Connected all trees
+jwb0288:2530297:2530493 [0] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+jwb0288:2530297:2530493 [0] NCCL INFO 8 coll channels, 0 nvls channels, 8 p2p channels, 2 p2p channels per peer
+jwb0288:2530298:2530494 [0] NCCL INFO Connected all trees
+jwb0288:2530298:2530494 [0] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+jwb0288:2530298:2530494 [0] NCCL INFO 8 coll channels, 0 nvls channels, 8 p2p channels, 2 p2p channels per peer
+jwb0279:2131325:2131520 [0] NCCL INFO Connected all trees
+jwb0279:2131325:2131520 [0] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+jwb0279:2131325:2131520 [0] NCCL INFO 8 coll channels, 0 nvls channels, 8 p2p channels, 2 p2p channels per peer
+jwb0288:2530299:2530491 [0] NCCL INFO Connected all trees
+jwb0288:2530299:2530491 [0] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+jwb0288:2530299:2530491 [0] NCCL INFO 8 coll channels, 0 nvls channels, 8 p2p channels, 2 p2p channels per peer
+jwb0288:2530300:2530492 [0] NCCL INFO Connected all trees
+jwb0288:2530300:2530492 [0] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+jwb0288:2530300:2530492 [0] NCCL INFO 8 coll channels, 0 nvls channels, 8 p2p channels, 2 p2p channels per peer
+jwb0286:1942308:1942488 [0] NCCL INFO Connected all trees
+jwb0286:1942308:1942488 [0] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+jwb0286:1942308:1942488 [0] NCCL INFO 8 coll channels, 0 nvls channels, 8 p2p channels, 2 p2p channels per peer
+jwb0279:2131324:2131521 [0] NCCL INFO Connected all trees
+jwb0279:2131324:2131521 [0] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+jwb0279:2131324:2131521 [0] NCCL INFO 8 coll channels, 0 nvls channels, 8 p2p channels, 2 p2p channels per peer
+jwb0286:1942307:1942490 [0] NCCL INFO Connected all trees
+jwb0286:1942307:1942490 [0] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+jwb0286:1942307:1942490 [0] NCCL INFO 8 coll channels, 0 nvls channels, 8 p2p channels, 2 p2p channels per peer
+jwb0285:3929213:3929400 [0] NCCL INFO Connected all trees
+jwb0285:3929213:3929400 [0] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+jwb0285:3929213:3929400 [0] NCCL INFO 8 coll channels, 0 nvls channels, 8 p2p channels, 2 p2p channels per peer
+jwb0285:3929211:3929399 [0] NCCL INFO Connected all trees
+jwb0285:3929211:3929399 [0] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+jwb0285:3929211:3929399 [0] NCCL INFO 8 coll channels, 0 nvls channels, 8 p2p channels, 2 p2p channels per peer
+jwb0286:1942305:1942489 [0] NCCL INFO Connected all trees
+jwb0286:1942305:1942489 [0] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+jwb0286:1942305:1942489 [0] NCCL INFO 8 coll channels, 0 nvls channels, 8 p2p channels, 2 p2p channels per peer
+jwb0285:3929212:3929397 [0] NCCL INFO Connected all trees
+jwb0285:3929212:3929397 [0] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+jwb0279:2131327:2131519 [0] NCCL INFO Connected all trees
+jwb0279:2131327:2131519 [0] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+jwb0279:2131327:2131519 [0] NCCL INFO 8 coll channels, 0 nvls channels, 8 p2p channels, 2 p2p channels per peer
+jwb0285:3929212:3929397 [0] NCCL INFO 8 coll channels, 0 nvls channels, 8 p2p channels, 2 p2p channels per peer
+jwb0279:2131326:2131522 [0] NCCL INFO Connected all trees
+jwb0279:2131326:2131522 [0] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+jwb0279:2131326:2131522 [0] NCCL INFO 8 coll channels, 0 nvls channels, 8 p2p channels, 2 p2p channels per peer
+jwb0286:1942306:1942493 [0] NCCL INFO Connected all trees
+jwb0286:1942306:1942493 [0] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+jwb0286:1942306:1942493 [0] NCCL INFO 8 coll channels, 0 nvls channels, 8 p2p channels, 2 p2p channels per peer
+jwb0285:3929214:3929398 [0] NCCL INFO Connected all trees
+jwb0285:3929214:3929398 [0] NCCL INFO threadThresholds 8/8/64 | 128/8/64 | 512 | 512
+jwb0285:3929214:3929398 [0] NCCL INFO 8 coll channels, 0 nvls channels, 8 p2p channels, 2 p2p channels per peer
+jwb0288:2530297:2530493 [0] NCCL INFO comm 0xab9baa0 rank 15 nranks 16 cudaDev 0 nvmlDev 3 busId c4000 commId 0xde84662fa619b53a - Init COMPLETE
+jwb0288:2530298:2530494 [0] NCCL INFO comm 0x9a0ddd0 rank 12 nranks 16 cudaDev 0 nvmlDev 0 busId 3000 commId 0xde84662fa619b53a - Init COMPLETE
+jwb0288:2530300:2530492 [0] NCCL INFO comm 0xac5a1f0 rank 13 nranks 16 cudaDev 0 nvmlDev 1 busId 44000 commId 0xde84662fa619b53a - Init COMPLETE
+jwb0288:2530299:2530491 [0] NCCL INFO comm 0xaaf3ef0 rank 14 nranks 16 cudaDev 0 nvmlDev 2 busId 84000 commId 0xde84662fa619b53a - Init COMPLETE
+jwb0279:2131327:2131519 [0] NCCL INFO comm 0xa170910 rank 0 nranks 16 cudaDev 0 nvmlDev 0 busId 3000 commId 0xde84662fa619b53a - Init COMPLETE
+jwb0279:2131324:2131521 [0] NCCL INFO comm 0x948ffd0 rank 2 nranks 16 cudaDev 0 nvmlDev 2 busId 84000 commId 0xde84662fa619b53a - Init COMPLETE
+jwb0279:2131325:2131520 [0] NCCL INFO comm 0xb0bf2a0 rank 3 nranks 16 cudaDev 0 nvmlDev 3 busId c4000 commId 0xde84662fa619b53a - Init COMPLETE
+jwb0279:2131326:2131522 [0] NCCL INFO comm 0xa8c2b30 rank 1 nranks 16 cudaDev 0 nvmlDev 1 busId 44000 commId 0xde84662fa619b53a - Init COMPLETE
+jwb0286:1942306:1942493 [0] NCCL INFO comm 0x9c7cc10 rank 8 nranks 16 cudaDev 0 nvmlDev 0 busId 3000 commId 0xde84662fa619b53a - Init COMPLETE
+jwb0286:1942308:1942488 [0] NCCL INFO comm 0xa6f0b00 rank 10 nranks 16 cudaDev 0 nvmlDev 2 busId 84000 commId 0xde84662fa619b53a - Init COMPLETE
+jwb0286:1942307:1942490 [0] NCCL INFO comm 0xac672d0 rank 11 nranks 16 cudaDev 0 nvmlDev 3 busId c4000 commId 0xde84662fa619b53a - Init COMPLETE
+jwb0286:1942305:1942489 [0] NCCL INFO comm 0x961cb00 rank 9 nranks 16 cudaDev 0 nvmlDev 1 busId 44000 commId 0xde84662fa619b53a - Init COMPLETE
+jwb0285:3929211:3929399 [0] NCCL INFO comm 0x953c690 rank 7 nranks 16 cudaDev 0 nvmlDev 3 busId c4000 commId 0xde84662fa619b53a - Init COMPLETE
+jwb0285:3929212:3929397 [0] NCCL INFO comm 0xae08b40 rank 4 nranks 16 cudaDev 0 nvmlDev 0 busId 3000 commId 0xde84662fa619b53a - Init COMPLETE
+jwb0285:3929213:3929400 [0] NCCL INFO comm 0x9f71a50 rank 6 nranks 16 cudaDev 0 nvmlDev 2 busId 84000 commId 0xde84662fa619b53a - Init COMPLETE
+jwb0285:3929214:3929398 [0] NCCL INFO comm 0x9f3dab0 rank 5 nranks 16 cudaDev 0 nvmlDev 1 busId 44000 commId 0xde84662fa619b53a - Init COMPLETE
+Loaded 310708 samples from 4 NetCDF files.
+Student and Teacher for MSG-ATMOS are built: they are both vit_small network.
+Loss, optimizer and schedulers ready.
+ckp_path: /p/scratch/exaww/chatterjee1/algoearth/pretained_weights/checkpoint.pth
+Starting MSG-ATMOS training !
+num crops: 6 crop shapes: [(70, 1, 96, 96), (70, 1, 96, 96), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64)]
+Epoch: [0/100]  [  0/277]  eta: 0:07:01  loss: 7.365203 (7.365203)  lr: 0.000000 (0.000000)  wd: 0.040000 (0.040000)  time: 1.521457  data: 0.435751  max mem: 2210
+Epoch: [0/100]  [ 10/277]  eta: 0:01:07  loss: 7.432347 (7.420599)  lr: 0.000004 (0.000004)  wd: 0.040000 (0.040000)  time: 0.253359  data: 0.039706  max mem: 2499
+Epoch: [0/100]  [ 20/277]  eta: 0:00:48  loss: 7.440100 (7.439911)  lr: 0.000008 (0.000008)  wd: 0.040000 (0.040000)  time: 0.122210  data: 0.000103  max mem: 2499
+Epoch: [0/100]  [ 30/277]  eta: 0:00:40  loss: 7.456422 (7.445115)  lr: 0.000016 (0.000012)  wd: 0.040000 (0.040000)  time: 0.114571  data: 0.000094  max mem: 2499
+Epoch: [0/100]  [ 40/277]  eta: 0:00:35  loss: 7.440341 (7.443797)  lr: 0.000024 (0.000016)  wd: 0.040001 (0.040001)  time: 0.110478  data: 0.000087  max mem: 2499
+Epoch: [0/100]  [ 50/277]  eta: 0:00:32  loss: 7.436498 (7.444269)  lr: 0.000032 (0.000020)  wd: 0.040002 (0.040001)  time: 0.112103  data: 0.000090  max mem: 2499
+Epoch: [0/100]  [ 60/277]  eta: 0:00:30  loss: 7.436498 (7.442527)  lr: 0.000039 (0.000024)  wd: 0.040003 (0.040001)  time: 0.116439  data: 0.000116  max mem: 2499
+Epoch: [0/100]  [ 70/277]  eta: 0:00:28  loss: 7.433307 (7.439324)  lr: 0.000047 (0.000028)  wd: 0.040004 (0.040002)  time: 0.115264  data: 0.000149  max mem: 2499
+Epoch: [0/100]  [ 80/277]  eta: 0:00:26  loss: 7.410573 (7.435097)  lr: 0.000055 (0.000032)  wd: 0.040006 (0.040002)  time: 0.110672  data: 0.000154  max mem: 2499
+Epoch: [0/100]  [ 90/277]  eta: 0:00:24  loss: 7.399795 (7.431742)  lr: 0.000063 (0.000036)  wd: 0.040007 (0.040003)  time: 0.108063  data: 0.000129  max mem: 2499
+Epoch: [0/100]  [100/277]  eta: 0:00:22  loss: 7.397816 (7.428298)  lr: 0.000071 (0.000039)  wd: 0.040009 (0.040004)  time: 0.104194  data: 0.000104  max mem: 2499
+Epoch: [0/100]  [110/277]  eta: 0:00:20  loss: 7.393396 (7.425484)  lr: 0.000079 (0.000043)  wd: 0.040012 (0.040005)  time: 0.105434  data: 0.000113  max mem: 2499
+Epoch: [0/100]  [120/277]  eta: 0:00:19  loss: 7.392450 (7.422238)  lr: 0.000087 (0.000047)  wd: 0.040014 (0.040006)  time: 0.109996  data: 0.000123  max mem: 2499
+Epoch: [0/100]  [130/277]  eta: 0:00:18  loss: 7.383198 (7.418965)  lr: 0.000095 (0.000051)  wd: 0.040017 (0.040007)  time: 0.111176  data: 0.000120  max mem: 2499
+Epoch: [0/100]  [140/277]  eta: 0:00:16  loss: 7.377595 (7.416472)  lr: 0.000103 (0.000055)  wd: 0.040020 (0.040008)  time: 0.111444  data: 0.000113  max mem: 2499
+Epoch: [0/100]  [150/277]  eta: 0:00:15  loss: 7.377595 (7.414286)  lr: 0.000111 (0.000059)  wd: 0.040023 (0.040009)  time: 0.107160  data: 0.000106  max mem: 2499
+Epoch: [0/100]  [160/277]  eta: 0:00:14  loss: 7.375703 (7.410946)  lr: 0.000118 (0.000063)  wd: 0.040026 (0.040010)  time: 0.110096  data: 0.000102  max mem: 2499
+Epoch: [0/100]  [170/277]  eta: 0:00:12  loss: 7.357279 (7.407350)  lr: 0.000126 (0.000067)  wd: 0.040030 (0.040011)  time: 0.110335  data: 0.000107  max mem: 2499
+Epoch: [0/100]  [180/277]  eta: 0:00:11  loss: 7.347905 (7.403988)  lr: 0.000134 (0.000071)  wd: 0.040033 (0.040013)  time: 0.106469  data: 0.000114  max mem: 2499
+Epoch: [0/100]  [190/277]  eta: 0:00:10  loss: 7.338893 (7.401002)  lr: 0.000142 (0.000075)  wd: 0.040038 (0.040014)  time: 0.108909  data: 0.000122  max mem: 2499
+Epoch: [0/100]  [200/277]  eta: 0:00:09  loss: 7.342969 (7.397980)  lr: 0.000150 (0.000079)  wd: 0.040042 (0.040015)  time: 0.107131  data: 0.000113  max mem: 2499
+Epoch: [0/100]  [210/277]  eta: 0:00:07  loss: 7.344451 (7.395456)  lr: 0.000158 (0.000083)  wd: 0.040046 (0.040017)  time: 0.106632  data: 0.000107  max mem: 2499
+Epoch: [0/100]  [220/277]  eta: 0:00:06  loss: 7.323345 (7.391960)  lr: 0.000166 (0.000087)  wd: 0.040051 (0.040019)  time: 0.109036  data: 0.000105  max mem: 2499
+Epoch: [0/100]  [230/277]  eta: 0:00:05  loss: 7.321400 (7.389053)  lr: 0.000174 (0.000091)  wd: 0.040056 (0.040020)  time: 0.109002  data: 0.000099  max mem: 2499
+Epoch: [0/100]  [240/277]  eta: 0:00:04  loss: 7.309566 (7.385875)  lr: 0.000182 (0.000095)  wd: 0.040061 (0.040022)  time: 0.111522  data: 0.000114  max mem: 2499
+Epoch: [0/100]  [250/277]  eta: 0:00:03  loss: 7.305506 (7.382507)  lr: 0.000190 (0.000099)  wd: 0.040067 (0.040024)  time: 0.112038  data: 0.000123  max mem: 2499
+Epoch: [0/100]  [260/277]  eta: 0:00:01  loss: 7.304189 (7.379449)  lr: 0.000197 (0.000103)  wd: 0.040072 (0.040026)  time: 0.107506  data: 0.000109  max mem: 2499
+Epoch: [0/100]  [270/277]  eta: 0:00:00  loss: 7.296184 (7.376327)  lr: 0.000205 (0.000107)  wd: 0.040078 (0.040028)  time: 0.107399  data: 0.000109  max mem: 2499
+Epoch: [0/100]  [276/277]  eta: 0:00:00  loss: 7.302504 (7.374910)  lr: 0.000210 (0.000109)  wd: 0.040082 (0.040029)  time: 0.107012  data: 0.000272  max mem: 2499
+Epoch: [0/100] Total time: 0:00:32 (0.115704 s / it)
+Averaged stats: loss: 7.302504 (7.373545)  lr: 0.000210 (0.000109)  wd: 0.040082 (0.040029)
+num crops: 6 crop shapes: [(70, 1, 96, 96), (70, 1, 96, 96), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64)]
+Epoch: [1/100]  [  0/277]  eta: 0:01:36  loss: 7.286814 (7.286814)  lr: 0.000219 (0.000219)  wd: 0.040089 (0.040089)  time: 0.349784  data: 0.243486  max mem: 2499
+Epoch: [1/100]  [ 10/277]  eta: 0:00:37  loss: 7.265456 (7.267084)  lr: 0.000223 (0.000223)  wd: 0.040092 (0.040092)  time: 0.142219  data: 0.022242  max mem: 2499
+Epoch: [1/100]  [ 20/277]  eta: 0:00:32  loss: 7.265456 (7.269989)  lr: 0.000227 (0.000227)  wd: 0.040095 (0.040095)  time: 0.115634  data: 0.000107  max mem: 2499
+Epoch: [1/100]  [ 30/277]  eta: 0:00:29  loss: 7.261530 (7.266287)  lr: 0.000235 (0.000231)  wd: 0.040102 (0.040099)  time: 0.108137  data: 0.000089  max mem: 2499
+Epoch: [1/100]  [ 40/277]  eta: 0:00:27  loss: 7.254768 (7.262991)  lr: 0.000243 (0.000235)  wd: 0.040109 (0.040102)  time: 0.107617  data: 0.000081  max mem: 2499
+Epoch: [1/100]  [ 50/277]  eta: 0:00:33  loss: 7.241973 (7.258117)  lr: 0.000250 (0.000239)  wd: 0.040116 (0.040106)  time: 0.193075  data: 0.077786  max mem: 2499
+Epoch: [1/100]  [ 60/277]  eta: 0:00:30  loss: 7.239909 (7.255392)  lr: 0.000258 (0.000243)  wd: 0.040124 (0.040109)  time: 0.193008  data: 0.077793  max mem: 2499
+Epoch: [1/100]  [ 70/277]  eta: 0:00:28  loss: 7.222201 (7.249673)  lr: 0.000266 (0.000246)  wd: 0.040131 (0.040113)  time: 0.110621  data: 0.000101  max mem: 2499
+Epoch: [1/100]  [ 80/277]  eta: 0:00:26  loss: 7.202814 (7.243515)  lr: 0.000274 (0.000250)  wd: 0.040139 (0.040117)  time: 0.111967  data: 0.000111  max mem: 2499
+Epoch: [1/100]  [ 90/277]  eta: 0:00:24  loss: 7.184087 (7.235828)  lr: 0.000282 (0.000254)  wd: 0.040148 (0.040121)  time: 0.110262  data: 0.000119  max mem: 2499
+Epoch: [1/100]  [100/277]  eta: 0:00:23  loss: 7.167137 (7.229738)  lr: 0.000290 (0.000258)  wd: 0.040156 (0.040125)  time: 0.111047  data: 0.000118  max mem: 2499
+Epoch: [1/100]  [110/277]  eta: 0:00:22  loss: 7.152018 (7.222230)  lr: 0.000298 (0.000262)  wd: 0.040165 (0.040129)  time: 0.135106  data: 0.000117  max mem: 2499
+Epoch: [1/100]  [120/277]  eta: 0:00:20  loss: 7.121046 (7.213442)  lr: 0.000306 (0.000266)  wd: 0.040173 (0.040133)  time: 0.133314  data: 0.000121  max mem: 2499
+Epoch: [1/100]  [130/277]  eta: 0:00:19  loss: 7.119167 (7.207396)  lr: 0.000314 (0.000270)  wd: 0.040182 (0.040137)  time: 0.116249  data: 0.001573  max mem: 2499
+Epoch: [1/100]  [140/277]  eta: 0:00:17  loss: 7.109552 (7.198608)  lr: 0.000322 (0.000274)  wd: 0.040192 (0.040141)  time: 0.116143  data: 0.001568  max mem: 2499
+Epoch: [1/100]  [150/277]  eta: 0:00:16  loss: 7.031940 (7.185773)  lr: 0.000329 (0.000278)  wd: 0.040201 (0.040146)  time: 0.109612  data: 0.000107  max mem: 2499
+Epoch: [1/100]  [160/277]  eta: 0:00:14  loss: 6.986864 (7.174718)  lr: 0.000337 (0.000282)  wd: 0.040211 (0.040150)  time: 0.109442  data: 0.000107  max mem: 2499
+Epoch: [1/100]  [170/277]  eta: 0:00:13  loss: 6.983891 (7.163613)  lr: 0.000345 (0.000286)  wd: 0.040221 (0.040155)  time: 0.106255  data: 0.000110  max mem: 2499
+Epoch: [1/100]  [180/277]  eta: 0:00:12  loss: 6.955470 (7.150700)  lr: 0.000353 (0.000290)  wd: 0.040231 (0.040159)  time: 0.104527  data: 0.000109  max mem: 2499
+Epoch: [1/100]  [190/277]  eta: 0:00:10  loss: 6.850706 (7.135260)  lr: 0.000361 (0.000294)  wd: 0.040242 (0.040164)  time: 0.105022  data: 0.000109  max mem: 2499
+Epoch: [1/100]  [200/277]  eta: 0:00:09  loss: 6.850706 (7.121481)  lr: 0.000369 (0.000298)  wd: 0.040252 (0.040168)  time: 0.106151  data: 0.000110  max mem: 2499
+Epoch: [1/100]  [210/277]  eta: 0:00:08  loss: 6.823696 (7.105287)  lr: 0.000377 (0.000302)  wd: 0.040263 (0.040173)  time: 0.110069  data: 0.000110  max mem: 2499
+Epoch: [1/100]  [220/277]  eta: 0:00:06  loss: 6.698835 (7.085956)  lr: 0.000385 (0.000306)  wd: 0.040274 (0.040178)  time: 0.108725  data: 0.000109  max mem: 2499
+Epoch: [1/100]  [230/277]  eta: 0:00:05  loss: 6.635503 (7.065796)  lr: 0.000393 (0.000310)  wd: 0.040286 (0.040183)  time: 0.105936  data: 0.000101  max mem: 2499
+Epoch: [1/100]  [240/277]  eta: 0:00:04  loss: 6.573647 (7.046064)  lr: 0.000401 (0.000314)  wd: 0.040297 (0.040188)  time: 0.105981  data: 0.000101  max mem: 2499
+Epoch: [1/100]  [250/277]  eta: 0:00:03  loss: 6.562718 (7.024705)  lr: 0.000408 (0.000318)  wd: 0.040309 (0.040193)  time: 0.104892  data: 0.000100  max mem: 2499
+Epoch: [1/100]  [260/277]  eta: 0:00:02  loss: 6.488546 (7.005246)  lr: 0.000416 (0.000322)  wd: 0.040321 (0.040198)  time: 0.104154  data: 0.000098  max mem: 2499
+Epoch: [1/100]  [270/277]  eta: 0:00:00  loss: 6.352307 (6.978170)  lr: 0.000424 (0.000325)  wd: 0.040334 (0.040204)  time: 0.104418  data: 0.000102  max mem: 2499
+Epoch: [1/100]  [276/277]  eta: 0:00:00  loss: 6.319138 (6.963042)  lr: 0.000429 (0.000328)  wd: 0.040341 (0.040207)  time: 0.103250  data: 0.000242  max mem: 2499
+Epoch: [1/100] Total time: 0:00:32 (0.117823 s / it)
+Averaged stats: loss: 6.319138 (6.975655)  lr: 0.000429 (0.000328)  wd: 0.040341 (0.040207)
+num crops: 6 crop shapes: [(70, 1, 96, 96), (70, 1, 96, 96), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64)]
+Epoch: [2/100]  [  0/277]  eta: 0:01:42  loss: 6.255216 (6.255216)  lr: 0.000438 (0.000438)  wd: 0.040355 (0.040355)  time: 0.369377  data: 0.251648  max mem: 2499
+Epoch: [2/100]  [ 10/277]  eta: 0:00:35  loss: 6.198827 (6.169493)  lr: 0.000442 (0.000442)  wd: 0.040362 (0.040362)  time: 0.132669  data: 0.022976  max mem: 2499
+Epoch: [2/100]  [ 20/277]  eta: 0:00:31  loss: 6.107503 (6.125309)  lr: 0.000446 (0.000446)  wd: 0.040368 (0.040368)  time: 0.110652  data: 0.000102  max mem: 2499
+Epoch: [2/100]  [ 30/277]  eta: 0:00:29  loss: 6.080580 (6.122713)  lr: 0.000453 (0.000450)  wd: 0.040381 (0.040375)  time: 0.110492  data: 0.000099  max mem: 2499
+Epoch: [2/100]  [ 40/277]  eta: 0:00:27  loss: 6.100656 (6.124025)  lr: 0.000461 (0.000453)  wd: 0.040395 (0.040381)  time: 0.106571  data: 0.000096  max mem: 2499
+Epoch: [2/100]  [ 50/277]  eta: 0:00:25  loss: 6.061830 (6.112459)  lr: 0.000469 (0.000457)  wd: 0.040408 (0.040388)  time: 0.103530  data: 0.000099  max mem: 2499
+Epoch: [2/100]  [ 60/277]  eta: 0:00:24  loss: 5.895706 (6.085472)  lr: 0.000477 (0.000461)  wd: 0.040422 (0.040395)  time: 0.102484  data: 0.000104  max mem: 2499
+Epoch: [2/100]  [ 70/277]  eta: 0:00:22  loss: 5.866984 (6.064191)  lr: 0.000485 (0.000465)  wd: 0.040436 (0.040402)  time: 0.102978  data: 0.000097  max mem: 2499
+Epoch: [2/100]  [ 80/277]  eta: 0:00:21  loss: 5.868896 (6.041950)  lr: 0.000493 (0.000469)  wd: 0.040451 (0.040409)  time: 0.103248  data: 0.000095  max mem: 2499
+Epoch: [2/100]  [ 90/277]  eta: 0:00:20  loss: 5.868896 (6.019097)  lr: 0.000501 (0.000473)  wd: 0.040465 (0.040416)  time: 0.104565  data: 0.000097  max mem: 2499
+Epoch: [2/100]  [100/277]  eta: 0:00:19  loss: 5.787053 (5.998572)  lr: 0.000509 (0.000477)  wd: 0.040480 (0.040423)  time: 0.106837  data: 0.000105  max mem: 2499
+Epoch: [2/100]  [110/277]  eta: 0:00:18  loss: 5.765498 (5.971732)  lr: 0.000517 (0.000481)  wd: 0.040495 (0.040430)  time: 0.107982  data: 0.000109  max mem: 2499
+Epoch: [2/100]  [120/277]  eta: 0:00:17  loss: 5.590490 (5.944935)  lr: 0.000525 (0.000485)  wd: 0.040510 (0.040438)  time: 0.109975  data: 0.000116  max mem: 2499
+Epoch: [2/100]  [130/277]  eta: 0:00:15  loss: 5.550504 (5.917402)  lr: 0.000532 (0.000489)  wd: 0.040526 (0.040445)  time: 0.108322  data: 0.000118  max mem: 2499
+Epoch: [2/100]  [140/277]  eta: 0:00:14  loss: 5.527364 (5.887195)  lr: 0.000540 (0.000493)  wd: 0.040541 (0.040452)  time: 0.104059  data: 0.000116  max mem: 2499
+Epoch: [2/100]  [150/277]  eta: 0:00:13  loss: 5.484161 (5.863623)  lr: 0.000548 (0.000497)  wd: 0.040557 (0.040460)  time: 0.103156  data: 0.000118  max mem: 2499
+Epoch: [2/100]  [160/277]  eta: 0:00:12  loss: 5.324530 (5.824136)  lr: 0.000556 (0.000501)  wd: 0.040573 (0.040468)  time: 0.102324  data: 0.000114  max mem: 2499
+Epoch: [2/100]  [170/277]  eta: 0:00:11  loss: 5.304387 (5.799615)  lr: 0.000564 (0.000505)  wd: 0.040590 (0.040475)  time: 0.101376  data: 0.000112  max mem: 2499
+Epoch: [2/100]  [180/277]  eta: 0:00:10  loss: 5.306217 (5.772924)  lr: 0.000572 (0.000509)  wd: 0.040606 (0.040483)  time: 0.100852  data: 0.000111  max mem: 2499
+Epoch: [2/100]  [190/277]  eta: 0:00:09  loss: 5.176157 (5.741562)  lr: 0.000580 (0.000513)  wd: 0.040623 (0.040491)  time: 0.103630  data: 0.001851  max mem: 2499
+Epoch: [2/100]  [200/277]  eta: 0:00:08  loss: 5.120029 (5.707861)  lr: 0.000588 (0.000517)  wd: 0.040640 (0.040499)  time: 0.105892  data: 0.001852  max mem: 2499
+Epoch: [2/100]  [210/277]  eta: 0:00:07  loss: 4.990184 (5.678072)  lr: 0.000596 (0.000521)  wd: 0.040658 (0.040507)  time: 0.104625  data: 0.000125  max mem: 2499
+Epoch: [2/100]  [220/277]  eta: 0:00:06  loss: 5.052372 (5.654646)  lr: 0.000604 (0.000525)  wd: 0.040675 (0.040515)  time: 0.102790  data: 0.000125  max mem: 2499
+Epoch: [2/100]  [230/277]  eta: 0:00:04  loss: 5.052372 (5.628606)  lr: 0.000611 (0.000529)  wd: 0.040693 (0.040523)  time: 0.102590  data: 0.000112  max mem: 2499
+Epoch: [2/100]  [240/277]  eta: 0:00:03  loss: 5.038913 (5.601991)  lr: 0.000619 (0.000532)  wd: 0.040711 (0.040531)  time: 0.106146  data: 0.000112  max mem: 2499
+Epoch: [2/100]  [250/277]  eta: 0:00:02  loss: 4.813034 (5.570925)  lr: 0.000627 (0.000536)  wd: 0.040729 (0.040540)  time: 0.104704  data: 0.000119  max mem: 2499
+Epoch: [2/100]  [260/277]  eta: 0:00:01  loss: 4.796158 (5.546904)  lr: 0.000635 (0.000540)  wd: 0.040748 (0.040548)  time: 0.104002  data: 0.000123  max mem: 2499
+Epoch: [2/100]  [270/277]  eta: 0:00:00  loss: 4.788166 (5.517079)  lr: 0.000643 (0.000544)  wd: 0.040767 (0.040556)  time: 0.106139  data: 0.000119  max mem: 2499
+Epoch: [2/100]  [276/277]  eta: 0:00:00  loss: 4.717721 (5.497963)  lr: 0.000648 (0.000547)  wd: 0.040778 (0.040561)  time: 0.104779  data: 0.000218  max mem: 2499
+Epoch: [2/100] Total time: 0:00:29 (0.106293 s / it)
+Averaged stats: loss: 4.717721 (5.503487)  lr: 0.000648 (0.000547)  wd: 0.040778 (0.040561)
+num crops: 6 crop shapes: [(70, 1, 96, 96), (70, 1, 96, 96), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64)]
+Epoch: [3/100]  [  0/277]  eta: 0:01:35  loss: 4.550238 (4.550238)  lr: 0.000656 (0.000656)  wd: 0.040799 (0.040799)  time: 0.343780  data: 0.237148  max mem: 2499
+Epoch: [3/100]  [ 10/277]  eta: 0:00:36  loss: 4.612913 (4.692995)  lr: 0.000660 (0.000660)  wd: 0.040808 (0.040808)  time: 0.135216  data: 0.021645  max mem: 2499
+Epoch: [3/100]  [ 20/277]  eta: 0:00:31  loss: 4.612913 (4.656733)  lr: 0.000664 (0.000664)  wd: 0.040818 (0.040818)  time: 0.113161  data: 0.000099  max mem: 2499
+Epoch: [3/100]  [ 30/277]  eta: 0:00:29  loss: 4.635711 (4.645340)  lr: 0.000672 (0.000668)  wd: 0.040838 (0.040828)  time: 0.112157  data: 0.000098  max mem: 2499
+Epoch: [3/100]  [ 40/277]  eta: 0:00:28  loss: 4.550694 (4.609838)  lr: 0.000680 (0.000672)  wd: 0.040858 (0.040838)  time: 0.112057  data: 0.000091  max mem: 2499
+Epoch: [3/100]  [ 50/277]  eta: 0:00:26  loss: 4.352229 (4.580422)  lr: 0.000688 (0.000676)  wd: 0.040878 (0.040848)  time: 0.114405  data: 0.000109  max mem: 2499
+Epoch: [3/100]  [ 60/277]  eta: 0:00:25  loss: 4.352229 (4.540274)  lr: 0.000696 (0.000680)  wd: 0.040898 (0.040858)  time: 0.113601  data: 0.000112  max mem: 2499
+Epoch: [3/100]  [ 70/277]  eta: 0:00:23  loss: 4.362927 (4.514821)  lr: 0.000704 (0.000684)  wd: 0.040918 (0.040868)  time: 0.108707  data: 0.000094  max mem: 2499
+Epoch: [3/100]  [ 80/277]  eta: 0:00:22  loss: 4.329734 (4.490103)  lr: 0.000712 (0.000688)  wd: 0.040939 (0.040878)  time: 0.108531  data: 0.000095  max mem: 2499
+Epoch: [3/100]  [ 90/277]  eta: 0:00:21  loss: 4.210111 (4.453697)  lr: 0.000720 (0.000692)  wd: 0.040960 (0.040888)  time: 0.110020  data: 0.000098  max mem: 2499
+Epoch: [3/100]  [100/277]  eta: 0:00:20  loss: 4.139390 (4.421927)  lr: 0.000728 (0.000696)  wd: 0.040981 (0.040899)  time: 0.110981  data: 0.000096  max mem: 2499
+Epoch: [3/100]  [110/277]  eta: 0:00:18  loss: 3.915358 (4.383578)  lr: 0.000735 (0.000700)  wd: 0.041002 (0.040909)  time: 0.109756  data: 0.000098  max mem: 2499
+Epoch: [3/100]  [120/277]  eta: 0:00:17  loss: 3.878166 (4.344759)  lr: 0.000743 (0.000704)  wd: 0.041024 (0.040920)  time: 0.105908  data: 0.000093  max mem: 2499
+Epoch: [3/100]  [130/277]  eta: 0:00:16  loss: 3.885077 (4.311531)  lr: 0.000751 (0.000708)  wd: 0.041046 (0.040930)  time: 0.105777  data: 0.000096  max mem: 2499
+Epoch: [3/100]  [140/277]  eta: 0:00:15  loss: 3.843680 (4.276088)  lr: 0.000759 (0.000712)  wd: 0.041068 (0.040941)  time: 0.104442  data: 0.000097  max mem: 2499
+Epoch: [3/100]  [150/277]  eta: 0:00:14  loss: 3.717988 (4.238196)  lr: 0.000767 (0.000716)  wd: 0.041090 (0.040952)  time: 0.104228  data: 0.000090  max mem: 2499
+Epoch: [3/100]  [160/277]  eta: 0:00:12  loss: 3.691465 (4.208720)  lr: 0.000775 (0.000720)  wd: 0.041113 (0.040962)  time: 0.107917  data: 0.000101  max mem: 2499
+Epoch: [3/100]  [170/277]  eta: 0:00:11  loss: 3.807600 (4.183937)  lr: 0.000783 (0.000724)  wd: 0.041136 (0.040973)  time: 0.107916  data: 0.000105  max mem: 2499
+Epoch: [3/100]  [180/277]  eta: 0:00:10  loss: 3.710263 (4.154871)  lr: 0.000791 (0.000728)  wd: 0.041159 (0.040984)  time: 0.107471  data: 0.000096  max mem: 2499
+Epoch: [3/100]  [190/277]  eta: 0:00:09  loss: 3.651563 (4.130323)  lr: 0.000799 (0.000732)  wd: 0.041182 (0.040995)  time: 0.108253  data: 0.000096  max mem: 2499
+Epoch: [3/100]  [200/277]  eta: 0:00:08  loss: 3.631194 (4.097486)  lr: 0.000807 (0.000735)  wd: 0.041205 (0.041006)  time: 0.108581  data: 0.000095  max mem: 2499
+Epoch: [3/100]  [210/277]  eta: 0:00:07  loss: 3.479635 (4.069199)  lr: 0.000814 (0.000739)  wd: 0.041229 (0.041018)  time: 0.107836  data: 0.000092  max mem: 2499
+Epoch: [3/100]  [220/277]  eta: 0:00:06  loss: 3.413897 (4.038571)  lr: 0.000822 (0.000743)  wd: 0.041253 (0.041029)  time: 0.110610  data: 0.000091  max mem: 2499
+Epoch: [3/100]  [230/277]  eta: 0:00:05  loss: 3.419395 (4.012485)  lr: 0.000830 (0.000747)  wd: 0.041277 (0.041040)  time: 0.111216  data: 0.000096  max mem: 2499
+Epoch: [3/100]  [240/277]  eta: 0:00:04  loss: 3.356963 (3.981549)  lr: 0.000838 (0.000751)  wd: 0.041302 (0.041052)  time: 0.108582  data: 0.000102  max mem: 2499
+Epoch: [3/100]  [250/277]  eta: 0:00:02  loss: 3.302867 (3.954382)  lr: 0.000846 (0.000755)  wd: 0.041326 (0.041063)  time: 0.107278  data: 0.000104  max mem: 2499
+Epoch: [3/100]  [260/277]  eta: 0:00:01  loss: 3.168059 (3.925670)  lr: 0.000854 (0.000759)  wd: 0.041351 (0.041075)  time: 0.107412  data: 0.000108  max mem: 2499
+Epoch: [3/100]  [270/277]  eta: 0:00:00  loss: 3.129008 (3.897053)  lr: 0.000862 (0.000763)  wd: 0.041376 (0.041086)  time: 0.108928  data: 0.000094  max mem: 2499
+Epoch: [3/100]  [276/277]  eta: 0:00:00  loss: 3.177064 (3.883345)  lr: 0.000867 (0.000766)  wd: 0.041391 (0.041093)  time: 0.107056  data: 0.000166  max mem: 2499
+Epoch: [3/100] Total time: 0:00:30 (0.110134 s / it)
+Averaged stats: loss: 3.177064 (3.881355)  lr: 0.000867 (0.000766)  wd: 0.041391 (0.041093)
+num crops: 6 crop shapes: [(70, 1, 96, 96), (70, 1, 96, 96), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64)]
+Epoch: [4/100]  [  0/277]  eta: 0:01:38  loss: 3.184334 (3.184334)  lr: 0.000875 (0.000875)  wd: 0.041419 (0.041419)  time: 0.356388  data: 0.247279  max mem: 2499
+Epoch: [4/100]  [ 10/277]  eta: 0:00:35  loss: 3.184334 (3.162844)  lr: 0.000879 (0.000879)  wd: 0.041432 (0.041432)  time: 0.134048  data: 0.022563  max mem: 2499
+Epoch: [4/100]  [ 20/277]  eta: 0:00:31  loss: 3.117800 (3.129544)  lr: 0.000883 (0.000883)  wd: 0.041445 (0.041445)  time: 0.109553  data: 0.000092  max mem: 2499
+Epoch: [4/100]  [ 30/277]  eta: 0:00:28  loss: 3.072309 (3.120826)  lr: 0.000891 (0.000887)  wd: 0.041471 (0.041458)  time: 0.107592  data: 0.000091  max mem: 2499
+Epoch: [4/100]  [ 40/277]  eta: 0:00:27  loss: 3.072309 (3.122463)  lr: 0.000899 (0.000891)  wd: 0.041497 (0.041471)  time: 0.110443  data: 0.000093  max mem: 2499
+Epoch: [4/100]  [ 50/277]  eta: 0:00:26  loss: 3.087402 (3.114746)  lr: 0.000907 (0.000895)  wd: 0.041524 (0.041484)  time: 0.112729  data: 0.000092  max mem: 2499
+Epoch: [4/100]  [ 60/277]  eta: 0:00:24  loss: 2.961596 (3.076019)  lr: 0.000915 (0.000899)  wd: 0.041550 (0.041498)  time: 0.113052  data: 0.000088  max mem: 2499
+Epoch: [4/100]  [ 70/277]  eta: 0:00:23  loss: 2.974486 (3.073351)  lr: 0.000923 (0.000903)  wd: 0.041577 (0.041511)  time: 0.113145  data: 0.000085  max mem: 2499
+Epoch: [4/100]  [ 80/277]  eta: 0:00:22  loss: 3.019458 (3.066424)  lr: 0.000931 (0.000907)  wd: 0.041604 (0.041524)  time: 0.110932  data: 0.000085  max mem: 2499
+Epoch: [4/100]  [ 90/277]  eta: 0:00:21  loss: 2.965358 (3.056094)  lr: 0.000939 (0.000911)  wd: 0.041631 (0.041538)  time: 0.108193  data: 0.000087  max mem: 2499
+Epoch: [4/100]  [100/277]  eta: 0:00:19  loss: 2.904660 (3.039926)  lr: 0.000946 (0.000915)  wd: 0.041659 (0.041551)  time: 0.107561  data: 0.000098  max mem: 2499
+Epoch: [4/100]  [110/277]  eta: 0:00:18  loss: 2.852927 (3.033116)  lr: 0.000954 (0.000919)  wd: 0.041687 (0.041565)  time: 0.106662  data: 0.000102  max mem: 2499
+Epoch: [4/100]  [120/277]  eta: 0:00:17  loss: 2.889292 (3.023874)  lr: 0.000962 (0.000923)  wd: 0.041715 (0.041578)  time: 0.105812  data: 0.000097  max mem: 2499
+Epoch: [4/100]  [130/277]  eta: 0:00:16  loss: 2.889292 (3.011227)  lr: 0.000970 (0.000927)  wd: 0.041743 (0.041592)  time: 0.105377  data: 0.000106  max mem: 2499
+Epoch: [4/100]  [140/277]  eta: 0:00:15  loss: 2.914172 (3.005899)  lr: 0.000978 (0.000931)  wd: 0.041771 (0.041606)  time: 0.104675  data: 0.000102  max mem: 2499
+Epoch: [4/100]  [150/277]  eta: 0:00:13  loss: 2.882858 (2.991069)  lr: 0.000986 (0.000935)  wd: 0.041800 (0.041620)  time: 0.104291  data: 0.000090  max mem: 2499
+Epoch: [4/100]  [160/277]  eta: 0:00:12  loss: 2.703268 (2.978495)  lr: 0.000994 (0.000939)  wd: 0.041829 (0.041634)  time: 0.103810  data: 0.000089  max mem: 2499
+Epoch: [4/100]  [170/277]  eta: 0:00:11  loss: 2.757307 (2.972271)  lr: 0.001002 (0.000942)  wd: 0.041858 (0.041648)  time: 0.104336  data: 0.000090  max mem: 2499
+Epoch: [4/100]  [180/277]  eta: 0:00:10  loss: 2.815737 (2.964115)  lr: 0.001010 (0.000946)  wd: 0.041887 (0.041662)  time: 0.103593  data: 0.000093  max mem: 2499
+Epoch: [4/100]  [190/277]  eta: 0:00:09  loss: 2.795617 (2.958622)  lr: 0.001018 (0.000950)  wd: 0.041917 (0.041676)  time: 0.103457  data: 0.000096  max mem: 2499
+Epoch: [4/100]  [200/277]  eta: 0:00:08  loss: 2.824034 (2.952292)  lr: 0.001025 (0.000954)  wd: 0.041947 (0.041691)  time: 0.104269  data: 0.000092  max mem: 2499
+Epoch: [4/100]  [210/277]  eta: 0:00:07  loss: 2.869659 (2.947467)  lr: 0.001033 (0.000958)  wd: 0.041977 (0.041705)  time: 0.102697  data: 0.000089  max mem: 2499
+Epoch: [4/100]  [220/277]  eta: 0:00:06  loss: 2.882934 (2.943226)  lr: 0.001041 (0.000962)  wd: 0.042007 (0.041719)  time: 0.103322  data: 0.000096  max mem: 2499
+Epoch: [4/100]  [230/277]  eta: 0:00:05  loss: 2.751203 (2.934471)  lr: 0.001049 (0.000966)  wd: 0.042038 (0.041734)  time: 0.105158  data: 0.000106  max mem: 2499
+Epoch: [4/100]  [240/277]  eta: 0:00:03  loss: 2.735091 (2.927113)  lr: 0.001057 (0.000970)  wd: 0.042069 (0.041748)  time: 0.106118  data: 0.000113  max mem: 2499
+Epoch: [4/100]  [250/277]  eta: 0:00:02  loss: 2.777548 (2.922550)  lr: 0.001065 (0.000974)  wd: 0.042100 (0.041763)  time: 0.106491  data: 0.000113  max mem: 2499
+Epoch: [4/100]  [260/277]  eta: 0:00:01  loss: 2.779244 (2.917696)  lr: 0.001073 (0.000978)  wd: 0.042131 (0.041778)  time: 0.107183  data: 0.000113  max mem: 2499
+Epoch: [4/100]  [270/277]  eta: 0:00:00  loss: 2.752700 (2.914162)  lr: 0.001081 (0.000982)  wd: 0.042162 (0.041793)  time: 0.106327  data: 0.000112  max mem: 2499
+Epoch: [4/100]  [276/277]  eta: 0:00:00  loss: 2.752700 (2.909114)  lr: 0.001085 (0.000984)  wd: 0.042181 (0.041802)  time: 0.103532  data: 0.000251  max mem: 2499
+Epoch: [4/100] Total time: 0:00:29 (0.107930 s / it)
+Averaged stats: loss: 2.752700 (2.938083)  lr: 0.001085 (0.000984)  wd: 0.042181 (0.041802)
+num crops: 6 crop shapes: [(70, 1, 96, 96), (70, 1, 96, 96), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64)]
+Epoch: [5/100]  [  0/277]  eta: 0:01:36  loss: 2.726847 (2.726847)  lr: 0.001094 (0.001094)  wd: 0.042216 (0.042216)  time: 0.348637  data: 0.242667  max mem: 2499
+Epoch: [5/100]  [ 10/277]  eta: 0:00:34  loss: 2.332763 (2.382546)  lr: 0.001098 (0.001098)  wd: 0.042232 (0.042232)  time: 0.128087  data: 0.022142  max mem: 2500
+Epoch: [5/100]  [ 20/277]  eta: 0:00:29  loss: 1.883860 (2.105875)  lr: 0.001102 (0.001102)  wd: 0.042248 (0.042248)  time: 0.104833  data: 0.000091  max mem: 2500
+Epoch: [5/100]  [ 30/277]  eta: 0:00:27  loss: 1.816402 (2.032155)  lr: 0.001110 (0.001106)  wd: 0.042280 (0.042264)  time: 0.104127  data: 0.000090  max mem: 2501
+Epoch: [5/100]  [ 40/277]  eta: 0:00:26  loss: 1.856659 (1.984919)  lr: 0.001118 (0.001110)  wd: 0.042313 (0.042281)  time: 0.105735  data: 0.000085  max mem: 2501
+Epoch: [5/100]  [ 50/277]  eta: 0:00:24  loss: 1.829427 (1.963667)  lr: 0.001126 (0.001114)  wd: 0.042346 (0.042297)  time: 0.104941  data: 0.000083  max mem: 2503
+Epoch: [5/100]  [ 60/277]  eta: 0:00:23  loss: 1.829427 (1.962103)  lr: 0.001134 (0.001118)  wd: 0.042379 (0.042313)  time: 0.103692  data: 0.000086  max mem: 2503
+Epoch: [5/100]  [ 70/277]  eta: 0:00:22  loss: 2.009623 (1.977504)  lr: 0.001142 (0.001122)  wd: 0.042412 (0.042330)  time: 0.103340  data: 0.000095  max mem: 2503
+Epoch: [5/100]  [ 80/277]  eta: 0:00:21  loss: 2.092672 (1.994398)  lr: 0.001149 (0.001126)  wd: 0.042445 (0.042346)  time: 0.102286  data: 0.000095  max mem: 2503
+Epoch: [5/100]  [ 90/277]  eta: 0:00:19  loss: 2.092672 (2.006855)  lr: 0.001157 (0.001130)  wd: 0.042479 (0.042363)  time: 0.103094  data: 0.000096  max mem: 2503
+Epoch: [5/100]  [100/277]  eta: 0:00:18  loss: 2.187484 (2.028969)  lr: 0.001165 (0.001134)  wd: 0.042513 (0.042380)  time: 0.105076  data: 0.000104  max mem: 2503
+Epoch: [5/100]  [110/277]  eta: 0:00:17  loss: 2.263367 (2.052038)  lr: 0.001173 (0.001138)  wd: 0.042547 (0.042396)  time: 0.107748  data: 0.000098  max mem: 2503
+Epoch: [5/100]  [120/277]  eta: 0:00:16  loss: 2.333301 (2.076405)  lr: 0.001181 (0.001142)  wd: 0.042581 (0.042413)  time: 0.110539  data: 0.000089  max mem: 2503
+Epoch: [5/100]  [130/277]  eta: 0:00:15  loss: 2.378510 (2.101598)  lr: 0.001189 (0.001145)  wd: 0.042616 (0.042430)  time: 0.109878  data: 0.000097  max mem: 2503
+Epoch: [5/100]  [140/277]  eta: 0:00:14  loss: 2.425258 (2.127202)  lr: 0.001197 (0.001149)  wd: 0.042651 (0.042447)  time: 0.108177  data: 0.000094  max mem: 2503
+Epoch: [5/100]  [150/277]  eta: 0:00:13  loss: 2.429384 (2.149662)  lr: 0.001205 (0.001153)  wd: 0.042686 (0.042464)  time: 0.108748  data: 0.000085  max mem: 2503
+Epoch: [5/100]  [160/277]  eta: 0:00:12  loss: 2.483911 (2.177690)  lr: 0.001213 (0.001157)  wd: 0.042721 (0.042481)  time: 0.106970  data: 0.000087  max mem: 2503
+Epoch: [5/100]  [170/277]  eta: 0:00:11  loss: 2.589704 (2.201864)  lr: 0.001221 (0.001161)  wd: 0.042756 (0.042499)  time: 0.104246  data: 0.000087  max mem: 2503
+Epoch: [5/100]  [180/277]  eta: 0:00:10  loss: 2.699369 (2.237169)  lr: 0.001228 (0.001165)  wd: 0.042792 (0.042516)  time: 0.104751  data: 0.000087  max mem: 2503
+Epoch: [5/100]  [190/277]  eta: 0:00:09  loss: 2.810186 (2.268309)  lr: 0.001236 (0.001169)  wd: 0.042828 (0.042533)  time: 0.104406  data: 0.000086  max mem: 2503
+Epoch: [5/100]  [200/277]  eta: 0:00:08  loss: 2.816250 (2.298853)  lr: 0.001244 (0.001173)  wd: 0.042864 (0.042551)  time: 0.103189  data: 0.000085  max mem: 2503
+Epoch: [5/100]  [210/277]  eta: 0:00:07  loss: 2.863243 (2.327462)  lr: 0.001252 (0.001177)  wd: 0.042900 (0.042568)  time: 0.103059  data: 0.000083  max mem: 2503
+Epoch: [5/100]  [220/277]  eta: 0:00:06  loss: 2.899553 (2.351957)  lr: 0.001260 (0.001181)  wd: 0.042937 (0.042586)  time: 0.102727  data: 0.000082  max mem: 2503
+Epoch: [5/100]  [230/277]  eta: 0:00:04  loss: 2.935629 (2.384157)  lr: 0.001268 (0.001185)  wd: 0.042974 (0.042604)  time: 0.103357  data: 0.000084  max mem: 2503
+Epoch: [5/100]  [240/277]  eta: 0:00:03  loss: 3.060570 (2.412422)  lr: 0.001276 (0.001189)  wd: 0.043011 (0.042621)  time: 0.103892  data: 0.000085  max mem: 2503
+Epoch: [5/100]  [250/277]  eta: 0:00:02  loss: 3.124193 (2.447127)  lr: 0.001284 (0.001193)  wd: 0.043048 (0.042639)  time: 0.104775  data: 0.000086  max mem: 2503
+Epoch: [5/100]  [260/277]  eta: 0:00:01  loss: 3.311980 (2.479820)  lr: 0.001292 (0.001197)  wd: 0.043086 (0.042657)  time: 0.105344  data: 0.000087  max mem: 2503
+Epoch: [5/100]  [270/277]  eta: 0:00:00  loss: 3.333650 (2.510734)  lr: 0.001300 (0.001201)  wd: 0.043124 (0.042675)  time: 0.103410  data: 0.000086  max mem: 2503
+Epoch: [5/100]  [276/277]  eta: 0:00:00  loss: 3.333650 (2.528505)  lr: 0.001304 (0.001203)  wd: 0.043146 (0.042686)  time: 0.100800  data: 0.000135  max mem: 2503
+Epoch: [5/100] Total time: 0:00:29 (0.106066 s / it)
+Averaged stats: loss: 3.333650 (2.539281)  lr: 0.001304 (0.001203)  wd: 0.043146 (0.042686)
+num crops: 6 crop shapes: [(70, 1, 96, 96), (70, 1, 96, 96), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64)]
+Epoch: [6/100]  [  0/277]  eta: 0:01:41  loss: 3.447150 (3.447150)  lr: 0.001313 (0.001313)  wd: 0.043188 (0.043188)  time: 0.365391  data: 0.246214  max mem: 2503
+Epoch: [6/100]  [ 10/277]  eta: 0:00:35  loss: 3.366375 (3.370143)  lr: 0.001317 (0.001317)  wd: 0.043207 (0.043207)  time: 0.132000  data: 0.022472  max mem: 2504
+Epoch: [6/100]  [ 20/277]  eta: 0:00:31  loss: 3.366375 (3.429669)  lr: 0.001321 (0.001321)  wd: 0.043227 (0.043227)  time: 0.108420  data: 0.000089  max mem: 2504
+Epoch: [6/100]  [ 30/277]  eta: 0:00:28  loss: 3.556329 (3.485781)  lr: 0.001329 (0.001325)  wd: 0.043265 (0.043246)  time: 0.105663  data: 0.000081  max mem: 2504
+Epoch: [6/100]  [ 40/277]  eta: 0:00:26  loss: 3.635095 (3.511497)  lr: 0.001337 (0.001329)  wd: 0.043304 (0.043265)  time: 0.105954  data: 0.000079  max mem: 2504
+Epoch: [6/100]  [ 50/277]  eta: 0:00:25  loss: 3.732408 (3.563095)  lr: 0.001345 (0.001333)  wd: 0.043343 (0.043285)  time: 0.109411  data: 0.000081  max mem: 2504
+Epoch: [6/100]  [ 60/277]  eta: 0:00:24  loss: 3.780900 (3.596521)  lr: 0.001352 (0.001337)  wd: 0.043382 (0.043304)  time: 0.111163  data: 0.000084  max mem: 2504
+Epoch: [6/100]  [ 70/277]  eta: 0:00:23  loss: 3.787777 (3.638868)  lr: 0.001360 (0.001341)  wd: 0.043422 (0.043324)  time: 0.112176  data: 0.000089  max mem: 2504
+Epoch: [6/100]  [ 80/277]  eta: 0:00:23  loss: 3.854594 (3.670435)  lr: 0.001368 (0.001345)  wd: 0.043462 (0.043344)  time: 0.132565  data: 0.020630  max mem: 2504
+Epoch: [6/100]  [ 90/277]  eta: 0:00:21  loss: 3.862224 (3.687455)  lr: 0.001376 (0.001349)  wd: 0.043502 (0.043364)  time: 0.130298  data: 0.020625  max mem: 2504
+Epoch: [6/100]  [100/277]  eta: 0:00:20  loss: 3.924900 (3.721780)  lr: 0.001384 (0.001352)  wd: 0.043542 (0.043383)  time: 0.107613  data: 0.000095  max mem: 2504
+Epoch: [6/100]  [110/277]  eta: 0:00:19  loss: 4.063650 (3.757643)  lr: 0.001392 (0.001356)  wd: 0.043582 (0.043403)  time: 0.107525  data: 0.000099  max mem: 2504
+Epoch: [6/100]  [120/277]  eta: 0:00:17  loss: 4.058630 (3.786351)  lr: 0.001400 (0.001360)  wd: 0.043623 (0.043423)  time: 0.106764  data: 0.000098  max mem: 2504
+Epoch: [6/100]  [130/277]  eta: 0:00:16  loss: 4.076310 (3.813682)  lr: 0.001408 (0.001364)  wd: 0.043664 (0.043443)  time: 0.108937  data: 0.000101  max mem: 2504
+Epoch: [6/100]  [140/277]  eta: 0:00:15  loss: 4.076310 (3.835498)  lr: 0.001416 (0.001368)  wd: 0.043705 (0.043464)  time: 0.109720  data: 0.000092  max mem: 2504
+Epoch: [6/100]  [150/277]  eta: 0:00:14  loss: 4.179721 (3.867865)  lr: 0.001424 (0.001372)  wd: 0.043746 (0.043484)  time: 0.108364  data: 0.000087  max mem: 2504
+Epoch: [6/100]  [160/277]  eta: 0:00:13  loss: 4.337466 (3.899659)  lr: 0.001431 (0.001376)  wd: 0.043788 (0.043504)  time: 0.107912  data: 0.000090  max mem: 2504
+Epoch: [6/100]  [170/277]  eta: 0:00:12  loss: 4.337466 (3.918291)  lr: 0.001439 (0.001380)  wd: 0.043829 (0.043524)  time: 0.107569  data: 0.000093  max mem: 2504
+Epoch: [6/100]  [180/277]  eta: 0:00:10  loss: 4.396663 (3.950865)  lr: 0.001447 (0.001384)  wd: 0.043871 (0.043545)  time: 0.107101  data: 0.000091  max mem: 2504
+Epoch: [6/100]  [190/277]  eta: 0:00:09  loss: 4.507463 (3.977941)  lr: 0.001455 (0.001388)  wd: 0.043914 (0.043565)  time: 0.107603  data: 0.000093  max mem: 2504
+Epoch: [6/100]  [200/277]  eta: 0:00:08  loss: 4.541337 (4.005926)  lr: 0.001463 (0.001392)  wd: 0.043956 (0.043586)  time: 0.106817  data: 0.000101  max mem: 2504
+Epoch: [6/100]  [210/277]  eta: 0:00:07  loss: 4.541337 (4.033289)  lr: 0.001471 (0.001396)  wd: 0.043999 (0.043607)  time: 0.103578  data: 0.000106  max mem: 2504
+Epoch: [6/100]  [220/277]  eta: 0:00:06  loss: 4.516885 (4.053472)  lr: 0.001479 (0.001400)  wd: 0.044042 (0.043627)  time: 0.104250  data: 0.000098  max mem: 2504
+Epoch: [6/100]  [230/277]  eta: 0:00:05  loss: 4.545616 (4.079554)  lr: 0.001487 (0.001404)  wd: 0.044085 (0.043648)  time: 0.105636  data: 0.000090  max mem: 2504
+Epoch: [6/100]  [240/277]  eta: 0:00:04  loss: 4.683958 (4.107896)  lr: 0.001495 (0.001408)  wd: 0.044128 (0.043669)  time: 0.106577  data: 0.000089  max mem: 2504
+Epoch: [6/100]  [250/277]  eta: 0:00:02  loss: 4.713789 (4.131476)  lr: 0.001503 (0.001412)  wd: 0.044172 (0.043690)  time: 0.106585  data: 0.000087  max mem: 2504
+Epoch: [6/100]  [260/277]  eta: 0:00:01  loss: 4.738267 (4.157242)  lr: 0.001510 (0.001416)  wd: 0.044216 (0.043711)  time: 0.104840  data: 0.000100  max mem: 2504
+Epoch: [6/100]  [270/277]  eta: 0:00:00  loss: 4.805154 (4.185794)  lr: 0.001518 (0.001420)  wd: 0.044260 (0.043732)  time: 0.103256  data: 0.000102  max mem: 2504
+Epoch: [6/100]  [276/277]  eta: 0:00:00  loss: 4.832358 (4.201177)  lr: 0.001523 (0.001422)  wd: 0.044286 (0.043745)  time: 0.101099  data: 0.000147  max mem: 2504
+Epoch: [6/100] Total time: 0:00:30 (0.109907 s / it)
+Averaged stats: loss: 4.832358 (4.225133)  lr: 0.001523 (0.001422)  wd: 0.044286 (0.043745)
+num crops: 6 crop shapes: [(70, 1, 96, 96), (70, 1, 96, 96), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64)]
+Epoch: [7/100]  [  0/277]  eta: 0:01:38  loss: 5.125955 (5.125955)  lr: 0.001532 (0.001532)  wd: 0.044335 (0.044335)  time: 0.355085  data: 0.248726  max mem: 2504
+Epoch: [7/100]  [ 10/277]  eta: 0:00:34  loss: 4.974087 (4.989957)  lr: 0.001536 (0.001536)  wd: 0.044357 (0.044357)  time: 0.128729  data: 0.022711  max mem: 2504
+Epoch: [7/100]  [ 20/277]  eta: 0:00:30  loss: 4.866750 (4.955463)  lr: 0.001540 (0.001540)  wd: 0.044380 (0.044380)  time: 0.105778  data: 0.000101  max mem: 2504
+Epoch: [7/100]  [ 30/277]  eta: 0:00:28  loss: 4.937462 (4.997929)  lr: 0.001548 (0.001544)  wd: 0.044425 (0.044402)  time: 0.105324  data: 0.000100  max mem: 2504
+Epoch: [7/100]  [ 40/277]  eta: 0:00:26  loss: 4.978182 (5.006607)  lr: 0.001556 (0.001548)  wd: 0.044470 (0.044425)  time: 0.106221  data: 0.000106  max mem: 2504
+Epoch: [7/100]  [ 50/277]  eta: 0:00:25  loss: 4.978182 (5.007459)  lr: 0.001563 (0.001552)  wd: 0.044515 (0.044447)  time: 0.106410  data: 0.000103  max mem: 2504
+Epoch: [7/100]  [ 60/277]  eta: 0:00:23  loss: 5.057062 (5.024467)  lr: 0.001571 (0.001556)  wd: 0.044560 (0.044470)  time: 0.104529  data: 0.000097  max mem: 2504
+Epoch: [7/100]  [ 70/277]  eta: 0:00:22  loss: 5.099489 (5.038217)  lr: 0.001579 (0.001559)  wd: 0.044606 (0.044493)  time: 0.103508  data: 0.000093  max mem: 2504
+Epoch: [7/100]  [ 80/277]  eta: 0:00:21  loss: 5.099665 (5.052533)  lr: 0.001587 (0.001563)  wd: 0.044652 (0.044516)  time: 0.104996  data: 0.000102  max mem: 2504
+Epoch: [7/100]  [ 90/277]  eta: 0:00:20  loss: 5.114780 (5.059036)  lr: 0.001595 (0.001567)  wd: 0.044698 (0.044538)  time: 0.107675  data: 0.000111  max mem: 2504
+Epoch: [7/100]  [100/277]  eta: 0:00:19  loss: 5.114780 (5.065627)  lr: 0.001603 (0.001571)  wd: 0.044745 (0.044561)  time: 0.107886  data: 0.000125  max mem: 2504
+Epoch: [7/100]  [110/277]  eta: 0:00:18  loss: 5.132777 (5.079161)  lr: 0.001611 (0.001575)  wd: 0.044792 (0.044584)  time: 0.111767  data: 0.000145  max mem: 2504
+Epoch: [7/100]  [120/277]  eta: 0:00:17  loss: 5.133603 (5.079695)  lr: 0.001619 (0.001579)  wd: 0.044839 (0.044608)  time: 0.112004  data: 0.000131  max mem: 2504
+Epoch: [7/100]  [130/277]  eta: 0:00:15  loss: 5.133603 (5.084334)  lr: 0.001627 (0.001583)  wd: 0.044886 (0.044631)  time: 0.107070  data: 0.000108  max mem: 2504
+Epoch: [7/100]  [140/277]  eta: 0:00:14  loss: 5.159727 (5.092924)  lr: 0.001635 (0.001587)  wd: 0.044933 (0.044654)  time: 0.109124  data: 0.000108  max mem: 2504
+Epoch: [7/100]  [150/277]  eta: 0:00:13  loss: 5.252119 (5.105908)  lr: 0.001642 (0.001591)  wd: 0.044981 (0.044677)  time: 0.110163  data: 0.000103  max mem: 2504
+Epoch: [7/100]  [160/277]  eta: 0:00:12  loss: 5.157690 (5.106204)  lr: 0.001650 (0.001595)  wd: 0.045028 (0.044701)  time: 0.108302  data: 0.000093  max mem: 2504
+Epoch: [7/100]  [170/277]  eta: 0:00:11  loss: 5.238926 (5.123025)  lr: 0.001658 (0.001599)  wd: 0.045076 (0.044724)  time: 0.108358  data: 0.000090  max mem: 2504
+Epoch: [7/100]  [180/277]  eta: 0:00:10  loss: 5.401124 (5.136079)  lr: 0.001666 (0.001603)  wd: 0.045125 (0.044748)  time: 0.109579  data: 0.000090  max mem: 2504
+Epoch: [7/100]  [190/277]  eta: 0:00:09  loss: 5.450439 (5.154997)  lr: 0.001674 (0.001607)  wd: 0.045173 (0.044772)  time: 0.108571  data: 0.000087  max mem: 2504
+Epoch: [7/100]  [200/277]  eta: 0:00:08  loss: 5.340230 (5.163035)  lr: 0.001682 (0.001611)  wd: 0.045222 (0.044795)  time: 0.107622  data: 0.000093  max mem: 2504
+Epoch: [7/100]  [210/277]  eta: 0:00:07  loss: 5.301946 (5.169829)  lr: 0.001690 (0.001615)  wd: 0.045271 (0.044819)  time: 0.109668  data: 0.000094  max mem: 2504
+Epoch: [7/100]  [220/277]  eta: 0:00:06  loss: 5.329610 (5.181774)  lr: 0.001698 (0.001619)  wd: 0.045320 (0.044843)  time: 0.110658  data: 0.000098  max mem: 2504
+Epoch: [7/100]  [230/277]  eta: 0:00:05  loss: 5.464025 (5.191308)  lr: 0.001706 (0.001623)  wd: 0.045369 (0.044867)  time: 0.107247  data: 0.000101  max mem: 2504
+Epoch: [7/100]  [240/277]  eta: 0:00:04  loss: 5.359374 (5.198839)  lr: 0.001714 (0.001627)  wd: 0.045419 (0.044891)  time: 0.103509  data: 0.000100  max mem: 2504
+Epoch: [7/100]  [250/277]  eta: 0:00:02  loss: 5.387667 (5.210336)  lr: 0.001721 (0.001631)  wd: 0.045469 (0.044915)  time: 0.103521  data: 0.000103  max mem: 2504
+Epoch: [7/100]  [260/277]  eta: 0:00:01  loss: 5.527088 (5.217731)  lr: 0.001729 (0.001635)  wd: 0.045519 (0.044939)  time: 0.103797  data: 0.000102  max mem: 2504
+Epoch: [7/100]  [270/277]  eta: 0:00:00  loss: 5.449570 (5.226791)  lr: 0.001737 (0.001638)  wd: 0.045569 (0.044964)  time: 0.103980  data: 0.000104  max mem: 2504
+Epoch: [7/100]  [276/277]  eta: 0:00:00  loss: 5.463329 (5.234706)  lr: 0.001742 (0.001641)  wd: 0.045599 (0.044978)  time: 0.103682  data: 0.000307  max mem: 2504
+Epoch: [7/100] Total time: 0:00:29 (0.108200 s / it)
+Averaged stats: loss: 5.463329 (5.234286)  lr: 0.001742 (0.001641)  wd: 0.045599 (0.044978)
+num crops: 6 crop shapes: [(70, 1, 96, 96), (70, 1, 96, 96), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64)]
+Epoch: [8/100]  [  0/277]  eta: 0:01:39  loss: 5.601864 (5.601864)  lr: 0.001751 (0.001751)  wd: 0.045655 (0.045655)  time: 0.357417  data: 0.254848  max mem: 2504
+Epoch: [8/100]  [ 10/277]  eta: 0:00:34  loss: 5.455301 (5.487928)  lr: 0.001755 (0.001755)  wd: 0.045680 (0.045680)  time: 0.129614  data: 0.023254  max mem: 2504
+Epoch: [8/100]  [ 20/277]  eta: 0:00:30  loss: 5.444249 (5.462080)  lr: 0.001759 (0.001759)  wd: 0.045706 (0.045706)  time: 0.106491  data: 0.000098  max mem: 2504
+Epoch: [8/100]  [ 30/277]  eta: 0:00:28  loss: 5.356800 (5.455443)  lr: 0.001766 (0.001762)  wd: 0.045757 (0.045732)  time: 0.105315  data: 0.000097  max mem: 2504
+Epoch: [8/100]  [ 40/277]  eta: 0:00:26  loss: 5.383957 (5.461099)  lr: 0.001774 (0.001766)  wd: 0.045808 (0.045757)  time: 0.103578  data: 0.000092  max mem: 2504
+Epoch: [8/100]  [ 50/277]  eta: 0:00:24  loss: 5.466791 (5.480572)  lr: 0.001782 (0.001770)  wd: 0.045860 (0.045783)  time: 0.103065  data: 0.000085  max mem: 2504
+Epoch: [8/100]  [ 60/277]  eta: 0:00:23  loss: 5.495838 (5.481295)  lr: 0.001790 (0.001774)  wd: 0.045912 (0.045809)  time: 0.103507  data: 0.000086  max mem: 2504
+Epoch: [8/100]  [ 70/277]  eta: 0:00:22  loss: 5.467546 (5.487582)  lr: 0.001798 (0.001778)  wd: 0.045964 (0.045835)  time: 0.102865  data: 0.000092  max mem: 2504
+Epoch: [8/100]  [ 80/277]  eta: 0:00:21  loss: 5.481143 (5.489828)  lr: 0.001806 (0.001782)  wd: 0.046016 (0.045861)  time: 0.102999  data: 0.000092  max mem: 2504
+Epoch: [8/100]  [ 90/277]  eta: 0:00:19  loss: 5.474277 (5.483837)  lr: 0.001814 (0.001786)  wd: 0.046068 (0.045887)  time: 0.104036  data: 0.000085  max mem: 2504
+Epoch: [8/100]  [100/277]  eta: 0:00:18  loss: 5.399226 (5.485319)  lr: 0.001822 (0.001790)  wd: 0.046121 (0.045913)  time: 0.103611  data: 0.000080  max mem: 2504
+Epoch: [8/100]  [110/277]  eta: 0:00:17  loss: 5.641039 (5.503350)  lr: 0.001830 (0.001794)  wd: 0.046174 (0.045939)  time: 0.103200  data: 0.000081  max mem: 2504
+Epoch: [8/100]  [120/277]  eta: 0:00:16  loss: 5.641039 (5.506300)  lr: 0.001838 (0.001798)  wd: 0.046227 (0.045965)  time: 0.105290  data: 0.000083  max mem: 2504
+Epoch: [8/100]  [130/277]  eta: 0:00:15  loss: 5.400150 (5.498674)  lr: 0.001845 (0.001802)  wd: 0.046280 (0.045991)  time: 0.105625  data: 0.000085  max mem: 2504
+Epoch: [8/100]  [140/277]  eta: 0:00:14  loss: 5.512691 (5.507008)  lr: 0.001853 (0.001806)  wd: 0.046334 (0.046018)  time: 0.103679  data: 0.000081  max mem: 2504
+Epoch: [8/100]  [150/277]  eta: 0:00:13  loss: 5.604168 (5.513760)  lr: 0.001861 (0.001810)  wd: 0.046388 (0.046044)  time: 0.103888  data: 0.000075  max mem: 2504
+Epoch: [8/100]  [160/277]  eta: 0:00:12  loss: 5.579696 (5.519795)  lr: 0.001869 (0.001814)  wd: 0.046442 (0.046071)  time: 0.104744  data: 0.000077  max mem: 2504
+Epoch: [8/100]  [170/277]  eta: 0:00:11  loss: 5.579696 (5.528657)  lr: 0.001877 (0.001818)  wd: 0.046496 (0.046097)  time: 0.105572  data: 0.000079  max mem: 2504
+Epoch: [8/100]  [180/277]  eta: 0:00:10  loss: 6.242516 (5.579960)  lr: 0.001885 (0.001822)  wd: 0.046550 (0.046124)  time: 0.106804  data: 0.000081  max mem: 2504
+Epoch: [8/100]  [190/277]  eta: 0:00:09  loss: 6.484487 (5.629165)  lr: 0.001893 (0.001826)  wd: 0.046605 (0.046151)  time: 0.106287  data: 0.000081  max mem: 2504
+Epoch: [8/100]  [200/277]  eta: 0:00:08  loss: 6.656740 (5.686386)  lr: 0.001901 (0.001830)  wd: 0.046660 (0.046178)  time: 0.104059  data: 0.000082  max mem: 2504
+Epoch: [8/100]  [210/277]  eta: 0:00:07  loss: 6.889136 (5.744618)  lr: 0.001909 (0.001834)  wd: 0.046715 (0.046205)  time: 0.103110  data: 0.000082  max mem: 2504
+Epoch: [8/100]  [220/277]  eta: 0:00:06  loss: 6.911652 (5.798756)  lr: 0.001917 (0.001838)  wd: 0.046771 (0.046232)  time: 0.103700  data: 0.000078  max mem: 2504
+Epoch: [8/100]  [230/277]  eta: 0:00:04  loss: 6.993526 (5.851736)  lr: 0.001924 (0.001841)  wd: 0.046826 (0.046259)  time: 0.102993  data: 0.000086  max mem: 2504
+Epoch: [8/100]  [240/277]  eta: 0:00:03  loss: 7.000423 (5.899324)  lr: 0.001932 (0.001845)  wd: 0.046882 (0.046286)  time: 0.102571  data: 0.000087  max mem: 2504
+Epoch: [8/100]  [250/277]  eta: 0:00:02  loss: 7.016768 (5.943336)  lr: 0.001940 (0.001849)  wd: 0.046938 (0.046313)  time: 0.105134  data: 0.000081  max mem: 2504
+Epoch: [8/100]  [260/277]  eta: 0:00:01  loss: 6.985018 (5.983252)  lr: 0.001948 (0.001853)  wd: 0.046994 (0.046340)  time: 0.105951  data: 0.000082  max mem: 2504
+Epoch: [8/100]  [270/277]  eta: 0:00:00  loss: 6.962783 (6.019429)  lr: 0.001956 (0.001857)  wd: 0.047051 (0.046368)  time: 0.103628  data: 0.000086  max mem: 2504
+Epoch: [8/100]  [276/277]  eta: 0:00:00  loss: 6.966924 (6.039515)  lr: 0.001961 (0.001860)  wd: 0.047085 (0.046384)  time: 0.101415  data: 0.000140  max mem: 2504
+Epoch: [8/100] Total time: 0:00:29 (0.105331 s / it)
+Averaged stats: loss: 6.966924 (6.045037)  lr: 0.001961 (0.001860)  wd: 0.047085 (0.046384)
+num crops: 6 crop shapes: [(70, 1, 96, 96), (70, 1, 96, 96), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64)]
+Epoch: [9/100]  [  0/277]  eta: 0:02:15  loss: 7.010045 (7.010045)  lr: 0.001969 (0.001969)  wd: 0.047147 (0.047147)  time: 0.490301  data: 0.381671  max mem: 2504
+Epoch: [9/100]  [ 10/277]  eta: 0:00:37  loss: 6.995423 (6.989843)  lr: 0.001973 (0.001973)  wd: 0.047176 (0.047176)  time: 0.141272  data: 0.034775  max mem: 2504
+Epoch: [9/100]  [ 20/277]  eta: 0:00:31  loss: 6.999501 (7.002703)  lr: 0.001977 (0.001977)  wd: 0.047204 (0.047204)  time: 0.104529  data: 0.000084  max mem: 2504
+Epoch: [9/100]  [ 30/277]  eta: 0:00:29  loss: 7.032741 (7.014909)  lr: 0.001985 (0.001981)  wd: 0.047261 (0.047233)  time: 0.105518  data: 0.000080  max mem: 2504
+Epoch: [9/100]  [ 40/277]  eta: 0:00:27  loss: 7.038593 (7.021669)  lr: 0.001993 (0.001985)  wd: 0.047319 (0.047262)  time: 0.106003  data: 0.000083  max mem: 2504
+Epoch: [9/100]  [ 50/277]  eta: 0:00:25  loss: 7.088324 (7.038109)  lr: 0.002001 (0.001989)  wd: 0.047377 (0.047290)  time: 0.102982  data: 0.000084  max mem: 2504
+Epoch: [9/100]  [ 60/277]  eta: 0:00:24  loss: 7.101999 (7.040374)  lr: 0.002009 (0.001993)  wd: 0.047435 (0.047319)  time: 0.102657  data: 0.000084  max mem: 2504
+Epoch: [9/100]  [ 70/277]  eta: 0:00:22  loss: 7.060956 (7.047501)  lr: 0.002017 (0.001997)  wd: 0.047493 (0.047348)  time: 0.103639  data: 0.000090  max mem: 2504
+Epoch: [9/100]  [ 80/277]  eta: 0:00:21  loss: 7.082540 (7.055592)  lr: 0.002025 (0.002001)  wd: 0.047551 (0.047377)  time: 0.103377  data: 0.000089  max mem: 2504
+Epoch: [9/100]  [ 90/277]  eta: 0:00:20  loss: 7.102388 (7.061856)  lr: 0.002033 (0.002005)  wd: 0.047610 (0.047406)  time: 0.102672  data: 0.000086  max mem: 2504
+Epoch: [9/100]  [100/277]  eta: 0:00:19  loss: 7.105400 (7.066705)  lr: 0.002041 (0.002009)  wd: 0.047669 (0.047436)  time: 0.101988  data: 0.000080  max mem: 2504
+Epoch: [9/100]  [110/277]  eta: 0:00:17  loss: 7.112826 (7.073673)  lr: 0.002048 (0.002013)  wd: 0.047728 (0.047465)  time: 0.104486  data: 0.000077  max mem: 2504
+Epoch: [9/100]  [120/277]  eta: 0:00:17  loss: 7.151869 (7.079378)  lr: 0.002056 (0.002017)  wd: 0.047787 (0.047494)  time: 0.112610  data: 0.000080  max mem: 2504
+Epoch: [9/100]  [130/277]  eta: 0:00:15  loss: 7.177372 (7.088286)  lr: 0.002064 (0.002021)  wd: 0.047847 (0.047524)  time: 0.111664  data: 0.000084  max mem: 2504
+Epoch: [9/100]  [140/277]  eta: 0:00:14  loss: 7.187527 (7.094138)  lr: 0.002072 (0.002025)  wd: 0.047906 (0.047553)  time: 0.106874  data: 0.000086  max mem: 2504
+Epoch: [9/100]  [150/277]  eta: 0:00:13  loss: 7.169204 (7.097672)  lr: 0.002080 (0.002029)  wd: 0.047966 (0.047583)  time: 0.108291  data: 0.000094  max mem: 2504
+Epoch: [9/100]  [160/277]  eta: 0:00:12  loss: 7.165723 (7.103585)  lr: 0.002088 (0.002033)  wd: 0.048026 (0.047612)  time: 0.110323  data: 0.000104  max mem: 2504
+Epoch: [9/100]  [170/277]  eta: 0:00:11  loss: 7.173966 (7.109137)  lr: 0.002096 (0.002037)  wd: 0.048087 (0.047642)  time: 0.110731  data: 0.000091  max mem: 2504
+Epoch: [9/100]  [180/277]  eta: 0:00:10  loss: 7.181401 (7.112786)  lr: 0.002104 (0.002041)  wd: 0.048147 (0.047672)  time: 0.108145  data: 0.000076  max mem: 2504
+Epoch: [9/100]  [190/277]  eta: 0:00:09  loss: 7.197834 (7.118446)  lr: 0.002112 (0.002045)  wd: 0.048208 (0.047702)  time: 0.105463  data: 0.000077  max mem: 2504
+Epoch: [9/100]  [200/277]  eta: 0:00:08  loss: 7.214827 (7.121427)  lr: 0.002120 (0.002048)  wd: 0.048269 (0.047732)  time: 0.104532  data: 0.000082  max mem: 2504
+Epoch: [9/100]  [210/277]  eta: 0:00:07  loss: 7.165257 (7.123593)  lr: 0.002127 (0.002052)  wd: 0.048331 (0.047762)  time: 0.104904  data: 0.000084  max mem: 2504
+Epoch: [9/100]  [220/277]  eta: 0:00:06  loss: 7.164847 (7.126558)  lr: 0.002135 (0.002056)  wd: 0.048392 (0.047792)  time: 0.104919  data: 0.000085  max mem: 2504
+Epoch: [9/100]  [230/277]  eta: 0:00:05  loss: 7.243566 (7.132895)  lr: 0.002143 (0.002060)  wd: 0.048454 (0.047822)  time: 0.104486  data: 0.000083  max mem: 2504
+Epoch: [9/100]  [240/277]  eta: 0:00:03  loss: 7.262525 (7.136828)  lr: 0.002151 (0.002064)  wd: 0.048516 (0.047852)  time: 0.103463  data: 0.000088  max mem: 2504
+Epoch: [9/100]  [250/277]  eta: 0:00:02  loss: 7.216493 (7.139791)  lr: 0.002159 (0.002068)  wd: 0.048578 (0.047882)  time: 0.105953  data: 0.000099  max mem: 2504
+Epoch: [9/100]  [260/277]  eta: 0:00:01  loss: 7.216493 (7.144079)  lr: 0.002167 (0.002072)  wd: 0.048640 (0.047913)  time: 0.107104  data: 0.000094  max mem: 2504
+Epoch: [9/100]  [270/277]  eta: 0:00:00  loss: 7.232601 (7.147335)  lr: 0.002175 (0.002076)  wd: 0.048703 (0.047943)  time: 0.105036  data: 0.000084  max mem: 2504
+Epoch: [9/100]  [276/277]  eta: 0:00:00  loss: 7.216474 (7.148970)  lr: 0.002180 (0.002078)  wd: 0.048741 (0.047961)  time: 0.104123  data: 0.000131  max mem: 2504
+Epoch: [9/100] Total time: 0:00:29 (0.107437 s / it)
+Averaged stats: loss: 7.216474 (7.145663)  lr: 0.002180 (0.002078)  wd: 0.048741 (0.047961)
+num crops: 6 crop shapes: [(70, 1, 96, 96), (70, 1, 96, 96), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64)]
+Epoch: [10/100]  [  0/277]  eta: 0:01:39  loss: 7.184103 (7.184103)  lr: 0.002188 (0.002188)  wd: 0.048810 (0.048810)  time: 0.359647  data: 0.255403  max mem: 2504
+Epoch: [10/100]  [ 10/277]  eta: 0:00:36  loss: 7.220280 (7.201632)  lr: 0.002187 (0.002187)  wd: 0.048841 (0.048841)  time: 0.136020  data: 0.030514  max mem: 2504
+Epoch: [10/100]  [ 20/277]  eta: 0:00:33  loss: 7.196126 (7.195835)  lr: 0.002187 (0.002187)  wd: 0.048873 (0.048873)  time: 0.118216  data: 0.004057  max mem: 2504
+Epoch: [10/100]  [ 30/277]  eta: 0:00:29  loss: 7.178432 (7.197091)  lr: 0.002187 (0.002187)  wd: 0.048936 (0.048905)  time: 0.112485  data: 0.000083  max mem: 2504
+Epoch: [10/100]  [ 40/277]  eta: 0:00:27  loss: 7.179297 (7.195433)  lr: 0.002187 (0.002187)  wd: 0.049000 (0.048937)  time: 0.104710  data: 0.000081  max mem: 2504
+Epoch: [10/100]  [ 50/277]  eta: 0:00:26  loss: 7.225646 (7.199020)  lr: 0.002187 (0.002187)  wd: 0.049064 (0.048968)  time: 0.106733  data: 0.000089  max mem: 2504
+Epoch: [10/100]  [ 60/277]  eta: 0:00:24  loss: 7.234052 (7.201893)  lr: 0.002187 (0.002187)  wd: 0.049128 (0.049000)  time: 0.105184  data: 0.000095  max mem: 2504
+Epoch: [10/100]  [ 70/277]  eta: 0:00:23  loss: 7.194926 (7.195900)  lr: 0.002187 (0.002187)  wd: 0.049192 (0.049032)  time: 0.103188  data: 0.000093  max mem: 2504
+Epoch: [10/100]  [ 80/277]  eta: 0:00:21  loss: 7.175420 (7.197772)  lr: 0.002187 (0.002187)  wd: 0.049257 (0.049065)  time: 0.102023  data: 0.000088  max mem: 2504
+Epoch: [10/100]  [ 90/277]  eta: 0:00:20  loss: 7.162689 (7.193997)  lr: 0.002187 (0.002187)  wd: 0.049322 (0.049097)  time: 0.101665  data: 0.000090  max mem: 2504
+Epoch: [10/100]  [100/277]  eta: 0:00:19  loss: 7.194715 (7.195653)  lr: 0.002187 (0.002187)  wd: 0.049386 (0.049129)  time: 0.102046  data: 0.000090  max mem: 2504
+Epoch: [10/100]  [110/277]  eta: 0:00:18  loss: 7.212460 (7.196623)  lr: 0.002187 (0.002187)  wd: 0.049452 (0.049161)  time: 0.103182  data: 0.000090  max mem: 2504
+Epoch: [10/100]  [120/277]  eta: 0:00:16  loss: 7.210227 (7.195719)  lr: 0.002187 (0.002187)  wd: 0.049517 (0.049194)  time: 0.103405  data: 0.000088  max mem: 2504
+Epoch: [10/100]  [130/277]  eta: 0:00:15  loss: 7.210227 (7.197555)  lr: 0.002187 (0.002187)  wd: 0.049583 (0.049226)  time: 0.102952  data: 0.000084  max mem: 2504
+Epoch: [10/100]  [140/277]  eta: 0:00:14  loss: 7.195086 (7.196349)  lr: 0.002187 (0.002187)  wd: 0.049649 (0.049259)  time: 0.104145  data: 0.000084  max mem: 2504
+Epoch: [10/100]  [150/277]  eta: 0:00:13  loss: 7.201129 (7.196680)  lr: 0.002187 (0.002187)  wd: 0.049715 (0.049291)  time: 0.105831  data: 0.000085  max mem: 2504
+Epoch: [10/100]  [160/277]  eta: 0:00:12  loss: 7.178474 (7.195256)  lr: 0.002187 (0.002187)  wd: 0.049781 (0.049324)  time: 0.107287  data: 0.000085  max mem: 2504
+Epoch: [10/100]  [170/277]  eta: 0:00:11  loss: 7.176956 (7.192525)  lr: 0.002187 (0.002187)  wd: 0.049847 (0.049357)  time: 0.107952  data: 0.000088  max mem: 2504
+Epoch: [10/100]  [180/277]  eta: 0:00:10  loss: 7.158714 (7.190943)  lr: 0.002187 (0.002187)  wd: 0.049914 (0.049389)  time: 0.106806  data: 0.000086  max mem: 2504
+Epoch: [10/100]  [190/277]  eta: 0:00:09  loss: 7.134848 (7.188375)  lr: 0.002187 (0.002187)  wd: 0.049981 (0.049422)  time: 0.105317  data: 0.000085  max mem: 2504
+Epoch: [10/100]  [200/277]  eta: 0:00:08  loss: 7.146205 (7.186321)  lr: 0.002187 (0.002187)  wd: 0.050048 (0.049455)  time: 0.104342  data: 0.000086  max mem: 2504
+Epoch: [10/100]  [210/277]  eta: 0:00:07  loss: 7.146205 (7.184350)  lr: 0.002187 (0.002187)  wd: 0.050115 (0.049488)  time: 0.105428  data: 0.000085  max mem: 2504
+Epoch: [10/100]  [220/277]  eta: 0:00:06  loss: 7.101026 (7.181604)  lr: 0.002187 (0.002187)  wd: 0.050183 (0.049522)  time: 0.107994  data: 0.000084  max mem: 2505
+Epoch: [10/100]  [230/277]  eta: 0:00:05  loss: 7.172386 (7.180736)  lr: 0.002187 (0.002187)  wd: 0.050251 (0.049555)  time: 0.107147  data: 0.000084  max mem: 2505
+Epoch: [10/100]  [240/277]  eta: 0:00:03  loss: 7.172386 (7.179102)  lr: 0.002187 (0.002187)  wd: 0.050319 (0.049588)  time: 0.104612  data: 0.000085  max mem: 2505
+Epoch: [10/100]  [250/277]  eta: 0:00:02  loss: 7.127450 (7.177012)  lr: 0.002187 (0.002187)  wd: 0.050387 (0.049621)  time: 0.103511  data: 0.000094  max mem: 2505
+Epoch: [10/100]  [260/277]  eta: 0:00:01  loss: 7.153105 (7.175769)  lr: 0.002187 (0.002187)  wd: 0.050456 (0.049655)  time: 0.102490  data: 0.000099  max mem: 2505
+Epoch: [10/100]  [270/277]  eta: 0:00:00  loss: 7.155721 (7.175952)  lr: 0.002187 (0.002187)  wd: 0.050524 (0.049688)  time: 0.102805  data: 0.000105  max mem: 2505
+Epoch: [10/100]  [276/277]  eta: 0:00:00  loss: 7.176601 (7.176744)  lr: 0.002187 (0.002187)  wd: 0.050566 (0.049708)  time: 0.101246  data: 0.000238  max mem: 2505
+Epoch: [10/100] Total time: 0:00:29 (0.106575 s / it)
+Averaged stats: loss: 7.176601 (7.175759)  lr: 0.002187 (0.002187)  wd: 0.050566 (0.049708)
+num crops: 6 crop shapes: [(70, 1, 96, 96), (70, 1, 96, 96), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64)]
+Epoch: [11/100]  [  0/277]  eta: 0:01:41  loss: 7.053031 (7.053031)  lr: 0.002187 (0.002187)  wd: 0.050641 (0.050641)  time: 0.367727  data: 0.251223  max mem: 2505
+Epoch: [11/100]  [ 10/277]  eta: 0:00:35  loss: 7.195921 (7.183916)  lr: 0.002187 (0.002187)  wd: 0.050676 (0.050676)  time: 0.131752  data: 0.022914  max mem: 2505
+Epoch: [11/100]  [ 20/277]  eta: 0:00:31  loss: 7.195921 (7.176101)  lr: 0.002187 (0.002187)  wd: 0.050711 (0.050711)  time: 0.108546  data: 0.000084  max mem: 2505
+Epoch: [11/100]  [ 30/277]  eta: 0:00:28  loss: 7.186184 (7.188906)  lr: 0.002187 (0.002187)  wd: 0.050780 (0.050746)  time: 0.108498  data: 0.000082  max mem: 2505
+Epoch: [11/100]  [ 40/277]  eta: 0:00:27  loss: 7.186184 (7.190437)  lr: 0.002187 (0.002187)  wd: 0.050850 (0.050780)  time: 0.109267  data: 0.000075  max mem: 2505
+Epoch: [11/100]  [ 50/277]  eta: 0:00:25  loss: 7.194612 (7.190918)  lr: 0.002187 (0.002187)  wd: 0.050920 (0.050815)  time: 0.108680  data: 0.000085  max mem: 2505
+Epoch: [11/100]  [ 60/277]  eta: 0:00:24  loss: 7.194612 (7.186130)  lr: 0.002187 (0.002187)  wd: 0.050990 (0.050850)  time: 0.105229  data: 0.000098  max mem: 2505
+Epoch: [11/100]  [ 70/277]  eta: 0:00:22  loss: 7.144965 (7.175454)  lr: 0.002187 (0.002187)  wd: 0.051060 (0.050885)  time: 0.102624  data: 0.000107  max mem: 2505
+Epoch: [11/100]  [ 80/277]  eta: 0:00:21  loss: 7.156440 (7.178973)  lr: 0.002186 (0.002187)  wd: 0.051131 (0.050920)  time: 0.101148  data: 0.000105  max mem: 2505
+Epoch: [11/100]  [ 90/277]  eta: 0:00:20  loss: 7.176315 (7.176092)  lr: 0.002186 (0.002187)  wd: 0.051202 (0.050956)  time: 0.102916  data: 0.000098  max mem: 2505
+Epoch: [11/100]  [100/277]  eta: 0:00:19  loss: 7.112147 (7.170352)  lr: 0.002186 (0.002187)  wd: 0.051273 (0.050991)  time: 0.104818  data: 0.000102  max mem: 2505
+Epoch: [11/100]  [110/277]  eta: 0:00:18  loss: 7.119374 (7.168367)  lr: 0.002186 (0.002187)  wd: 0.051344 (0.051026)  time: 0.105168  data: 0.000094  max mem: 2505
+Epoch: [11/100]  [120/277]  eta: 0:00:16  loss: 7.152272 (7.168061)  lr: 0.002186 (0.002187)  wd: 0.051415 (0.051062)  time: 0.105765  data: 0.000086  max mem: 2505
+Epoch: [11/100]  [130/277]  eta: 0:00:15  loss: 7.160689 (7.167697)  lr: 0.002186 (0.002186)  wd: 0.051487 (0.051097)  time: 0.105193  data: 0.000086  max mem: 2505
+Epoch: [11/100]  [140/277]  eta: 0:00:14  loss: 7.149864 (7.167503)  lr: 0.002186 (0.002186)  wd: 0.051559 (0.051133)  time: 0.103676  data: 0.000099  max mem: 2505
+Epoch: [11/100]  [150/277]  eta: 0:00:13  loss: 7.143685 (7.164526)  lr: 0.002186 (0.002186)  wd: 0.051631 (0.051168)  time: 0.101990  data: 0.000101  max mem: 2505
+Epoch: [11/100]  [160/277]  eta: 0:00:12  loss: 7.141272 (7.165552)  lr: 0.002186 (0.002186)  wd: 0.051703 (0.051204)  time: 0.103110  data: 0.000095  max mem: 2505
+Epoch: [11/100]  [170/277]  eta: 0:00:11  loss: 7.101153 (7.161407)  lr: 0.002186 (0.002186)  wd: 0.051776 (0.051240)  time: 0.104863  data: 0.000101  max mem: 2505
+Epoch: [11/100]  [180/277]  eta: 0:00:10  loss: 7.101153 (7.160669)  lr: 0.002186 (0.002186)  wd: 0.051848 (0.051276)  time: 0.104632  data: 0.000102  max mem: 2505
+Epoch: [11/100]  [190/277]  eta: 0:00:09  loss: 7.128458 (7.159133)  lr: 0.002186 (0.002186)  wd: 0.051921 (0.051312)  time: 0.106959  data: 0.000099  max mem: 2505
+Epoch: [11/100]  [200/277]  eta: 0:00:08  loss: 7.159750 (7.160138)  lr: 0.002186 (0.002186)  wd: 0.051995 (0.051348)  time: 0.106458  data: 0.000100  max mem: 2505
+Epoch: [11/100]  [210/277]  eta: 0:00:07  loss: 7.137818 (7.157780)  lr: 0.002186 (0.002186)  wd: 0.052068 (0.051384)  time: 0.103369  data: 0.000097  max mem: 2505
+Epoch: [11/100]  [220/277]  eta: 0:00:06  loss: 7.128978 (7.157540)  lr: 0.002185 (0.002186)  wd: 0.052142 (0.051420)  time: 0.103754  data: 0.000095  max mem: 2505
+Epoch: [11/100]  [230/277]  eta: 0:00:04  loss: 7.140814 (7.156472)  lr: 0.002185 (0.002186)  wd: 0.052215 (0.051456)  time: 0.103606  data: 0.000093  max mem: 2505
+Epoch: [11/100]  [240/277]  eta: 0:00:03  loss: 7.114512 (7.153628)  lr: 0.002185 (0.002186)  wd: 0.052289 (0.051492)  time: 0.103243  data: 0.000095  max mem: 2505
+Epoch: [11/100]  [250/277]  eta: 0:00:02  loss: 7.124706 (7.154107)  lr: 0.002185 (0.002186)  wd: 0.052364 (0.051529)  time: 0.103969  data: 0.000095  max mem: 2505
+Epoch: [11/100]  [260/277]  eta: 0:00:01  loss: 7.115661 (7.152012)  lr: 0.002185 (0.002186)  wd: 0.052438 (0.051565)  time: 0.104124  data: 0.000091  max mem: 2505
+Epoch: [11/100]  [270/277]  eta: 0:00:00  loss: 7.086062 (7.150035)  lr: 0.002185 (0.002186)  wd: 0.052513 (0.051601)  time: 0.104733  data: 0.000090  max mem: 2505
+Epoch: [11/100]  [276/277]  eta: 0:00:00  loss: 7.086062 (7.149846)  lr: 0.002185 (0.002186)  wd: 0.052558 (0.051623)  time: 0.103011  data: 0.000166  max mem: 2505
+Epoch: [11/100] Total time: 0:00:29 (0.106013 s / it)
+Averaged stats: loss: 7.086062 (7.153806)  lr: 0.002185 (0.002186)  wd: 0.052558 (0.051623)
+num crops: 6 crop shapes: [(70, 1, 96, 96), (70, 1, 96, 96), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64)]
+Epoch: [12/100]  [  0/277]  eta: 0:01:42  loss: 7.143854 (7.143854)  lr: 0.002185 (0.002185)  wd: 0.052640 (0.052640)  time: 0.370456  data: 0.255190  max mem: 2505
+Epoch: [12/100]  [ 10/277]  eta: 0:00:34  loss: 7.143854 (7.118697)  lr: 0.002185 (0.002185)  wd: 0.052678 (0.052678)  time: 0.129303  data: 0.023296  max mem: 2505
+Epoch: [12/100]  [ 20/277]  eta: 0:00:30  loss: 7.091058 (7.106691)  lr: 0.002185 (0.002185)  wd: 0.052715 (0.052716)  time: 0.104797  data: 0.000098  max mem: 2505
+Epoch: [12/100]  [ 30/277]  eta: 0:00:27  loss: 7.121322 (7.121640)  lr: 0.002185 (0.002185)  wd: 0.052791 (0.052753)  time: 0.104134  data: 0.000086  max mem: 2505
+Epoch: [12/100]  [ 40/277]  eta: 0:00:26  loss: 7.126805 (7.117369)  lr: 0.002185 (0.002185)  wd: 0.052867 (0.052791)  time: 0.104595  data: 0.000081  max mem: 2505
+Epoch: [12/100]  [ 50/277]  eta: 0:00:24  loss: 7.123552 (7.117273)  lr: 0.002184 (0.002185)  wd: 0.052943 (0.052829)  time: 0.104955  data: 0.000083  max mem: 2505
+Epoch: [12/100]  [ 60/277]  eta: 0:00:23  loss: 7.136211 (7.112464)  lr: 0.002184 (0.002185)  wd: 0.053019 (0.052867)  time: 0.104562  data: 0.000084  max mem: 2505
+Epoch: [12/100]  [ 70/277]  eta: 0:00:22  loss: 7.140767 (7.115105)  lr: 0.002184 (0.002184)  wd: 0.053095 (0.052905)  time: 0.103480  data: 0.000083  max mem: 2505
+Epoch: [12/100]  [ 80/277]  eta: 0:00:21  loss: 7.133700 (7.114477)  lr: 0.002184 (0.002184)  wd: 0.053172 (0.052943)  time: 0.102815  data: 0.000083  max mem: 2505
+Epoch: [12/100]  [ 90/277]  eta: 0:00:20  loss: 7.085565 (7.112622)  lr: 0.002184 (0.002184)  wd: 0.053248 (0.052981)  time: 0.103235  data: 0.000082  max mem: 2505
+Epoch: [12/100]  [100/277]  eta: 0:00:18  loss: 7.083692 (7.108160)  lr: 0.002184 (0.002184)  wd: 0.053325 (0.053020)  time: 0.103454  data: 0.000086  max mem: 2505
+Epoch: [12/100]  [110/277]  eta: 0:00:17  loss: 7.058367 (7.108646)  lr: 0.002184 (0.002184)  wd: 0.053402 (0.053058)  time: 0.108190  data: 0.000087  max mem: 2505
+Epoch: [12/100]  [120/277]  eta: 0:00:16  loss: 7.062956 (7.106253)  lr: 0.002184 (0.002184)  wd: 0.053480 (0.053096)  time: 0.109165  data: 0.000084  max mem: 2505
+Epoch: [12/100]  [130/277]  eta: 0:00:15  loss: 7.096091 (7.106173)  lr: 0.002184 (0.002184)  wd: 0.053558 (0.053135)  time: 0.105054  data: 0.000083  max mem: 2505
+Epoch: [12/100]  [140/277]  eta: 0:00:14  loss: 7.078132 (7.101986)  lr: 0.002183 (0.002184)  wd: 0.053635 (0.053173)  time: 0.105921  data: 0.000077  max mem: 2505
+Epoch: [12/100]  [150/277]  eta: 0:00:13  loss: 7.084266 (7.102587)  lr: 0.002183 (0.002184)  wd: 0.053713 (0.053212)  time: 0.107216  data: 0.000075  max mem: 2506
+Epoch: [12/100]  [160/277]  eta: 0:00:12  loss: 7.091327 (7.100181)  lr: 0.002183 (0.002184)  wd: 0.053792 (0.053251)  time: 0.106799  data: 0.000078  max mem: 2506
+Epoch: [12/100]  [170/277]  eta: 0:00:11  loss: 7.082939 (7.099531)  lr: 0.002183 (0.002184)  wd: 0.053870 (0.053289)  time: 0.113452  data: 0.007554  max mem: 2506
+Epoch: [12/100]  [180/277]  eta: 0:00:10  loss: 7.076505 (7.098353)  lr: 0.002183 (0.002184)  wd: 0.053949 (0.053328)  time: 0.112361  data: 0.007557  max mem: 2506
+Epoch: [12/100]  [190/277]  eta: 0:00:09  loss: 7.055426 (7.096055)  lr: 0.002183 (0.002184)  wd: 0.054028 (0.053367)  time: 0.105885  data: 0.000078  max mem: 2506
+Epoch: [12/100]  [200/277]  eta: 0:00:08  loss: 7.086318 (7.096946)  lr: 0.002183 (0.002184)  wd: 0.054107 (0.053406)  time: 0.105688  data: 0.000078  max mem: 2506
+Epoch: [12/100]  [210/277]  eta: 0:00:07  loss: 7.094831 (7.094726)  lr: 0.002183 (0.002184)  wd: 0.054186 (0.053445)  time: 0.103516  data: 0.000089  max mem: 2506
+Epoch: [12/100]  [220/277]  eta: 0:00:06  loss: 7.058165 (7.092685)  lr: 0.002182 (0.002184)  wd: 0.054266 (0.053484)  time: 0.104571  data: 0.000088  max mem: 2506
+Epoch: [12/100]  [230/277]  eta: 0:00:05  loss: 7.080103 (7.093201)  lr: 0.002182 (0.002184)  wd: 0.054345 (0.053523)  time: 0.106660  data: 0.000086  max mem: 2506
+Epoch: [12/100]  [240/277]  eta: 0:00:03  loss: 7.080103 (7.091843)  lr: 0.002182 (0.002184)  wd: 0.054425 (0.053563)  time: 0.108705  data: 0.000085  max mem: 2506
+Epoch: [12/100]  [250/277]  eta: 0:00:02  loss: 7.081346 (7.092287)  lr: 0.002182 (0.002183)  wd: 0.054506 (0.053602)  time: 0.129563  data: 0.000082  max mem: 2506
+Epoch: [12/100]  [260/277]  eta: 0:00:01  loss: 7.081346 (7.089629)  lr: 0.002182 (0.002183)  wd: 0.054586 (0.053641)  time: 0.127669  data: 0.000084  max mem: 2506
+Epoch: [12/100]  [270/277]  eta: 0:00:00  loss: 7.059722 (7.088847)  lr: 0.002182 (0.002183)  wd: 0.054667 (0.053681)  time: 0.107024  data: 0.000088  max mem: 2506
+Epoch: [12/100]  [276/277]  eta: 0:00:00  loss: 7.061246 (7.088263)  lr: 0.002182 (0.002183)  wd: 0.054715 (0.053705)  time: 0.104452  data: 0.000225  max mem: 2506
+Epoch: [12/100] Total time: 0:00:30 (0.108778 s / it)
+Averaged stats: loss: 7.061246 (7.091612)  lr: 0.002182 (0.002183)  wd: 0.054715 (0.053705)
+num crops: 6 crop shapes: [(70, 1, 96, 96), (70, 1, 96, 96), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64)]
+Epoch: [13/100]  [  0/277]  eta: 0:01:41  loss: 7.011498 (7.011498)  lr: 0.002182 (0.002182)  wd: 0.054804 (0.054804)  time: 0.365864  data: 0.248840  max mem: 2506
+Epoch: [13/100]  [ 10/277]  eta: 0:00:34  loss: 7.101920 (7.096450)  lr: 0.002181 (0.002181)  wd: 0.054845 (0.054845)  time: 0.130431  data: 0.022704  max mem: 2506
+Epoch: [13/100]  [ 20/277]  eta: 0:00:30  loss: 7.106970 (7.098482)  lr: 0.002181 (0.002181)  wd: 0.054885 (0.054885)  time: 0.104612  data: 0.000088  max mem: 2506
+Epoch: [13/100]  [ 30/277]  eta: 0:00:27  loss: 7.095550 (7.081963)  lr: 0.002181 (0.002181)  wd: 0.054967 (0.054926)  time: 0.102923  data: 0.000084  max mem: 2506
+Epoch: [13/100]  [ 40/277]  eta: 0:00:26  loss: 7.040728 (7.062610)  lr: 0.002181 (0.002181)  wd: 0.055048 (0.054967)  time: 0.103186  data: 0.000086  max mem: 2506
+Epoch: [13/100]  [ 50/277]  eta: 0:00:24  loss: 7.059692 (7.072983)  lr: 0.002181 (0.002181)  wd: 0.055130 (0.055008)  time: 0.103716  data: 0.000092  max mem: 2506
+Epoch: [13/100]  [ 60/277]  eta: 0:00:23  loss: 7.123909 (7.078462)  lr: 0.002181 (0.002181)  wd: 0.055212 (0.055049)  time: 0.105140  data: 0.000099  max mem: 2506
+Epoch: [13/100]  [ 70/277]  eta: 0:00:22  loss: 7.053377 (7.072862)  lr: 0.002181 (0.002181)  wd: 0.055294 (0.055090)  time: 0.105057  data: 0.000101  max mem: 2506
+Epoch: [13/100]  [ 80/277]  eta: 0:00:21  loss: 7.028453 (7.070620)  lr: 0.002180 (0.002181)  wd: 0.055377 (0.055131)  time: 0.104853  data: 0.000093  max mem: 2506
+Epoch: [13/100]  [ 90/277]  eta: 0:00:20  loss: 7.075443 (7.075374)  lr: 0.002180 (0.002181)  wd: 0.055460 (0.055172)  time: 0.103395  data: 0.000088  max mem: 2506
+Epoch: [13/100]  [100/277]  eta: 0:00:18  loss: 7.094589 (7.075044)  lr: 0.002180 (0.002181)  wd: 0.055542 (0.055213)  time: 0.102136  data: 0.000087  max mem: 2506
+Epoch: [13/100]  [110/277]  eta: 0:00:17  loss: 7.041000 (7.071820)  lr: 0.002180 (0.002181)  wd: 0.055626 (0.055254)  time: 0.102023  data: 0.000086  max mem: 2506
+Epoch: [13/100]  [120/277]  eta: 0:00:16  loss: 7.048135 (7.070945)  lr: 0.002180 (0.002181)  wd: 0.055709 (0.055296)  time: 0.101689  data: 0.000090  max mem: 2506
+Epoch: [13/100]  [130/277]  eta: 0:00:15  loss: 7.053232 (7.064910)  lr: 0.002180 (0.002181)  wd: 0.055792 (0.055337)  time: 0.102404  data: 0.000093  max mem: 2506
+Epoch: [13/100]  [140/277]  eta: 0:00:14  loss: 7.007482 (7.059300)  lr: 0.002179 (0.002180)  wd: 0.055876 (0.055379)  time: 0.103433  data: 0.000093  max mem: 2506
+Epoch: [13/100]  [150/277]  eta: 0:00:13  loss: 7.007482 (7.056802)  lr: 0.002179 (0.002180)  wd: 0.055960 (0.055420)  time: 0.103678  data: 0.000092  max mem: 2506
+Epoch: [13/100]  [160/277]  eta: 0:00:12  loss: 7.080313 (7.059429)  lr: 0.002179 (0.002180)  wd: 0.056044 (0.055462)  time: 0.104481  data: 0.000100  max mem: 2506
+Epoch: [13/100]  [170/277]  eta: 0:00:11  loss: 7.084239 (7.059545)  lr: 0.002179 (0.002180)  wd: 0.056129 (0.055504)  time: 0.104601  data: 0.000102  max mem: 2506
+Epoch: [13/100]  [180/277]  eta: 0:00:10  loss: 7.054967 (7.058448)  lr: 0.002179 (0.002180)  wd: 0.056213 (0.055545)  time: 0.102986  data: 0.000104  max mem: 2506
+Epoch: [13/100]  [190/277]  eta: 0:00:09  loss: 7.052428 (7.057831)  lr: 0.002179 (0.002180)  wd: 0.056298 (0.055587)  time: 0.102727  data: 0.000111  max mem: 2506
+Epoch: [13/100]  [200/277]  eta: 0:00:08  loss: 7.039868 (7.056810)  lr: 0.002178 (0.002180)  wd: 0.056383 (0.055629)  time: 0.104578  data: 0.000117  max mem: 2506
+Epoch: [13/100]  [210/277]  eta: 0:00:07  loss: 6.999921 (7.053629)  lr: 0.002178 (0.002180)  wd: 0.056468 (0.055671)  time: 0.106657  data: 0.000122  max mem: 2506
+Epoch: [13/100]  [220/277]  eta: 0:00:05  loss: 6.951372 (7.049870)  lr: 0.002178 (0.002180)  wd: 0.056553 (0.055713)  time: 0.105583  data: 0.000119  max mem: 2506
+Epoch: [13/100]  [230/277]  eta: 0:00:04  loss: 6.988499 (7.048510)  lr: 0.002178 (0.002180)  wd: 0.056639 (0.055755)  time: 0.104795  data: 0.000129  max mem: 2506
+Epoch: [13/100]  [240/277]  eta: 0:00:03  loss: 7.003822 (7.046372)  lr: 0.002178 (0.002180)  wd: 0.056725 (0.055797)  time: 0.106255  data: 0.000136  max mem: 2506
+Epoch: [13/100]  [250/277]  eta: 0:00:02  loss: 7.012373 (7.045649)  lr: 0.002178 (0.002180)  wd: 0.056811 (0.055840)  time: 0.107038  data: 0.000119  max mem: 2506
+Epoch: [13/100]  [260/277]  eta: 0:00:01  loss: 7.019248 (7.043581)  lr: 0.002177 (0.002179)  wd: 0.056897 (0.055882)  time: 0.105609  data: 0.000115  max mem: 2506
+Epoch: [13/100]  [270/277]  eta: 0:00:00  loss: 6.948687 (7.039868)  lr: 0.002177 (0.002179)  wd: 0.056984 (0.055924)  time: 0.103168  data: 0.000115  max mem: 2506
+Epoch: [13/100]  [276/277]  eta: 0:00:00  loss: 6.948687 (7.038968)  lr: 0.002177 (0.002179)  wd: 0.057036 (0.055950)  time: 0.101513  data: 0.000204  max mem: 2506
+Epoch: [13/100] Total time: 0:00:29 (0.105260 s / it)
+Averaged stats: loss: 6.948687 (7.043574)  lr: 0.002177 (0.002179)  wd: 0.057036 (0.055950)
+num crops: 6 crop shapes: [(70, 1, 96, 96), (70, 1, 96, 96), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64)]
+Epoch: [14/100]  [  0/277]  eta: 0:01:38  loss: 7.169365 (7.169365)  lr: 0.002177 (0.002177)  wd: 0.057131 (0.057131)  time: 0.356954  data: 0.248833  max mem: 2506
+Epoch: [14/100]  [ 10/277]  eta: 0:00:34  loss: 7.016972 (7.022619)  lr: 0.002177 (0.002177)  wd: 0.057175 (0.057175)  time: 0.130076  data: 0.022709  max mem: 2506
+Epoch: [14/100]  [ 20/277]  eta: 0:00:30  loss: 7.016972 (7.027047)  lr: 0.002177 (0.002177)  wd: 0.057218 (0.057218)  time: 0.105229  data: 0.000094  max mem: 2506
+Epoch: [14/100]  [ 30/277]  eta: 0:00:27  loss: 7.023287 (7.007602)  lr: 0.002176 (0.002177)  wd: 0.057305 (0.057262)  time: 0.102928  data: 0.000084  max mem: 2506
+Epoch: [14/100]  [ 40/277]  eta: 0:00:26  loss: 6.965203 (7.000254)  lr: 0.002176 (0.002176)  wd: 0.057393 (0.057306)  time: 0.104594  data: 0.000077  max mem: 2506
+Epoch: [14/100]  [ 50/277]  eta: 0:00:24  loss: 6.965203 (6.992403)  lr: 0.002176 (0.002176)  wd: 0.057480 (0.057349)  time: 0.106327  data: 0.000078  max mem: 2506
+Epoch: [14/100]  [ 60/277]  eta: 0:00:23  loss: 6.975515 (6.989670)  lr: 0.002176 (0.002176)  wd: 0.057568 (0.057393)  time: 0.105703  data: 0.000083  max mem: 2506
+Epoch: [14/100]  [ 70/277]  eta: 0:00:22  loss: 7.016435 (6.993921)  lr: 0.002176 (0.002176)  wd: 0.057656 (0.057437)  time: 0.102952  data: 0.000089  max mem: 2506
+Epoch: [14/100]  [ 80/277]  eta: 0:00:21  loss: 6.995796 (6.989602)  lr: 0.002175 (0.002176)  wd: 0.057745 (0.057481)  time: 0.101806  data: 0.000094  max mem: 2506
+Epoch: [14/100]  [ 90/277]  eta: 0:00:20  loss: 6.964654 (6.989795)  lr: 0.002175 (0.002176)  wd: 0.057833 (0.057525)  time: 0.104030  data: 0.000091  max mem: 2506
+Epoch: [14/100]  [100/277]  eta: 0:00:18  loss: 6.978073 (6.992379)  lr: 0.002175 (0.002176)  wd: 0.057922 (0.057569)  time: 0.104465  data: 0.000093  max mem: 2506
+Epoch: [14/100]  [110/277]  eta: 0:00:17  loss: 6.975771 (6.986505)  lr: 0.002175 (0.002176)  wd: 0.058011 (0.057613)  time: 0.104972  data: 0.000094  max mem: 2506
+Epoch: [14/100]  [120/277]  eta: 0:00:16  loss: 7.015578 (6.991246)  lr: 0.002175 (0.002176)  wd: 0.058100 (0.057658)  time: 0.105100  data: 0.000097  max mem: 2506
+Epoch: [14/100]  [130/277]  eta: 0:00:15  loss: 7.004422 (6.988147)  lr: 0.002174 (0.002176)  wd: 0.058189 (0.057702)  time: 0.102475  data: 0.000103  max mem: 2506
+Epoch: [14/100]  [140/277]  eta: 0:00:14  loss: 6.985360 (6.990661)  lr: 0.002174 (0.002175)  wd: 0.058279 (0.057746)  time: 0.101274  data: 0.000099  max mem: 2506
+Epoch: [14/100]  [150/277]  eta: 0:00:13  loss: 7.030435 (6.994151)  lr: 0.002174 (0.002175)  wd: 0.058369 (0.057791)  time: 0.102984  data: 0.000114  max mem: 2506
+Epoch: [14/100]  [160/277]  eta: 0:00:12  loss: 7.026337 (6.994929)  lr: 0.002174 (0.002175)  wd: 0.058458 (0.057835)  time: 0.103505  data: 0.000119  max mem: 2506
+Epoch: [14/100]  [170/277]  eta: 0:00:11  loss: 7.021026 (6.997171)  lr: 0.002174 (0.002175)  wd: 0.058549 (0.057880)  time: 0.102668  data: 0.000105  max mem: 2506
+Epoch: [14/100]  [180/277]  eta: 0:00:10  loss: 7.071777 (7.003991)  lr: 0.002173 (0.002175)  wd: 0.058639 (0.057925)  time: 0.102602  data: 0.000103  max mem: 2506
+Epoch: [14/100]  [190/277]  eta: 0:00:09  loss: 7.071777 (7.005929)  lr: 0.002173 (0.002175)  wd: 0.058730 (0.057969)  time: 0.102501  data: 0.000108  max mem: 2506
+Epoch: [14/100]  [200/277]  eta: 0:00:08  loss: 7.044088 (7.010707)  lr: 0.002173 (0.002175)  wd: 0.058820 (0.058014)  time: 0.103949  data: 0.000115  max mem: 2506
+Epoch: [14/100]  [210/277]  eta: 0:00:07  loss: 7.063464 (7.013819)  lr: 0.002173 (0.002175)  wd: 0.058911 (0.058059)  time: 0.104903  data: 0.000118  max mem: 2506
+Epoch: [14/100]  [220/277]  eta: 0:00:05  loss: 7.059323 (7.017584)  lr: 0.002172 (0.002175)  wd: 0.059003 (0.058104)  time: 0.104316  data: 0.000113  max mem: 2506
+Epoch: [14/100]  [230/277]  eta: 0:00:04  loss: 7.067520 (7.021027)  lr: 0.002172 (0.002175)  wd: 0.059094 (0.058149)  time: 0.103892  data: 0.000107  max mem: 2506
+Epoch: [14/100]  [240/277]  eta: 0:00:03  loss: 7.115697 (7.025494)  lr: 0.002172 (0.002174)  wd: 0.059186 (0.058194)  time: 0.104517  data: 0.000108  max mem: 2506
+Epoch: [14/100]  [250/277]  eta: 0:00:02  loss: 7.137766 (7.029896)  lr: 0.002172 (0.002174)  wd: 0.059277 (0.058239)  time: 0.105782  data: 0.000112  max mem: 2506
+Epoch: [14/100]  [260/277]  eta: 0:00:01  loss: 7.155686 (7.034126)  lr: 0.002172 (0.002174)  wd: 0.059369 (0.058285)  time: 0.105673  data: 0.000116  max mem: 2506
+Epoch: [14/100]  [270/277]  eta: 0:00:00  loss: 7.155941 (7.037531)  lr: 0.002171 (0.002174)  wd: 0.059462 (0.058330)  time: 0.105493  data: 0.000114  max mem: 2506
+Epoch: [14/100]  [276/277]  eta: 0:00:00  loss: 7.155686 (7.038705)  lr: 0.002171 (0.002174)  wd: 0.059517 (0.058357)  time: 0.102536  data: 0.000214  max mem: 2506
+Epoch: [14/100] Total time: 0:00:29 (0.105176 s / it)
+Averaged stats: loss: 7.155686 (7.049080)  lr: 0.002171 (0.002174)  wd: 0.059517 (0.058357)
+num crops: 6 crop shapes: [(70, 1, 96, 96), (70, 1, 96, 96), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64)]
+Epoch: [15/100]  [  0/277]  eta: 0:01:38  loss: 7.237088 (7.237088)  lr: 0.002171 (0.002171)  wd: 0.059619 (0.059619)  time: 0.355992  data: 0.249408  max mem: 2506
+Epoch: [15/100]  [ 10/277]  eta: 0:00:34  loss: 7.174258 (7.184247)  lr: 0.002171 (0.002171)  wd: 0.059665 (0.059665)  time: 0.129525  data: 0.022754  max mem: 2506
+Epoch: [15/100]  [ 20/277]  eta: 0:00:30  loss: 7.141340 (7.143173)  lr: 0.002171 (0.002171)  wd: 0.059712 (0.059712)  time: 0.105984  data: 0.000091  max mem: 2506
+Epoch: [15/100]  [ 30/277]  eta: 0:00:28  loss: 7.077823 (7.123986)  lr: 0.002170 (0.002171)  wd: 0.059805 (0.059758)  time: 0.104949  data: 0.000099  max mem: 2506
+Epoch: [15/100]  [ 40/277]  eta: 0:00:26  loss: 7.036624 (7.106622)  lr: 0.002170 (0.002170)  wd: 0.059898 (0.059805)  time: 0.104787  data: 0.000111  max mem: 2506
+Epoch: [15/100]  [ 50/277]  eta: 0:00:25  loss: 7.036624 (7.101633)  lr: 0.002170 (0.002170)  wd: 0.059991 (0.059851)  time: 0.105022  data: 0.000105  max mem: 2506
+Epoch: [15/100]  [ 60/277]  eta: 0:00:23  loss: 7.130349 (7.114715)  lr: 0.002170 (0.002170)  wd: 0.060085 (0.059898)  time: 0.104123  data: 0.000096  max mem: 2506
+Epoch: [15/100]  [ 70/277]  eta: 0:00:22  loss: 7.115422 (7.107959)  lr: 0.002169 (0.002170)  wd: 0.060179 (0.059945)  time: 0.103826  data: 0.000107  max mem: 2506
+Epoch: [15/100]  [ 80/277]  eta: 0:00:21  loss: 7.078287 (7.104907)  lr: 0.002169 (0.002170)  wd: 0.060273 (0.059992)  time: 0.103982  data: 0.000106  max mem: 2506
+Epoch: [15/100]  [ 90/277]  eta: 0:00:20  loss: 7.050428 (7.096975)  lr: 0.002169 (0.002170)  wd: 0.060367 (0.060039)  time: 0.103203  data: 0.000102  max mem: 2506
+Epoch: [15/100]  [100/277]  eta: 0:00:18  loss: 7.031893 (7.092184)  lr: 0.002169 (0.002170)  wd: 0.060461 (0.060086)  time: 0.102888  data: 0.000112  max mem: 2506
+Epoch: [15/100]  [110/277]  eta: 0:00:17  loss: 7.072074 (7.090042)  lr: 0.002168 (0.002170)  wd: 0.060556 (0.060133)  time: 0.103116  data: 0.000114  max mem: 2506
+Epoch: [15/100]  [120/277]  eta: 0:00:16  loss: 7.071174 (7.092847)  lr: 0.002168 (0.002169)  wd: 0.060651 (0.060180)  time: 0.106614  data: 0.000110  max mem: 2506
+Epoch: [15/100]  [130/277]  eta: 0:00:15  loss: 7.114252 (7.096581)  lr: 0.002168 (0.002169)  wd: 0.060746 (0.060227)  time: 0.105895  data: 0.000101  max mem: 2506
+Epoch: [15/100]  [140/277]  eta: 0:00:14  loss: 7.114252 (7.095111)  lr: 0.002168 (0.002169)  wd: 0.060841 (0.060274)  time: 0.101725  data: 0.000095  max mem: 2506
+Epoch: [15/100]  [150/277]  eta: 0:00:13  loss: 7.094308 (7.094072)  lr: 0.002167 (0.002169)  wd: 0.060937 (0.060322)  time: 0.101606  data: 0.000109  max mem: 2506
+Epoch: [15/100]  [160/277]  eta: 0:00:12  loss: 7.083366 (7.092803)  lr: 0.002167 (0.002169)  wd: 0.061032 (0.060369)  time: 0.101807  data: 0.000111  max mem: 2506
+Epoch: [15/100]  [170/277]  eta: 0:00:11  loss: 7.072599 (7.091881)  lr: 0.002167 (0.002169)  wd: 0.061128 (0.060417)  time: 0.101698  data: 0.000105  max mem: 2506
+Epoch: [15/100]  [180/277]  eta: 0:00:10  loss: 7.057918 (7.090622)  lr: 0.002167 (0.002169)  wd: 0.061224 (0.060464)  time: 0.103333  data: 0.000109  max mem: 2506
+Epoch: [15/100]  [190/277]  eta: 0:00:09  loss: 7.128421 (7.093235)  lr: 0.002166 (0.002169)  wd: 0.061320 (0.060512)  time: 0.104160  data: 0.000102  max mem: 2506
+Epoch: [15/100]  [200/277]  eta: 0:00:08  loss: 7.097538 (7.089932)  lr: 0.002166 (0.002168)  wd: 0.061417 (0.060559)  time: 0.103308  data: 0.000093  max mem: 2506
+Epoch: [15/100]  [210/277]  eta: 0:00:07  loss: 6.991145 (7.086374)  lr: 0.002166 (0.002168)  wd: 0.061514 (0.060607)  time: 0.103255  data: 0.000093  max mem: 2506
+Epoch: [15/100]  [220/277]  eta: 0:00:05  loss: 7.031959 (7.083657)  lr: 0.002165 (0.002168)  wd: 0.061610 (0.060655)  time: 0.102742  data: 0.000093  max mem: 2506
+Epoch: [15/100]  [230/277]  eta: 0:00:04  loss: 7.043790 (7.084029)  lr: 0.002165 (0.002168)  wd: 0.061708 (0.060703)  time: 0.103210  data: 0.000092  max mem: 2506
+Epoch: [15/100]  [240/277]  eta: 0:00:03  loss: 7.041358 (7.081525)  lr: 0.002165 (0.002168)  wd: 0.061805 (0.060751)  time: 0.103662  data: 0.000091  max mem: 2506
+Epoch: [15/100]  [250/277]  eta: 0:00:02  loss: 7.035844 (7.079217)  lr: 0.002165 (0.002168)  wd: 0.061902 (0.060799)  time: 0.103229  data: 0.000091  max mem: 2506
+Epoch: [15/100]  [260/277]  eta: 0:00:01  loss: 7.005891 (7.075967)  lr: 0.002164 (0.002168)  wd: 0.062000 (0.060847)  time: 0.102647  data: 0.000095  max mem: 2506
+Epoch: [15/100]  [270/277]  eta: 0:00:00  loss: 6.991047 (7.073677)  lr: 0.002164 (0.002167)  wd: 0.062098 (0.060895)  time: 0.102318  data: 0.000090  max mem: 2506
+Epoch: [15/100]  [276/277]  eta: 0:00:00  loss: 6.994537 (7.073312)  lr: 0.002164 (0.002167)  wd: 0.062157 (0.060924)  time: 0.101046  data: 0.000135  max mem: 2506
+Epoch: [15/100] Total time: 0:00:29 (0.104708 s / it)
+Averaged stats: loss: 6.994537 (7.072556)  lr: 0.002164 (0.002167)  wd: 0.062157 (0.060924)
+num crops: 6 crop shapes: [(70, 1, 96, 96), (70, 1, 96, 96), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64)]
+Epoch: [16/100]  [  0/277]  eta: 0:01:38  loss: 7.057392 (7.057392)  lr: 0.002164 (0.002164)  wd: 0.062265 (0.062265)  time: 0.356133  data: 0.251312  max mem: 2506
+Epoch: [16/100]  [ 10/277]  eta: 0:00:34  loss: 6.999748 (7.017354)  lr: 0.002163 (0.002163)  wd: 0.062314 (0.062314)  time: 0.128683  data: 0.022926  max mem: 2506
+Epoch: [16/100]  [ 20/277]  eta: 0:00:30  loss: 6.988742 (7.001935)  lr: 0.002163 (0.002163)  wd: 0.062363 (0.062363)  time: 0.104810  data: 0.000086  max mem: 2506
+Epoch: [16/100]  [ 30/277]  eta: 0:00:28  loss: 7.024652 (7.004788)  lr: 0.002163 (0.002163)  wd: 0.062462 (0.062413)  time: 0.105043  data: 0.000087  max mem: 2506
+Epoch: [16/100]  [ 40/277]  eta: 0:00:26  loss: 7.014581 (6.989640)  lr: 0.002163 (0.002163)  wd: 0.062561 (0.062462)  time: 0.105778  data: 0.000089  max mem: 2506
+Epoch: [16/100]  [ 50/277]  eta: 0:00:24  loss: 6.996155 (6.997419)  lr: 0.002162 (0.002163)  wd: 0.062660 (0.062512)  time: 0.104040  data: 0.000088  max mem: 2506
+Epoch: [16/100]  [ 60/277]  eta: 0:00:23  loss: 6.987867 (6.987195)  lr: 0.002162 (0.002163)  wd: 0.062759 (0.062561)  time: 0.102725  data: 0.000087  max mem: 2506
+Epoch: [16/100]  [ 70/277]  eta: 0:00:22  loss: 6.928752 (6.980332)  lr: 0.002162 (0.002163)  wd: 0.062859 (0.062611)  time: 0.103713  data: 0.000084  max mem: 2506
+Epoch: [16/100]  [ 80/277]  eta: 0:00:21  loss: 6.951974 (6.981875)  lr: 0.002162 (0.002162)  wd: 0.062958 (0.062660)  time: 0.105674  data: 0.000085  max mem: 2506
+Epoch: [16/100]  [ 90/277]  eta: 0:00:20  loss: 6.951974 (6.980363)  lr: 0.002161 (0.002162)  wd: 0.063058 (0.062710)  time: 0.105176  data: 0.000086  max mem: 2506
+Epoch: [16/100]  [100/277]  eta: 0:00:18  loss: 6.936172 (6.976358)  lr: 0.002161 (0.002162)  wd: 0.063158 (0.062760)  time: 0.102546  data: 0.000088  max mem: 2506
+Epoch: [16/100]  [110/277]  eta: 0:00:17  loss: 6.966137 (6.977899)  lr: 0.002161 (0.002162)  wd: 0.063258 (0.062810)  time: 0.102969  data: 0.000090  max mem: 2506
+Epoch: [16/100]  [120/277]  eta: 0:00:16  loss: 6.969317 (6.973206)  lr: 0.002160 (0.002162)  wd: 0.063359 (0.062860)  time: 0.105443  data: 0.000089  max mem: 2506
+Epoch: [16/100]  [130/277]  eta: 0:00:15  loss: 6.932395 (6.968840)  lr: 0.002160 (0.002162)  wd: 0.063460 (0.062910)  time: 0.105433  data: 0.000087  max mem: 2506
+Epoch: [16/100]  [140/277]  eta: 0:00:14  loss: 6.938162 (6.968469)  lr: 0.002160 (0.002162)  wd: 0.063560 (0.062960)  time: 0.103435  data: 0.000089  max mem: 2506
+Epoch: [16/100]  [150/277]  eta: 0:00:13  loss: 6.999984 (6.966060)  lr: 0.002159 (0.002161)  wd: 0.063662 (0.063010)  time: 0.103049  data: 0.000090  max mem: 2506
+Epoch: [16/100]  [160/277]  eta: 0:00:12  loss: 6.951190 (6.968030)  lr: 0.002159 (0.002161)  wd: 0.063763 (0.063060)  time: 0.104486  data: 0.000087  max mem: 2506
+Epoch: [16/100]  [170/277]  eta: 0:00:11  loss: 6.943668 (6.964964)  lr: 0.002159 (0.002161)  wd: 0.063864 (0.063111)  time: 0.104894  data: 0.000088  max mem: 2506
+Epoch: [16/100]  [180/277]  eta: 0:00:10  loss: 6.879687 (6.962364)  lr: 0.002158 (0.002161)  wd: 0.063966 (0.063161)  time: 0.104128  data: 0.000089  max mem: 2506
+Epoch: [16/100]  [190/277]  eta: 0:00:09  loss: 6.916781 (6.960046)  lr: 0.002158 (0.002161)  wd: 0.064068 (0.063211)  time: 0.104122  data: 0.000096  max mem: 2506
+Epoch: [16/100]  [200/277]  eta: 0:00:08  loss: 6.861610 (6.955582)  lr: 0.002158 (0.002161)  wd: 0.064170 (0.063262)  time: 0.104087  data: 0.000099  max mem: 2506
+Epoch: [16/100]  [210/277]  eta: 0:00:07  loss: 6.861610 (6.954071)  lr: 0.002158 (0.002160)  wd: 0.064272 (0.063312)  time: 0.103977  data: 0.000093  max mem: 2506
+Epoch: [16/100]  [220/277]  eta: 0:00:06  loss: 6.924732 (6.951123)  lr: 0.002157 (0.002160)  wd: 0.064375 (0.063363)  time: 0.103512  data: 0.000095  max mem: 2506
+Epoch: [16/100]  [230/277]  eta: 0:00:04  loss: 6.923141 (6.950478)  lr: 0.002157 (0.002160)  wd: 0.064477 (0.063414)  time: 0.104077  data: 0.000092  max mem: 2506
+Epoch: [16/100]  [240/277]  eta: 0:00:03  loss: 6.961524 (6.949607)  lr: 0.002157 (0.002160)  wd: 0.064580 (0.063464)  time: 0.104955  data: 0.000096  max mem: 2506
+Epoch: [16/100]  [250/277]  eta: 0:00:02  loss: 6.968502 (6.949761)  lr: 0.002156 (0.002160)  wd: 0.064683 (0.063515)  time: 0.103459  data: 0.000110  max mem: 2506
+Epoch: [16/100]  [260/277]  eta: 0:00:01  loss: 6.961185 (6.950381)  lr: 0.002156 (0.002160)  wd: 0.064787 (0.063566)  time: 0.102304  data: 0.000101  max mem: 2506
+Epoch: [16/100]  [270/277]  eta: 0:00:00  loss: 6.933353 (6.948943)  lr: 0.002156 (0.002160)  wd: 0.064890 (0.063617)  time: 0.102735  data: 0.000090  max mem: 2506
+Epoch: [16/100]  [276/277]  eta: 0:00:00  loss: 6.929713 (6.950249)  lr: 0.002155 (0.002159)  wd: 0.064952 (0.063648)  time: 0.102317  data: 0.000131  max mem: 2506
+Epoch: [16/100] Total time: 0:00:29 (0.105217 s / it)
+Averaged stats: loss: 6.929713 (6.957610)  lr: 0.002155 (0.002159)  wd: 0.064952 (0.063648)
+num crops: 6 crop shapes: [(70, 1, 96, 96), (70, 1, 96, 96), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64)]
+Epoch: [17/100]  [  0/277]  eta: 0:01:37  loss: 6.994636 (6.994636)  lr: 0.002155 (0.002155)  wd: 0.065066 (0.065066)  time: 0.350893  data: 0.247423  max mem: 2506
+Epoch: [17/100]  [ 10/277]  eta: 0:00:34  loss: 6.981806 (6.978661)  lr: 0.002155 (0.002155)  wd: 0.065118 (0.065118)  time: 0.129662  data: 0.022581  max mem: 2506
+Epoch: [17/100]  [ 20/277]  eta: 0:00:30  loss: 6.922210 (6.940384)  lr: 0.002155 (0.002155)  wd: 0.065170 (0.065170)  time: 0.107661  data: 0.000102  max mem: 2506
+Epoch: [17/100]  [ 30/277]  eta: 0:00:28  loss: 6.922210 (6.944430)  lr: 0.002154 (0.002155)  wd: 0.065275 (0.065223)  time: 0.108041  data: 0.000114  max mem: 2506
+Epoch: [17/100]  [ 40/277]  eta: 0:00:26  loss: 6.970016 (6.950775)  lr: 0.002154 (0.002154)  wd: 0.065379 (0.065275)  time: 0.106222  data: 0.000116  max mem: 2506
+Epoch: [17/100]  [ 50/277]  eta: 0:00:25  loss: 6.948574 (6.949180)  lr: 0.002154 (0.002154)  wd: 0.065484 (0.065327)  time: 0.103244  data: 0.000102  max mem: 2506
+Epoch: [17/100]  [ 60/277]  eta: 0:00:23  loss: 6.944908 (6.943080)  lr: 0.002153 (0.002154)  wd: 0.065589 (0.065379)  time: 0.103053  data: 0.000099  max mem: 2506
+Epoch: [17/100]  [ 70/277]  eta: 0:00:22  loss: 6.941998 (6.938745)  lr: 0.002153 (0.002154)  wd: 0.065694 (0.065432)  time: 0.103538  data: 0.000104  max mem: 2506
+Epoch: [17/100]  [ 80/277]  eta: 0:00:21  loss: 7.012908 (6.950297)  lr: 0.002153 (0.002154)  wd: 0.065799 (0.065484)  time: 0.105312  data: 0.000099  max mem: 2506
+Epoch: [17/100]  [ 90/277]  eta: 0:00:20  loss: 6.937225 (6.942215)  lr: 0.002152 (0.002154)  wd: 0.065904 (0.065537)  time: 0.108262  data: 0.000093  max mem: 2506
+Epoch: [17/100]  [100/277]  eta: 0:00:19  loss: 6.829925 (6.934646)  lr: 0.002152 (0.002153)  wd: 0.066010 (0.065589)  time: 0.107070  data: 0.000092  max mem: 2506
+Epoch: [17/100]  [110/277]  eta: 0:00:18  loss: 6.872598 (6.932459)  lr: 0.002152 (0.002153)  wd: 0.066116 (0.065642)  time: 0.106315  data: 0.000089  max mem: 2506
+Epoch: [17/100]  [120/277]  eta: 0:00:16  loss: 6.872598 (6.922149)  lr: 0.002151 (0.002153)  wd: 0.066222 (0.065695)  time: 0.106530  data: 0.000087  max mem: 2506
+Epoch: [17/100]  [130/277]  eta: 0:00:15  loss: 6.879831 (6.923637)  lr: 0.002151 (0.002153)  wd: 0.066328 (0.065748)  time: 0.104645  data: 0.000090  max mem: 2506
+Epoch: [17/100]  [140/277]  eta: 0:00:14  loss: 6.919370 (6.922569)  lr: 0.002151 (0.002153)  wd: 0.066434 (0.065800)  time: 0.103105  data: 0.000095  max mem: 2506
+Epoch: [17/100]  [150/277]  eta: 0:00:13  loss: 6.905599 (6.919828)  lr: 0.002150 (0.002152)  wd: 0.066541 (0.065853)  time: 0.102725  data: 0.000103  max mem: 2506
+Epoch: [17/100]  [160/277]  eta: 0:00:12  loss: 6.929533 (6.924104)  lr: 0.002150 (0.002152)  wd: 0.066648 (0.065906)  time: 0.103637  data: 0.000103  max mem: 2506
+Epoch: [17/100]  [170/277]  eta: 0:00:11  loss: 6.917940 (6.919661)  lr: 0.002149 (0.002152)  wd: 0.066755 (0.065959)  time: 0.113189  data: 0.000098  max mem: 2506
+Epoch: [17/100]  [180/277]  eta: 0:00:10  loss: 6.813966 (6.916769)  lr: 0.002149 (0.002152)  wd: 0.066862 (0.066012)  time: 0.115253  data: 0.000094  max mem: 2506
+Epoch: [17/100]  [190/277]  eta: 0:00:09  loss: 6.881368 (6.915805)  lr: 0.002149 (0.002152)  wd: 0.066969 (0.066066)  time: 0.105743  data: 0.000098  max mem: 2506
+Epoch: [17/100]  [200/277]  eta: 0:00:08  loss: 6.906692 (6.914428)  lr: 0.002148 (0.002152)  wd: 0.067077 (0.066119)  time: 0.105004  data: 0.000090  max mem: 2506
+Epoch: [17/100]  [210/277]  eta: 0:00:07  loss: 6.865881 (6.913006)  lr: 0.002148 (0.002151)  wd: 0.067184 (0.066172)  time: 0.106207  data: 0.000081  max mem: 2506
+Epoch: [17/100]  [220/277]  eta: 0:00:06  loss: 6.913501 (6.913177)  lr: 0.002148 (0.002151)  wd: 0.067292 (0.066226)  time: 0.106436  data: 0.000092  max mem: 2506
+Epoch: [17/100]  [230/277]  eta: 0:00:05  loss: 6.912155 (6.911682)  lr: 0.002147 (0.002151)  wd: 0.067401 (0.066279)  time: 0.106079  data: 0.000094  max mem: 2506
+Epoch: [17/100]  [240/277]  eta: 0:00:03  loss: 6.908202 (6.911485)  lr: 0.002147 (0.002151)  wd: 0.067509 (0.066333)  time: 0.105235  data: 0.000091  max mem: 2506
+Epoch: [17/100]  [250/277]  eta: 0:00:02  loss: 6.864759 (6.906710)  lr: 0.002147 (0.002151)  wd: 0.067618 (0.066386)  time: 0.105957  data: 0.000100  max mem: 2506
+Epoch: [17/100]  [260/277]  eta: 0:00:01  loss: 6.820614 (6.906243)  lr: 0.002146 (0.002151)  wd: 0.067726 (0.066440)  time: 0.106554  data: 0.000102  max mem: 2506
+Epoch: [17/100]  [270/277]  eta: 0:00:00  loss: 6.882362 (6.904943)  lr: 0.002146 (0.002150)  wd: 0.067835 (0.066493)  time: 0.106600  data: 0.000093  max mem: 2506
+Epoch: [17/100]  [276/277]  eta: 0:00:00  loss: 6.869476 (6.905487)  lr: 0.002146 (0.002150)  wd: 0.067901 (0.066526)  time: 0.103546  data: 0.000136  max mem: 2506
+Epoch: [17/100] Total time: 0:00:29 (0.107230 s / it)
+Averaged stats: loss: 6.869476 (6.897561)  lr: 0.002146 (0.002150)  wd: 0.067901 (0.066526)
+num crops: 6 crop shapes: [(70, 1, 96, 96), (70, 1, 96, 96), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64)]
+Epoch: [18/100]  [  0/277]  eta: 0:01:39  loss: 6.906800 (6.906800)  lr: 0.002145 (0.002145)  wd: 0.068021 (0.068021)  time: 0.357740  data: 0.255248  max mem: 2506
+Epoch: [18/100]  [ 10/277]  eta: 0:00:34  loss: 6.838017 (6.812754)  lr: 0.002145 (0.002145)  wd: 0.068076 (0.068076)  time: 0.128017  data: 0.023300  max mem: 2506
+Epoch: [18/100]  [ 20/277]  eta: 0:00:30  loss: 6.838017 (6.845269)  lr: 0.002145 (0.002145)  wd: 0.068130 (0.068130)  time: 0.105906  data: 0.000102  max mem: 2506
+Epoch: [18/100]  [ 30/277]  eta: 0:00:28  loss: 6.832653 (6.837095)  lr: 0.002144 (0.002145)  wd: 0.068240 (0.068185)  time: 0.106887  data: 0.000098  max mem: 2506
+Epoch: [18/100]  [ 40/277]  eta: 0:00:26  loss: 6.817596 (6.836888)  lr: 0.002144 (0.002144)  wd: 0.068350 (0.068240)  time: 0.105889  data: 0.000093  max mem: 2507
+Epoch: [18/100]  [ 50/277]  eta: 0:00:25  loss: 6.828926 (6.833166)  lr: 0.002144 (0.002144)  wd: 0.068460 (0.068295)  time: 0.105372  data: 0.000089  max mem: 2507
+Epoch: [18/100]  [ 60/277]  eta: 0:00:23  loss: 6.833997 (6.837733)  lr: 0.002143 (0.002144)  wd: 0.068570 (0.068350)  time: 0.104816  data: 0.000088  max mem: 2507
+Epoch: [18/100]  [ 70/277]  eta: 0:00:22  loss: 6.841737 (6.833415)  lr: 0.002143 (0.002144)  wd: 0.068681 (0.068405)  time: 0.103869  data: 0.000092  max mem: 2507
+Epoch: [18/100]  [ 80/277]  eta: 0:00:21  loss: 6.872419 (6.841852)  lr: 0.002142 (0.002144)  wd: 0.068791 (0.068461)  time: 0.103416  data: 0.000097  max mem: 2507
+Epoch: [18/100]  [ 90/277]  eta: 0:00:20  loss: 6.892766 (6.844529)  lr: 0.002142 (0.002143)  wd: 0.068902 (0.068516)  time: 0.102458  data: 0.000096  max mem: 2507
+Epoch: [18/100]  [100/277]  eta: 0:00:18  loss: 6.868433 (6.841027)  lr: 0.002142 (0.002143)  wd: 0.069013 (0.068571)  time: 0.102432  data: 0.000093  max mem: 2507
+Epoch: [18/100]  [110/277]  eta: 0:00:17  loss: 6.787992 (6.835332)  lr: 0.002141 (0.002143)  wd: 0.069125 (0.068627)  time: 0.104203  data: 0.000089  max mem: 2507
+Epoch: [18/100]  [120/277]  eta: 0:00:16  loss: 6.787992 (6.836572)  lr: 0.002141 (0.002143)  wd: 0.069236 (0.068682)  time: 0.106479  data: 0.000089  max mem: 2507
+Epoch: [18/100]  [130/277]  eta: 0:00:15  loss: 6.791611 (6.832536)  lr: 0.002140 (0.002143)  wd: 0.069348 (0.068738)  time: 0.105397  data: 0.000088  max mem: 2507
+Epoch: [18/100]  [140/277]  eta: 0:00:14  loss: 6.753939 (6.830850)  lr: 0.002140 (0.002142)  wd: 0.069459 (0.068793)  time: 0.104865  data: 0.000090  max mem: 2507
+Epoch: [18/100]  [150/277]  eta: 0:00:13  loss: 6.834889 (6.835835)  lr: 0.002140 (0.002142)  wd: 0.069571 (0.068849)  time: 0.105419  data: 0.000097  max mem: 2507
+Epoch: [18/100]  [160/277]  eta: 0:00:12  loss: 6.790431 (6.833588)  lr: 0.002139 (0.002142)  wd: 0.069684 (0.068904)  time: 0.104490  data: 0.000095  max mem: 2507
+Epoch: [18/100]  [170/277]  eta: 0:00:11  loss: 6.797254 (6.833758)  lr: 0.002139 (0.002142)  wd: 0.069796 (0.068960)  time: 0.104205  data: 0.000091  max mem: 2507
+Epoch: [18/100]  [180/277]  eta: 0:00:10  loss: 6.832668 (6.837101)  lr: 0.002138 (0.002142)  wd: 0.069909 (0.069016)  time: 0.103120  data: 0.000085  max mem: 2507
+Epoch: [18/100]  [190/277]  eta: 0:00:09  loss: 6.849835 (6.835460)  lr: 0.002138 (0.002141)  wd: 0.070021 (0.069072)  time: 0.101799  data: 0.000080  max mem: 2507
+Epoch: [18/100]  [200/277]  eta: 0:00:08  loss: 6.811868 (6.836579)  lr: 0.002138 (0.002141)  wd: 0.070134 (0.069128)  time: 0.101718  data: 0.000082  max mem: 2507
+Epoch: [18/100]  [210/277]  eta: 0:00:07  loss: 6.891940 (6.837906)  lr: 0.002137 (0.002141)  wd: 0.070248 (0.069184)  time: 0.102621  data: 0.000083  max mem: 2507
+Epoch: [18/100]  [220/277]  eta: 0:00:06  loss: 6.809280 (6.836816)  lr: 0.002137 (0.002141)  wd: 0.070361 (0.069240)  time: 0.102566  data: 0.000082  max mem: 2507
+Epoch: [18/100]  [230/277]  eta: 0:00:04  loss: 6.765923 (6.835434)  lr: 0.002136 (0.002141)  wd: 0.070475 (0.069296)  time: 0.102214  data: 0.000077  max mem: 2507
+Epoch: [18/100]  [240/277]  eta: 0:00:03  loss: 6.817140 (6.834694)  lr: 0.002136 (0.002140)  wd: 0.070588 (0.069352)  time: 0.103362  data: 0.000079  max mem: 2507
+Epoch: [18/100]  [250/277]  eta: 0:00:02  loss: 6.817403 (6.835102)  lr: 0.002136 (0.002140)  wd: 0.070702 (0.069409)  time: 0.103161  data: 0.000081  max mem: 2507
+Epoch: [18/100]  [260/277]  eta: 0:00:01  loss: 6.853864 (6.835570)  lr: 0.002135 (0.002140)  wd: 0.070816 (0.069465)  time: 0.101253  data: 0.000082  max mem: 2507
+Epoch: [18/100]  [270/277]  eta: 0:00:00  loss: 6.851500 (6.834456)  lr: 0.002135 (0.002140)  wd: 0.070931 (0.069521)  time: 0.101708  data: 0.000078  max mem: 2507
+Epoch: [18/100]  [276/277]  eta: 0:00:00  loss: 6.826160 (6.833343)  lr: 0.002134 (0.002140)  wd: 0.070999 (0.069555)  time: 0.100812  data: 0.000130  max mem: 2507
+Epoch: [18/100] Total time: 0:00:29 (0.104882 s / it)
+Averaged stats: loss: 6.826160 (6.837676)  lr: 0.002134 (0.002140)  wd: 0.070999 (0.069555)
+num crops: 6 crop shapes: [(70, 1, 96, 96), (70, 1, 96, 96), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64)]
+Epoch: [19/100]  [  0/277]  eta: 0:01:42  loss: 6.952553 (6.952553)  lr: 0.002134 (0.002134)  wd: 0.071125 (0.071125)  time: 0.370000  data: 0.265376  max mem: 2507
+Epoch: [19/100]  [ 10/277]  eta: 0:00:36  loss: 6.807607 (6.812697)  lr: 0.002134 (0.002134)  wd: 0.071183 (0.071183)  time: 0.136800  data: 0.024236  max mem: 2507
+Epoch: [19/100]  [ 20/277]  eta: 0:00:31  loss: 6.807626 (6.840703)  lr: 0.002134 (0.002134)  wd: 0.071240 (0.071240)  time: 0.109718  data: 0.000112  max mem: 2507
+Epoch: [19/100]  [ 30/277]  eta: 0:00:28  loss: 6.898921 (6.843132)  lr: 0.002133 (0.002133)  wd: 0.071355 (0.071298)  time: 0.104638  data: 0.000105  max mem: 2507
+Epoch: [19/100]  [ 40/277]  eta: 0:00:26  loss: 6.902792 (6.840776)  lr: 0.002133 (0.002133)  wd: 0.071471 (0.071356)  time: 0.104196  data: 0.000111  max mem: 2507
+Epoch: [19/100]  [ 50/277]  eta: 0:00:25  loss: 6.871838 (6.838912)  lr: 0.002132 (0.002133)  wd: 0.071586 (0.071413)  time: 0.104335  data: 0.000104  max mem: 2507
+Epoch: [19/100]  [ 60/277]  eta: 0:00:23  loss: 6.806447 (6.835418)  lr: 0.002132 (0.002133)  wd: 0.071702 (0.071471)  time: 0.103529  data: 0.000101  max mem: 2507
+Epoch: [19/100]  [ 70/277]  eta: 0:00:22  loss: 6.813860 (6.833730)  lr: 0.002131 (0.002132)  wd: 0.071817 (0.071529)  time: 0.104378  data: 0.000105  max mem: 2507
+Epoch: [19/100]  [ 80/277]  eta: 0:00:21  loss: 6.846010 (6.835297)  lr: 0.002131 (0.002132)  wd: 0.071933 (0.071587)  time: 0.104344  data: 0.000097  max mem: 2507
+Epoch: [19/100]  [ 90/277]  eta: 0:00:20  loss: 6.897994 (6.843141)  lr: 0.002130 (0.002132)  wd: 0.072050 (0.071644)  time: 0.103858  data: 0.000093  max mem: 2507
+Epoch: [19/100]  [100/277]  eta: 0:00:19  loss: 6.878947 (6.841566)  lr: 0.002130 (0.002132)  wd: 0.072166 (0.071702)  time: 0.104075  data: 0.000097  max mem: 2507
+Epoch: [19/100]  [110/277]  eta: 0:00:17  loss: 6.751346 (6.834471)  lr: 0.002130 (0.002132)  wd: 0.072283 (0.071760)  time: 0.103992  data: 0.000096  max mem: 2507
+Epoch: [19/100]  [120/277]  eta: 0:00:16  loss: 6.734951 (6.829833)  lr: 0.002129 (0.002131)  wd: 0.072399 (0.071819)  time: 0.104125  data: 0.000092  max mem: 2507
+Epoch: [19/100]  [130/277]  eta: 0:00:15  loss: 6.845404 (6.833081)  lr: 0.002129 (0.002131)  wd: 0.072516 (0.071877)  time: 0.104188  data: 0.000093  max mem: 2507
+Epoch: [19/100]  [140/277]  eta: 0:00:14  loss: 6.824039 (6.831110)  lr: 0.002128 (0.002131)  wd: 0.072633 (0.071935)  time: 0.103963  data: 0.000094  max mem: 2507
+Epoch: [19/100]  [150/277]  eta: 0:00:13  loss: 6.819512 (6.829309)  lr: 0.002128 (0.002131)  wd: 0.072751 (0.071993)  time: 0.103666  data: 0.000100  max mem: 2507
+Epoch: [19/100]  [160/277]  eta: 0:00:12  loss: 6.826977 (6.832009)  lr: 0.002127 (0.002131)  wd: 0.072868 (0.072052)  time: 0.104480  data: 0.000099  max mem: 2507
+Epoch: [19/100]  [170/277]  eta: 0:00:11  loss: 6.807640 (6.827144)  lr: 0.002127 (0.002130)  wd: 0.072986 (0.072110)  time: 0.104676  data: 0.000089  max mem: 2507
+Epoch: [19/100]  [180/277]  eta: 0:00:10  loss: 6.809316 (6.829979)  lr: 0.002126 (0.002130)  wd: 0.073104 (0.072169)  time: 0.104281  data: 0.000087  max mem: 2507
+Epoch: [19/100]  [190/277]  eta: 0:00:09  loss: 6.873989 (6.826512)  lr: 0.002126 (0.002130)  wd: 0.073222 (0.072227)  time: 0.104210  data: 0.000100  max mem: 2507
+Epoch: [19/100]  [200/277]  eta: 0:00:08  loss: 6.746896 (6.824711)  lr: 0.002126 (0.002130)  wd: 0.073340 (0.072286)  time: 0.104286  data: 0.000112  max mem: 2507
+Epoch: [19/100]  [210/277]  eta: 0:00:07  loss: 6.824380 (6.828762)  lr: 0.002125 (0.002129)  wd: 0.073459 (0.072344)  time: 0.103878  data: 0.000106  max mem: 2507
+Epoch: [19/100]  [220/277]  eta: 0:00:06  loss: 6.824380 (6.828355)  lr: 0.002125 (0.002129)  wd: 0.073577 (0.072403)  time: 0.104864  data: 0.000103  max mem: 2507
+Epoch: [19/100]  [230/277]  eta: 0:00:04  loss: 6.783799 (6.827752)  lr: 0.002124 (0.002129)  wd: 0.073696 (0.072462)  time: 0.105900  data: 0.000108  max mem: 2507
+Epoch: [19/100]  [240/277]  eta: 0:00:03  loss: 6.792670 (6.827031)  lr: 0.002124 (0.002129)  wd: 0.073815 (0.072521)  time: 0.104426  data: 0.000115  max mem: 2507
+Epoch: [19/100]  [250/277]  eta: 0:00:02  loss: 6.789266 (6.823358)  lr: 0.002123 (0.002128)  wd: 0.073934 (0.072580)  time: 0.103669  data: 0.000116  max mem: 2507
+Epoch: [19/100]  [260/277]  eta: 0:00:01  loss: 6.801388 (6.823733)  lr: 0.002123 (0.002128)  wd: 0.074054 (0.072639)  time: 0.104379  data: 0.000114  max mem: 2507
+Epoch: [19/100]  [270/277]  eta: 0:00:00  loss: 6.801388 (6.821146)  lr: 0.002122 (0.002128)  wd: 0.074173 (0.072698)  time: 0.105463  data: 0.000109  max mem: 2507
+Epoch: [19/100]  [276/277]  eta: 0:00:00  loss: 6.801388 (6.821944)  lr: 0.002122 (0.002128)  wd: 0.074245 (0.072733)  time: 0.103322  data: 0.000175  max mem: 2507
+Epoch: [19/100] Total time: 0:00:29 (0.105839 s / it)
+Averaged stats: loss: 6.801388 (6.824359)  lr: 0.002122 (0.002128)  wd: 0.074245 (0.072733)
+num crops: 6 crop shapes: [(70, 1, 96, 96), (70, 1, 96, 96), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64)]
+Epoch: [20/100]  [  0/277]  eta: 0:01:56  loss: 6.728048 (6.728048)  lr: 0.002122 (0.002122)  wd: 0.074377 (0.074377)  time: 0.421738  data: 0.320018  max mem: 2507
+Epoch: [20/100]  [ 10/277]  eta: 0:00:36  loss: 6.888092 (6.864835)  lr: 0.002121 (0.002121)  wd: 0.074437 (0.074437)  time: 0.137726  data: 0.029166  max mem: 2507
+Epoch: [20/100]  [ 20/277]  eta: 0:00:31  loss: 6.849637 (6.814865)  lr: 0.002121 (0.002121)  wd: 0.074497 (0.074497)  time: 0.109588  data: 0.000082  max mem: 2507
+Epoch: [20/100]  [ 30/277]  eta: 0:00:29  loss: 6.836860 (6.841014)  lr: 0.002121 (0.002121)  wd: 0.074617 (0.074557)  time: 0.111231  data: 0.000082  max mem: 2507
+Epoch: [20/100]  [ 40/277]  eta: 0:00:27  loss: 6.836860 (6.834870)  lr: 0.002120 (0.002121)  wd: 0.074738 (0.074617)  time: 0.109369  data: 0.000085  max mem: 2507
+Epoch: [20/100]  [ 50/277]  eta: 0:00:26  loss: 6.789546 (6.819230)  lr: 0.002120 (0.002120)  wd: 0.074858 (0.074678)  time: 0.105347  data: 0.000090  max mem: 2507
+Epoch: [20/100]  [ 60/277]  eta: 0:00:24  loss: 6.830924 (6.819097)  lr: 0.002119 (0.002120)  wd: 0.074979 (0.074738)  time: 0.104874  data: 0.000091  max mem: 2507
+Epoch: [20/100]  [ 70/277]  eta: 0:00:23  loss: 6.809551 (6.810389)  lr: 0.002119 (0.002120)  wd: 0.075100 (0.074798)  time: 0.104811  data: 0.000093  max mem: 2507
+Epoch: [20/100]  [ 80/277]  eta: 0:00:21  loss: 6.754052 (6.810425)  lr: 0.002118 (0.002120)  wd: 0.075221 (0.074859)  time: 0.104057  data: 0.000090  max mem: 2507
+Epoch: [20/100]  [ 90/277]  eta: 0:00:20  loss: 6.753241 (6.802403)  lr: 0.002118 (0.002119)  wd: 0.075343 (0.074919)  time: 0.104466  data: 0.000085  max mem: 2507
+Epoch: [20/100]  [100/277]  eta: 0:00:19  loss: 6.752006 (6.798907)  lr: 0.002117 (0.002119)  wd: 0.075464 (0.074980)  time: 0.104806  data: 0.000085  max mem: 2507
+Epoch: [20/100]  [110/277]  eta: 0:00:18  loss: 6.806058 (6.802841)  lr: 0.002117 (0.002119)  wd: 0.075586 (0.075041)  time: 0.103747  data: 0.000089  max mem: 2507
+Epoch: [20/100]  [120/277]  eta: 0:00:17  loss: 6.886730 (6.806822)  lr: 0.002116 (0.002119)  wd: 0.075708 (0.075101)  time: 0.102777  data: 0.000089  max mem: 2507
+Epoch: [20/100]  [130/277]  eta: 0:00:15  loss: 6.796398 (6.806491)  lr: 0.002116 (0.002118)  wd: 0.075830 (0.075162)  time: 0.103111  data: 0.000092  max mem: 2507
+Epoch: [20/100]  [140/277]  eta: 0:00:14  loss: 6.813934 (6.810431)  lr: 0.002115 (0.002118)  wd: 0.075953 (0.075223)  time: 0.103556  data: 0.000096  max mem: 2507
+Epoch: [20/100]  [150/277]  eta: 0:00:13  loss: 6.873848 (6.815184)  lr: 0.002115 (0.002118)  wd: 0.076075 (0.075284)  time: 0.104383  data: 0.000093  max mem: 2507
+Epoch: [20/100]  [160/277]  eta: 0:00:12  loss: 6.840878 (6.813550)  lr: 0.002114 (0.002118)  wd: 0.076198 (0.075345)  time: 0.104587  data: 0.000087  max mem: 2507
+Epoch: [20/100]  [170/277]  eta: 0:00:11  loss: 6.833996 (6.814947)  lr: 0.002114 (0.002117)  wd: 0.076321 (0.075406)  time: 0.103294  data: 0.000085  max mem: 2507
+Epoch: [20/100]  [180/277]  eta: 0:00:10  loss: 6.841722 (6.814077)  lr: 0.002113 (0.002117)  wd: 0.076444 (0.075467)  time: 0.102955  data: 0.000085  max mem: 2507
+Epoch: [20/100]  [190/277]  eta: 0:00:09  loss: 6.764409 (6.809483)  lr: 0.002113 (0.002117)  wd: 0.076567 (0.075528)  time: 0.104165  data: 0.000084  max mem: 2507
+Epoch: [20/100]  [200/277]  eta: 0:00:08  loss: 6.755882 (6.805549)  lr: 0.002112 (0.002117)  wd: 0.076690 (0.075589)  time: 0.105086  data: 0.000082  max mem: 2507
+Epoch: [20/100]  [210/277]  eta: 0:00:07  loss: 6.755882 (6.805807)  lr: 0.002112 (0.002117)  wd: 0.076814 (0.075651)  time: 0.103499  data: 0.000081  max mem: 2507
+Epoch: [20/100]  [220/277]  eta: 0:00:06  loss: 6.820867 (6.806938)  lr: 0.002111 (0.002116)  wd: 0.076938 (0.075712)  time: 0.102119  data: 0.000085  max mem: 2507
+Epoch: [20/100]  [230/277]  eta: 0:00:04  loss: 6.813319 (6.806450)  lr: 0.002111 (0.002116)  wd: 0.077062 (0.075773)  time: 0.102385  data: 0.000087  max mem: 2507
+Epoch: [20/100]  [240/277]  eta: 0:00:03  loss: 6.784978 (6.803959)  lr: 0.002110 (0.002116)  wd: 0.077186 (0.075835)  time: 0.102325  data: 0.000084  max mem: 2507
+Epoch: [20/100]  [250/277]  eta: 0:00:02  loss: 6.758438 (6.803522)  lr: 0.002110 (0.002116)  wd: 0.077310 (0.075896)  time: 0.102277  data: 0.000082  max mem: 2507
+Epoch: [20/100]  [260/277]  eta: 0:00:01  loss: 6.803493 (6.801682)  lr: 0.002109 (0.002115)  wd: 0.077435 (0.075958)  time: 0.102575  data: 0.000086  max mem: 2507
+Epoch: [20/100]  [270/277]  eta: 0:00:00  loss: 6.799625 (6.801755)  lr: 0.002109 (0.002115)  wd: 0.077560 (0.076020)  time: 0.102315  data: 0.000090  max mem: 2507
+Epoch: [20/100]  [276/277]  eta: 0:00:00  loss: 6.767484 (6.801484)  lr: 0.002108 (0.002115)  wd: 0.077635 (0.076057)  time: 0.100999  data: 0.000140  max mem: 2507
+Epoch: [20/100] Total time: 0:00:29 (0.105721 s / it)
+Averaged stats: loss: 6.767484 (6.806759)  lr: 0.002108 (0.002115)  wd: 0.077635 (0.076057)
+num crops: 6 crop shapes: [(70, 1, 96, 96), (70, 1, 96, 96), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64)]
+Epoch: [21/100]  [  0/277]  eta: 0:01:38  loss: 7.012567 (7.012567)  lr: 0.002108 (0.002108)  wd: 0.077772 (0.077772)  time: 0.354761  data: 0.248869  max mem: 2507
+Epoch: [21/100]  [ 10/277]  eta: 0:00:33  loss: 6.689743 (6.759629)  lr: 0.002108 (0.002108)  wd: 0.077835 (0.077835)  time: 0.126741  data: 0.022706  max mem: 2507
+Epoch: [21/100]  [ 20/277]  eta: 0:00:29  loss: 6.810623 (6.805448)  lr: 0.002107 (0.002107)  wd: 0.077897 (0.077897)  time: 0.103941  data: 0.000088  max mem: 2507
+Epoch: [21/100]  [ 30/277]  eta: 0:00:27  loss: 6.871834 (6.812639)  lr: 0.002107 (0.002107)  wd: 0.078023 (0.077960)  time: 0.103211  data: 0.000083  max mem: 2507
+Epoch: [21/100]  [ 40/277]  eta: 0:00:26  loss: 6.754352 (6.790352)  lr: 0.002106 (0.002107)  wd: 0.078148 (0.078023)  time: 0.103409  data: 0.000084  max mem: 2507
+Epoch: [21/100]  [ 50/277]  eta: 0:00:24  loss: 6.759861 (6.802956)  lr: 0.002106 (0.002107)  wd: 0.078274 (0.078086)  time: 0.103869  data: 0.000090  max mem: 2507
+Epoch: [21/100]  [ 60/277]  eta: 0:00:23  loss: 6.801688 (6.803223)  lr: 0.002105 (0.002106)  wd: 0.078400 (0.078149)  time: 0.103976  data: 0.000094  max mem: 2507
+Epoch: [21/100]  [ 70/277]  eta: 0:00:22  loss: 6.745759 (6.791845)  lr: 0.002105 (0.002106)  wd: 0.078526 (0.078212)  time: 0.103732  data: 0.000089  max mem: 2507
+Epoch: [21/100]  [ 80/277]  eta: 0:00:21  loss: 6.736175 (6.781493)  lr: 0.002104 (0.002106)  wd: 0.078652 (0.078275)  time: 0.104811  data: 0.000089  max mem: 2507
+Epoch: [21/100]  [ 90/277]  eta: 0:00:20  loss: 6.735126 (6.776980)  lr: 0.002104 (0.002106)  wd: 0.078779 (0.078338)  time: 0.106997  data: 0.000091  max mem: 2507
+Epoch: [21/100]  [100/277]  eta: 0:00:18  loss: 6.773561 (6.779793)  lr: 0.002103 (0.002105)  wd: 0.078906 (0.078401)  time: 0.106826  data: 0.000094  max mem: 2507
+Epoch: [21/100]  [110/277]  eta: 0:00:17  loss: 6.834835 (6.788514)  lr: 0.002103 (0.002105)  wd: 0.079032 (0.078464)  time: 0.106807  data: 0.000095  max mem: 2507
+Epoch: [21/100]  [120/277]  eta: 0:00:16  loss: 6.821614 (6.791659)  lr: 0.002102 (0.002105)  wd: 0.079159 (0.078527)  time: 0.109075  data: 0.000091  max mem: 2507
+Epoch: [21/100]  [130/277]  eta: 0:00:15  loss: 6.770333 (6.789599)  lr: 0.002102 (0.002104)  wd: 0.079287 (0.078591)  time: 0.109865  data: 0.000088  max mem: 2507
+Epoch: [21/100]  [140/277]  eta: 0:00:14  loss: 6.772034 (6.792364)  lr: 0.002101 (0.002104)  wd: 0.079414 (0.078654)  time: 0.109482  data: 0.000095  max mem: 2507
+Epoch: [21/100]  [150/277]  eta: 0:00:13  loss: 6.850700 (6.797064)  lr: 0.002100 (0.002104)  wd: 0.079542 (0.078717)  time: 0.108474  data: 0.000094  max mem: 2507
+Epoch: [21/100]  [160/277]  eta: 0:00:12  loss: 6.815885 (6.795639)  lr: 0.002100 (0.002104)  wd: 0.079669 (0.078781)  time: 0.108089  data: 0.000084  max mem: 2507
+Epoch: [21/100]  [170/277]  eta: 0:00:11  loss: 6.721410 (6.794041)  lr: 0.002099 (0.002103)  wd: 0.079797 (0.078844)  time: 0.108365  data: 0.000084  max mem: 2507
+Epoch: [21/100]  [180/277]  eta: 0:00:10  loss: 6.721410 (6.793543)  lr: 0.002099 (0.002103)  wd: 0.079925 (0.078908)  time: 0.107635  data: 0.000085  max mem: 2507
+Epoch: [21/100]  [190/277]  eta: 0:00:09  loss: 6.717179 (6.788532)  lr: 0.002098 (0.002103)  wd: 0.080054 (0.078972)  time: 0.105815  data: 0.000093  max mem: 2507
+Epoch: [21/100]  [200/277]  eta: 0:00:08  loss: 6.665266 (6.781610)  lr: 0.002098 (0.002103)  wd: 0.080182 (0.079036)  time: 0.102831  data: 0.000106  max mem: 2507
+Epoch: [21/100]  [210/277]  eta: 0:00:07  loss: 6.711038 (6.781865)  lr: 0.002097 (0.002102)  wd: 0.080311 (0.079099)  time: 0.105622  data: 0.000102  max mem: 2507
+Epoch: [21/100]  [220/277]  eta: 0:00:06  loss: 6.788176 (6.782903)  lr: 0.002097 (0.002102)  wd: 0.080440 (0.079163)  time: 0.107461  data: 0.000091  max mem: 2507
+Epoch: [21/100]  [230/277]  eta: 0:00:05  loss: 6.715352 (6.781094)  lr: 0.002096 (0.002102)  wd: 0.080569 (0.079227)  time: 0.107639  data: 0.000103  max mem: 2507
+Epoch: [21/100]  [240/277]  eta: 0:00:03  loss: 6.715352 (6.779647)  lr: 0.002096 (0.002102)  wd: 0.080698 (0.079291)  time: 0.106149  data: 0.000099  max mem: 2507
+Epoch: [21/100]  [250/277]  eta: 0:00:02  loss: 6.773379 (6.781784)  lr: 0.002095 (0.002101)  wd: 0.080827 (0.079355)  time: 0.103730  data: 0.000083  max mem: 2507
+Epoch: [21/100]  [260/277]  eta: 0:00:01  loss: 6.775237 (6.781150)  lr: 0.002094 (0.002101)  wd: 0.080957 (0.079419)  time: 0.103793  data: 0.000088  max mem: 2507
+Epoch: [21/100]  [270/277]  eta: 0:00:00  loss: 6.829808 (6.784207)  lr: 0.002094 (0.002101)  wd: 0.081087 (0.079483)  time: 0.102613  data: 0.000089  max mem: 2507
+Epoch: [21/100]  [276/277]  eta: 0:00:00  loss: 6.846813 (6.785668)  lr: 0.002094 (0.002101)  wd: 0.081165 (0.079522)  time: 0.100894  data: 0.000139  max mem: 2507
+Epoch: [21/100] Total time: 0:00:29 (0.106838 s / it)
+Averaged stats: loss: 6.846813 (6.790846)  lr: 0.002094 (0.002101)  wd: 0.081165 (0.079522)
+num crops: 6 crop shapes: [(70, 1, 96, 96), (70, 1, 96, 96), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64)]
+Epoch: [22/100]  [  0/277]  eta: 0:01:35  loss: 6.706510 (6.706510)  lr: 0.002093 (0.002093)  wd: 0.081308 (0.081308)  time: 0.344537  data: 0.237349  max mem: 2507
+Epoch: [22/100]  [ 10/277]  eta: 0:00:34  loss: 6.797544 (6.815782)  lr: 0.002093 (0.002093)  wd: 0.081373 (0.081373)  time: 0.127792  data: 0.021674  max mem: 2507
+Epoch: [22/100]  [ 20/277]  eta: 0:00:30  loss: 6.797544 (6.816726)  lr: 0.002092 (0.002092)  wd: 0.081438 (0.081438)  time: 0.106062  data: 0.000095  max mem: 2507
+Epoch: [22/100]  [ 30/277]  eta: 0:00:27  loss: 6.788907 (6.807522)  lr: 0.002092 (0.002092)  wd: 0.081568 (0.081503)  time: 0.105100  data: 0.000084  max mem: 2507
+Epoch: [22/100]  [ 40/277]  eta: 0:00:26  loss: 6.748899 (6.797503)  lr: 0.002091 (0.002092)  wd: 0.081699 (0.081568)  time: 0.103177  data: 0.000085  max mem: 2507
+Epoch: [22/100]  [ 50/277]  eta: 0:00:24  loss: 6.748899 (6.796576)  lr: 0.002091 (0.002092)  wd: 0.081830 (0.081634)  time: 0.104033  data: 0.000100  max mem: 2507
+Epoch: [22/100]  [ 60/277]  eta: 0:00:23  loss: 6.790494 (6.802545)  lr: 0.002090 (0.002091)  wd: 0.081960 (0.081699)  time: 0.107590  data: 0.000098  max mem: 2507
+Epoch: [22/100]  [ 70/277]  eta: 0:00:22  loss: 6.790494 (6.800069)  lr: 0.002090 (0.002091)  wd: 0.082092 (0.081765)  time: 0.107024  data: 0.000087  max mem: 2507
+Epoch: [22/100]  [ 80/277]  eta: 0:00:21  loss: 6.740372 (6.794409)  lr: 0.002089 (0.002091)  wd: 0.082223 (0.081830)  time: 0.105037  data: 0.000090  max mem: 2507
+Epoch: [22/100]  [ 90/277]  eta: 0:00:20  loss: 6.671445 (6.780763)  lr: 0.002088 (0.002090)  wd: 0.082354 (0.081896)  time: 0.105262  data: 0.000094  max mem: 2507
+Epoch: [22/100]  [100/277]  eta: 0:00:19  loss: 6.681375 (6.778857)  lr: 0.002088 (0.002090)  wd: 0.082486 (0.081961)  time: 0.105018  data: 0.000096  max mem: 2507
+Epoch: [22/100]  [110/277]  eta: 0:00:17  loss: 6.759398 (6.778119)  lr: 0.002087 (0.002090)  wd: 0.082618 (0.082027)  time: 0.104940  data: 0.000089  max mem: 2507
+Epoch: [22/100]  [120/277]  eta: 0:00:17  loss: 6.765729 (6.773428)  lr: 0.002087 (0.002090)  wd: 0.082750 (0.082093)  time: 0.111223  data: 0.000087  max mem: 2507
+Epoch: [22/100]  [130/277]  eta: 0:00:15  loss: 6.755225 (6.771763)  lr: 0.002086 (0.002089)  wd: 0.082882 (0.082158)  time: 0.112540  data: 0.000084  max mem: 2507
+Epoch: [22/100]  [140/277]  eta: 0:00:14  loss: 6.703415 (6.765033)  lr: 0.002086 (0.002089)  wd: 0.083014 (0.082224)  time: 0.106715  data: 0.000083  max mem: 2507
+Epoch: [22/100]  [150/277]  eta: 0:00:13  loss: 6.647916 (6.757175)  lr: 0.002085 (0.002089)  wd: 0.083147 (0.082290)  time: 0.105012  data: 0.000080  max mem: 2507
+Epoch: [22/100]  [160/277]  eta: 0:00:12  loss: 6.718680 (6.757269)  lr: 0.002084 (0.002088)  wd: 0.083280 (0.082356)  time: 0.102406  data: 0.000074  max mem: 2507
+Epoch: [22/100]  [170/277]  eta: 0:00:11  loss: 6.749567 (6.754868)  lr: 0.002084 (0.002088)  wd: 0.083412 (0.082422)  time: 0.100481  data: 0.000076  max mem: 2507
+Epoch: [22/100]  [180/277]  eta: 0:00:10  loss: 6.679606 (6.750012)  lr: 0.002083 (0.002088)  wd: 0.083545 (0.082488)  time: 0.101478  data: 0.000078  max mem: 2507
+Epoch: [22/100]  [190/277]  eta: 0:00:09  loss: 6.723255 (6.749046)  lr: 0.002083 (0.002088)  wd: 0.083679 (0.082555)  time: 0.102519  data: 0.000078  max mem: 2507
+Epoch: [22/100]  [200/277]  eta: 0:00:08  loss: 6.709362 (6.745902)  lr: 0.002082 (0.002087)  wd: 0.083812 (0.082621)  time: 0.102371  data: 0.000075  max mem: 2507
+Epoch: [22/100]  [210/277]  eta: 0:00:07  loss: 6.703157 (6.744935)  lr: 0.002081 (0.002087)  wd: 0.083946 (0.082687)  time: 0.106222  data: 0.000080  max mem: 2507
+Epoch: [22/100]  [220/277]  eta: 0:00:06  loss: 6.697139 (6.742930)  lr: 0.002081 (0.002087)  wd: 0.084079 (0.082753)  time: 0.107479  data: 0.000084  max mem: 2507
+Epoch: [22/100]  [230/277]  eta: 0:00:04  loss: 6.813690 (6.746434)  lr: 0.002080 (0.002086)  wd: 0.084213 (0.082820)  time: 0.103893  data: 0.000077  max mem: 2507
+Epoch: [22/100]  [240/277]  eta: 0:00:03  loss: 6.813690 (6.747012)  lr: 0.002080 (0.002086)  wd: 0.084347 (0.082886)  time: 0.102362  data: 0.000076  max mem: 2507
+Epoch: [22/100]  [250/277]  eta: 0:00:02  loss: 6.719255 (6.741126)  lr: 0.002079 (0.002086)  wd: 0.084482 (0.082953)  time: 0.102101  data: 0.000080  max mem: 2507
+Epoch: [22/100]  [260/277]  eta: 0:00:01  loss: 6.629501 (6.740661)  lr: 0.002078 (0.002086)  wd: 0.084616 (0.083019)  time: 0.102614  data: 0.000078  max mem: 2507
+Epoch: [22/100]  [270/277]  eta: 0:00:00  loss: 6.774386 (6.743126)  lr: 0.002078 (0.002085)  wd: 0.084751 (0.083086)  time: 0.102989  data: 0.000075  max mem: 2507
+Epoch: [22/100]  [276/277]  eta: 0:00:00  loss: 6.774386 (6.744584)  lr: 0.002077 (0.002085)  wd: 0.084832 (0.083126)  time: 0.101518  data: 0.000119  max mem: 2507
+Epoch: [22/100] Total time: 0:00:29 (0.105835 s / it)
+Averaged stats: loss: 6.774386 (6.741606)  lr: 0.002077 (0.002085)  wd: 0.084832 (0.083126)
+num crops: 6 crop shapes: [(70, 1, 96, 96), (70, 1, 96, 96), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64)]
+Epoch: [23/100]  [  0/277]  eta: 0:01:38  loss: 6.694221 (6.694221)  lr: 0.002077 (0.002077)  wd: 0.084980 (0.084980)  time: 0.353912  data: 0.251335  max mem: 2507
+Epoch: [23/100]  [ 10/277]  eta: 0:00:33  loss: 6.724889 (6.724512)  lr: 0.002077 (0.002077)  wd: 0.085048 (0.085048)  time: 0.126631  data: 0.022923  max mem: 2507
+Epoch: [23/100]  [ 20/277]  eta: 0:00:29  loss: 6.649845 (6.686255)  lr: 0.002076 (0.002076)  wd: 0.085115 (0.085115)  time: 0.103042  data: 0.000083  max mem: 2507
+Epoch: [23/100]  [ 30/277]  eta: 0:00:27  loss: 6.624879 (6.699890)  lr: 0.002076 (0.002076)  wd: 0.085250 (0.085183)  time: 0.103611  data: 0.000086  max mem: 2507
+Epoch: [23/100]  [ 40/277]  eta: 0:00:25  loss: 6.679552 (6.689474)  lr: 0.002075 (0.002076)  wd: 0.085386 (0.085250)  time: 0.103636  data: 0.000086  max mem: 2507
+Epoch: [23/100]  [ 50/277]  eta: 0:00:24  loss: 6.627393 (6.688241)  lr: 0.002074 (0.002075)  wd: 0.085521 (0.085318)  time: 0.104425  data: 0.000085  max mem: 2507
+Epoch: [23/100]  [ 60/277]  eta: 0:00:23  loss: 6.698419 (6.690972)  lr: 0.002074 (0.002075)  wd: 0.085657 (0.085386)  time: 0.105181  data: 0.000084  max mem: 2507
+Epoch: [23/100]  [ 70/277]  eta: 0:00:22  loss: 6.728251 (6.700188)  lr: 0.002073 (0.002075)  wd: 0.085793 (0.085454)  time: 0.103749  data: 0.000083  max mem: 2507
+Epoch: [23/100]  [ 80/277]  eta: 0:00:21  loss: 6.700082 (6.694086)  lr: 0.002073 (0.002074)  wd: 0.085929 (0.085522)  time: 0.104134  data: 0.000081  max mem: 2507
+Epoch: [23/100]  [ 90/277]  eta: 0:00:19  loss: 6.681954 (6.693372)  lr: 0.002072 (0.002074)  wd: 0.086066 (0.085590)  time: 0.104832  data: 0.000080  max mem: 2507
+Epoch: [23/100]  [100/277]  eta: 0:00:18  loss: 6.703679 (6.697213)  lr: 0.002071 (0.002074)  wd: 0.086202 (0.085658)  time: 0.105539  data: 0.000084  max mem: 2507
+Epoch: [23/100]  [110/277]  eta: 0:00:17  loss: 6.696298 (6.696045)  lr: 0.002071 (0.002074)  wd: 0.086339 (0.085726)  time: 0.105815  data: 0.000083  max mem: 2507
+Epoch: [23/100]  [120/277]  eta: 0:00:16  loss: 6.665287 (6.696243)  lr: 0.002070 (0.002073)  wd: 0.086476 (0.085794)  time: 0.105475  data: 0.000081  max mem: 2507
+Epoch: [23/100]  [130/277]  eta: 0:00:15  loss: 6.657409 (6.691982)  lr: 0.002069 (0.002073)  wd: 0.086613 (0.085862)  time: 0.104991  data: 0.000084  max mem: 2507
+Epoch: [23/100]  [140/277]  eta: 0:00:14  loss: 6.609347 (6.690506)  lr: 0.002069 (0.002073)  wd: 0.086750 (0.085931)  time: 0.105463  data: 0.000087  max mem: 2507
+Epoch: [23/100]  [150/277]  eta: 0:00:13  loss: 6.730872 (6.697904)  lr: 0.002068 (0.002072)  wd: 0.086887 (0.085999)  time: 0.106635  data: 0.000085  max mem: 2507
+Epoch: [23/100]  [160/277]  eta: 0:00:12  loss: 6.781053 (6.701811)  lr: 0.002068 (0.002072)  wd: 0.087025 (0.086067)  time: 0.106047  data: 0.000081  max mem: 2507
+Epoch: [23/100]  [170/277]  eta: 0:00:11  loss: 6.781053 (6.705056)  lr: 0.002067 (0.002072)  wd: 0.087162 (0.086136)  time: 0.103767  data: 0.000082  max mem: 2507
+Epoch: [23/100]  [180/277]  eta: 0:00:10  loss: 6.763463 (6.707748)  lr: 0.002066 (0.002071)  wd: 0.087300 (0.086204)  time: 0.102540  data: 0.000083  max mem: 2507
+Epoch: [23/100]  [190/277]  eta: 0:00:09  loss: 6.749563 (6.709232)  lr: 0.002066 (0.002071)  wd: 0.087438 (0.086273)  time: 0.102927  data: 0.000083  max mem: 2507
+Epoch: [23/100]  [200/277]  eta: 0:00:08  loss: 6.656023 (6.704713)  lr: 0.002065 (0.002071)  wd: 0.087576 (0.086342)  time: 0.104983  data: 0.000084  max mem: 2507
+Epoch: [23/100]  [210/277]  eta: 0:00:07  loss: 6.647505 (6.703694)  lr: 0.002064 (0.002070)  wd: 0.087715 (0.086410)  time: 0.106624  data: 0.000084  max mem: 2507
+Epoch: [23/100]  [220/277]  eta: 0:00:06  loss: 6.652725 (6.703207)  lr: 0.002064 (0.002070)  wd: 0.087853 (0.086479)  time: 0.104939  data: 0.000084  max mem: 2507
+Epoch: [23/100]  [230/277]  eta: 0:00:04  loss: 6.641734 (6.701000)  lr: 0.002063 (0.002070)  wd: 0.087992 (0.086548)  time: 0.104023  data: 0.000093  max mem: 2507
+Epoch: [23/100]  [240/277]  eta: 0:00:03  loss: 6.622015 (6.700874)  lr: 0.002062 (0.002069)  wd: 0.088131 (0.086617)  time: 0.104857  data: 0.000092  max mem: 2507
+Epoch: [23/100]  [250/277]  eta: 0:00:02  loss: 6.622015 (6.697029)  lr: 0.002062 (0.002069)  wd: 0.088270 (0.086686)  time: 0.104832  data: 0.000085  max mem: 2507
+Epoch: [23/100]  [260/277]  eta: 0:00:01  loss: 6.605875 (6.694380)  lr: 0.002061 (0.002069)  wd: 0.088409 (0.086755)  time: 0.104808  data: 0.000099  max mem: 2507
+Epoch: [23/100]  [270/277]  eta: 0:00:00  loss: 6.632239 (6.693351)  lr: 0.002061 (0.002069)  wd: 0.088548 (0.086824)  time: 0.105010  data: 0.000110  max mem: 2507
+Epoch: [23/100]  [276/277]  eta: 0:00:00  loss: 6.678265 (6.694093)  lr: 0.002060 (0.002068)  wd: 0.088632 (0.086865)  time: 0.104268  data: 0.000147  max mem: 2507
+Epoch: [23/100] Total time: 0:00:29 (0.105839 s / it)
+Averaged stats: loss: 6.678265 (6.705252)  lr: 0.002060 (0.002068)  wd: 0.088632 (0.086865)
+num crops: 6 crop shapes: [(70, 1, 96, 96), (70, 1, 96, 96), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64), (70, 1, 64, 64)]
+Epoch: [24/100]  [  0/277]  eta: 0:01:33  loss: 6.462133 (6.462133)  lr: 0.002060 (0.002060)  wd: 0.088786 (0.088786)  time: 0.338299  data: 0.233691  max mem: 2507
+Epoch: [24/100]  [ 10/277]  eta: 0:00:33  loss: 6.744022 (6.699097)  lr: 0.002059 (0.002059)  wd: 0.088856 (0.088856)  time: 0.124851  data: 0.021326  max mem: 2507
+Epoch: [24/100]  [ 20/277]  eta: 0:00:29  loss: 6.756883 (6.723229)  lr: 0.002059 (0.002059)  wd: 0.088925 (0.088926)  time: 0.105504  data: 0.000101  max mem: 2507
+Epoch: [24/100]  [ 30/277]  eta: 0:00:27  loss: 6.784111 (6.733359)  lr: 0.002058 (0.002059)  wd: 0.089065 (0.088996)  time: 0.105676  data: 0.000104  max mem: 2507
+Epoch: [24/100]  [ 40/277]  eta: 0:00:26  loss: 6.759344 (6.737356)  lr: 0.002058 (0.002058)  wd: 0.089206 (0.089066)  time: 0.106508  data: 0.000093  max mem: 2507
+Epoch: [24/100]  [ 50/277]  eta: 0:00:25  loss: 6.772295 (6.734827)  lr: 0.002057 (0.002058)  wd: 0.089346 (0.089136)  time: 0.108176  data: 0.000100  max mem: 2507
+Epoch: [24/100]  [ 60/277]  eta: 0:00:23  loss: 6.715705 (6.722715)  lr: 0.002056 (0.002058)  wd: 0.089486 (0.089206)  time: 0.106882  data: 0.000123  max mem: 2507
+Epoch: [24/100]  [ 70/277]  eta: 0:00:22  loss: 6.689451 (6.713827)  lr: 0.002056 (0.002057)  wd: 0.089627 (0.089276)  time: 0.104579  data: 0.000121  max mem: 2507
+Epoch: [24/100]  [ 80/277]  eta: 0:00:21  loss: 6.711250 (6.703945)  lr: 0.002055 (0.002057)  wd: 0.089768 (0.089346)  time: 0.103413  data: 0.000105  max mem: 2507
+Epoch: [24/100]  [ 90/277]  eta: 0:00:20  loss: 6.691568 (6.707873)  lr: 0.002054 (0.002057)  wd: 0.089909 (0.089417)  time: 0.103824  data: 0.000093  max mem: 2507
+Epoch: [24/100]  [100/277]  eta: 0:00:19  loss: 6.691568 (6.707512)  lr: 0.002054 (0.002056)  wd: 0.090050 (0.089487)  time: 0.103038  data: 0.000083  max mem: 2507
+Epoch: [24/100]  [110/277]  eta: 0:00:17  loss: 6.640694 (6.700091)  lr: 0.002053 (0.002056)  wd: 0.090192 (0.089558)  time: 0.104598  data: 0.000085  max mem: 2507
+Epoch: [24/100]  [120/277]  eta: 0:00:16  loss: 6.640278 (6.699652)  lr: 0.002052 (0.002056)  wd: 0.090333 (0.089628)  time: 0.105314  data: 0.000086  max mem: 2507
+Epoch: [24/100]  [130/277]  eta: 0:00:15  loss: 6.631570 (6.695110)  lr: 0.002052 (0.002055)  wd: 0.090475 (0.089699)  time: 0.103623  data: 0.000086  max mem: 2507
+Epoch: [24/100]  [140/277]  eta: 0:00:14  loss: 6.631570 (6.689616)  lr: 0.002051 (0.002055)  wd: 0.090617 (0.089769)  time: 0.103909  data: 0.000091  max mem: 2507
+Epoch: [24/100]  [150/277]  eta: 0:00:13  loss: 6.584598 (6.681776)  lr: 0.002050 (0.002055)  wd: 0.090759 (0.089840)  time: 0.103519  data: 0.000093  max mem: 2507
+Epoch: [24/100]  [160/277]  eta: 0:00:12  loss: 6.742080 (6.687252)  lr: 0.002050 (0.002054)  wd: 0.090901 (0.089911)  time: 0.102160  data: 0.000102  max mem: 2507
+Epoch: [24/100]  [170/277]  eta: 0:00:11  loss: 6.771777 (6.684903)  lr: 0.002049 (0.002054)  wd: 0.091043 (0.089982)  time: 0.102629  data: 0.000116  max mem: 2507
+Epoch: [24/100]  [180/277]  eta: 0:00:10  loss: 6.593939 (6.682208)  lr: 0.002048 (0.002054)  wd: 0.091186 (0.090052)  time: 0.104724  data: 0.000107  max mem: 2507
+Epoch: [24/100]  [190/277]  eta: 0:00:09  loss: 6.593939 (6.680811)  lr: 0.002048 (0.002053)  wd: 0.091328 (0.090123)  time: 0.103787  data: 0.000100  max mem: 2507
+Epoch: [24/100]  [200/277]  eta: 0:00:08  loss: 6.675149 (6.681520)  lr: 0.002047 (0.002053)  wd: 0.091471 (0.090194)  time: 0.102998  data: 0.000101  max mem: 2507
+Epoch: [24/100]  [210/277]  eta: 0:00:07  loss: 6.680873 (6.682472)  lr: 0.002046 (0.002053)  wd: 0.091614 (0.090265)  time: 0.103145  data: 0.000099  max mem: 2507
+Epoch: [24/100]  [220/277]  eta: 0:00:06  loss: 6.680873 (6.683265)  lr: 0.002046 (0.002052)  wd: 0.091757 (0.090336)  time: 0.104020  data: 0.000104  max mem: 2507
+Loss is nan, stopping training
+jwb0286:1942305:1942520 [0] NCCL INFO [Service thread] Connection closed by localRank 0
+jwb0286:1942308:1942517 [0] NCCL INFO [Service thread] Connection closed by localRank 0
+jwb0286:1942307:1942519 [0] NCCL INFO [Service thread] Connection closed by localRank 0

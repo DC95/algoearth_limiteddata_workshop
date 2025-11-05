@@ -1,0 +1,40 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) Stages/2025
+
+  [01;33mThis stage is deprecated. Please consider moving to a new stage (2025
+or newer)[0m
+
+
+The following have been reloaded with a version change:
+  1) Stages/2025 => Stages/2024
+
+
+The following have been reloaded with a version change:
+  1) HDF5/1.14.2-serial => HDF5/1.14.2
+
+[W socket.cpp:663] [c10d] The client socket cannot be initialized to connect to [jwb0279.juwels]:29764 (errno: 97 - Address family not supported by protocol).
+[W socket.cpp:663] [c10d] The client socket cannot be initialized to connect to [jwb0279.juwels]:29764 (errno: 97 - Address family not supported by protocol).
+[W socket.cpp:663] [c10d] The client socket cannot be initialized to connect to [jwb0279.juwels]:29764 (errno: 97 - Address family not supported by protocol).
+[W socket.cpp:663] [c10d] The client socket cannot be initialized to connect to [jwb0279.juwels]:29764 (errno: 97 - Address family not supported by protocol).
+[W socket.cpp:663] [c10d] The client socket cannot be initialized to connect to [jwb0279.juwels]:29764 (errno: 97 - Address family not supported by protocol).
+[W socket.cpp:663] [c10d] The client socket cannot be initialized to connect to [jwb0279.juwels]:29764 (errno: 97 - Address family not supported by protocol).
+[W socket.cpp:663] [c10d] The client socket cannot be initialized to connect to [jwb0279.juwels]:29764 (errno: 97 - Address family not supported by protocol).
+[W socket.cpp:663] [c10d] The client socket cannot be initialized to connect to [jwb0279.juwels]:29764 (errno: 97 - Address family not supported by protocol).
+[W socket.cpp:436] [c10d] The server socket cannot be initialized on [::]:29764 (errno: 97 - Address family not supported by protocol).
+[W socket.cpp:663] [c10d] The client socket cannot be initialized to connect to [jwb0279.juwels]:29764 (errno: 97 - Address family not supported by protocol).
+[W socket.cpp:663] [c10d] The client socket cannot be initialized to connect to [jwb0279.juwels]:29764 (errno: 97 - Address family not supported by protocol).
+[W socket.cpp:663] [c10d] The client socket cannot be initialized to connect to [jwb0279.juwels]:29764 (errno: 97 - Address family not supported by protocol).
+[W socket.cpp:663] [c10d] The client socket cannot be initialized to connect to [jwb0279.juwels]:29764 (errno: 97 - Address family not supported by protocol).
+[W socket.cpp:663] [c10d] The client socket cannot be initialized to connect to [jwb0279.juwels]:29764 (errno: 97 - Address family not supported by protocol).
+[W socket.cpp:663] [c10d] The client socket cannot be initialized to connect to [jwb0279.juwels]:29764 (errno: 97 - Address family not supported by protocol).
+[W socket.cpp:663] [c10d] The client socket cannot be initialized to connect to [jwb0279.juwels]:29764 (errno: 97 - Address family not supported by protocol).
+[W socket.cpp:663] [c10d] The client socket cannot be initialized to connect to [jwb0279.juwels]:29764 (errno: 97 - Address family not supported by protocol).
+srun: error: jwb0286: tasks 9-11: Terminated
+srun: Terminating StepId=12775264.1
+srun: error: jwb0286: task 8: Exited with exit code 1
+srun: error: jwb0288: tasks 12-15: Terminated
+srun: error: jwb0285: tasks 4-5: Terminated
+srun: error: jwb0279: tasks 0-3: Terminated
+srun: Force Terminated StepId=12775264.1

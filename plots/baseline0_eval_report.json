@@ -1,0 +1,47 @@
+{
+  "constant_prediction": {
+    "mean_BT": 251.34951782226562,
+    "std_BT": 25.83529281616211
+  },
+  "splits_info": {
+    "n_days": 36,
+    "train_days": 25,
+    "val_days": 6,
+    "test_days": 5
+  },
+  "counts": {
+    "q10_total": 958,
+    "q10_train": 767,
+    "q10_val": 87,
+    "q10_test": 104,
+    "cp20_total_raw": 1857,
+    "cp20_overlap_w_q10": 958,
+    "cp20_kept_disjoint": 899
+  },
+  "metrics": {
+    "q10_val": {
+      "mae_meanBT": 7.061160564422607,
+      "mae_stdBT": 2.2379209995269775,
+      "mae_avg": 4.649540901184082,
+      "mse_meanBT": 80.7652359008789,
+      "mse_stdBT": 7.804289817810059,
+      "mse_avg": 44.28476333618164
+    },
+    "q10_test": {
+      "mae_meanBT": 9.496265411376953,
+      "mae_stdBT": 2.9094419479370117,
+      "mae_avg": 6.202853679656982,
+      "mse_meanBT": 117.12763977050781,
+      "mse_stdBT": 12.524616241455078,
+      "mse_avg": 64.82612609863281
+    },
+    "cp20": {
+      "mae_meanBT": 8.546236991882324,
+      "mae_stdBT": 2.5702035427093506,
+      "mae_avg": 5.558220386505127,
+      "mse_meanBT": 108.84896087646484,
+      "mse_stdBT": 10.248961448669434,
+      "mse_avg": 59.5489616394043
+    }
+  }
+}

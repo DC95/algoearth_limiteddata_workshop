@@ -116,10 +116,10 @@ def extract_features(nc_file, positions):
         for pos in positions:
             arr = imgs.isel(sample=pos).values
             f = [
-                arr.mean(),
-                arr.std(),
                 np.quantile(arr, 0.10),
+                np.quantile(arr, 0.25),
                 np.quantile(arr, 0.50),
+                np.quantile(arr, 0.75),
                 np.quantile(arr, 0.90),
             ]
             feats.append(f)
